@@ -53,9 +53,9 @@ import java.util.List;
  * This is the Follower class. It handles the actual following of the paths and all the on-the-fly
  * calculations that are relevant for movement.
  *
- * @author Anyi Lin - 10158 Scott's Bots
- * @author Aaron Yang - 10158 Scott's Bots
- * @author Harrison Womack - 10158 Scott's Bots
+ * @author Jayveer Kochhar - 19013 G-Force
+ * @author Aryan Shah - 19013 G-Force
+ * @author Neev Gupta - 19013 G-Force
  * @version 1.0, 3/4/2024
  */
 @Config
@@ -1016,10 +1016,4 @@ public class Follower {
         return dashboardPoseTracker;
     }
 
-    /**
-     * This resets the IMU, if applicable.
-     */
-    private void resetIMU() throws InterruptedException {
-        poseUpdater.resetIMU();
-    }
 }

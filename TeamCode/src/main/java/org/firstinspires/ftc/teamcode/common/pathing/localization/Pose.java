@@ -1,9 +1,8 @@
 package org.firstinspires.ftc.teamcode.common.pathing.localization;
 
-import androidx.annotation.NonNull;
-
 import org.firstinspires.ftc.teamcode.common.pathing.pathGeneration.MathFunctions;
 import org.firstinspires.ftc.teamcode.common.pathing.pathGeneration.Vector;
+import org.firstinspires.ftc.vision.apriltag.AprilTagPoseFtc;
 
 /**
  * This is the Pose class. It defines poses in 2D space, like the Pose2D class in Road Runner except
@@ -46,7 +45,12 @@ public class Pose {
      * This creates a new Pose with no inputs and 0 for all values.
      */
     public Pose() {
-        this(0, 0, 0);
+        this(0,0,0);
+    }
+    public Pose(AprilTagPoseFtc ftcPose) {
+        this.heading = Math.toRadians(-ftcPose.yaw);
+        this.x = ftcPose.x * Math.cos(heading) - ftcPose.y * Math.sin(heading);
+        this.y = ftcPose.x * Math.sin(heading) + ftcPose.y * Math.cos(heading);
     }
 
     /**
@@ -136,6 +140,12 @@ public class Pose {
         setHeading(heading + pose.getHeading());
     }
 
+    public Pose scale(double scalar){
+        return new Pose(this.x * scalar, this.y * scalar, this.heading * scalar);
+    }
+
+
+
     /**
      * This subtracts all the values of an input Pose from this Pose. The input Pose's data will not
      * be changed.
@@ -209,11 +219,5 @@ public class Pose {
      */
     public Pose copy() {
         return new Pose(getX(), getY(), getHeading());
-    }
-
-    @NonNull
-    @Override
-    public String toString() {
-        return "(" + getX() + ", " + getY() + ", " + Math.toDegrees(getHeading()) + ")";
     }
 }

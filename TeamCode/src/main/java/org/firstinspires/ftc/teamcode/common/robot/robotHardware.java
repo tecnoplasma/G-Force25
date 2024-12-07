@@ -4,6 +4,7 @@ import android.util.Size;
 
 import com.acmerobotics.roadrunner.ftc.Encoder;
 import com.acmerobotics.roadrunner.ftc.OverflowEncoder;
+import com.acmerobotics.roadrunner.ftc.PositionVelocityPair;
 import com.acmerobotics.roadrunner.ftc.RawEncoder;
 import com.arcrobotics.ftclib.command.Subsystem;
 import com.qualcomm.hardware.lynx.LynxModule;
@@ -186,9 +187,8 @@ public class robotHardware {
             motor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
             motor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         }
-        intakeRoller.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
-        intakeRoller.setCurrentAlert(robotConstants.currentLimit, CurrentUnit.AMPS);
+        linkageMotor.setCurrentAlert(robotConstants.currentLimit, CurrentUnit.AMPS);
 
         lift = new JActuator(() -> leftSlideMotor.getCurrentPosition(), leftSlideMotor, rightSlideMotor);
         lift.setPIDController(robotConstants.slideController); //new PIDController(0.02, 0, 0.000475)
@@ -199,13 +199,11 @@ public class robotHardware {
         leftPitch.setAngularRange(0.5,Math.toRadians(0),0.16,Math.toRadians(-96));
         rightPitch.setAngularRange(0.5,Math.toRadians(0),0.16,Math.toRadians(-96));
         pivot.setAngularRange(0.53,0,0.87,Math.toRadians(90));
+        grabber.setAngularRange(0,0,1,Math.toRadians(90));
 
-        transferFlap.setAngularRange(0,0,1,Math.toRadians(90));
-        v4Bar.setAngularRange(1,Math.toRadians(80),0.34,Math.toRadians(0));
-
-        intake = new intakeSubsystem();
-        deposit = new depositSubsystem();
-        drone = new droneSubsystem();
+        slideSub = new slideSubsystem();
+        armSub = new armSubsytem();
+        linkageSub = new linkageSubsystem();
         follower = new followerSubsystem();
 
 
@@ -218,11 +216,7 @@ public class robotHardware {
         values.put(Sensors.SensorType.POD_PAR0, par0.getPositionAndVelocity());
         values.put(Sensors.SensorType.POD_PAR1, par1.getPositionAndVelocity());
         values.put(Sensors.SensorType.POD_PERP, perp.getPositionAndVelocity());
-        values.put(Sensors.SensorType.INTAKE_VELOCITY, Math.abs(intakeRoller.getVelocity()));
-        values.put(Sensors.SensorType.LEFT_DISTANCE, USLeft.getDistance());
-        values.put(Sensors.SensorType.RIGHT_DISTANCE, USRight.getDistance());
-        values.put(Sensors.SensorType.FRONT_DISTANCE, USFront.getDistance());
-        values.put(Sensors.SensorType.INTAKE_CURRENT, intakeRoller.isOverCurrent());
+//        values.put(Sensors.SensorType.LINKAGE_POTENTIO, );
 
         // non bulk read
 //        values.put(Sensors.SensorType.BATTERY, battery.getCachedVoltage());
@@ -235,10 +229,7 @@ public class robotHardware {
             if (m.isParent() && LynxConstants.isEmbeddedSerialNumber(m.getSerialNumber())) CONTROL_HUB = m;
         }
 
-        propDetectionPipeline = new PropDetectionPipeline(0.3, 0.7, 0.5);
-        preloadDetectionPipeline = new PreloadDetectionPipeline();
-        if (CenterstageConstants.IS_AUTO) {
-            startCamera();
+        if (IntoTheDeepConstants.IS_AUTO) {
             leftSlideMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
             rightSlideMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
             leftSlideMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
@@ -261,37 +252,29 @@ public class robotHardware {
             leftPitch.setAngle(robotConstants.transferPitch);
             rightPitch.setAngle(robotConstants.transferPitch);
             pivot.setAngle(robotConstants.pivotTransferAngle);
-            v4Bar.setAngle(Math.toRadians(75));
-            latch.setPosition(robotConstants.latchClose);
-            fingerLeft.setPosition(robotConstants.grabPosL);
-            fingerRight.setPosition(robotConstants.grabPosR);
         }
         else {
             leftPitch.setAngle(robotConstants.waitPitch);
             rightPitch.setAngle(robotConstants.waitPitch);
             pivot.setAngle(robotConstants.pivotWaitAngle);
-            v4Bar.setAngle(1);
         }
         roll.setAngle(0);
-        transferFlap.setAngle(90);
-        droneHeight.setPosition(robotConstants.droneHeightWaitPos);
-        droneServo.setPosition(robotConstants.droneWaitPosition);
 
     }
 
     public void periodic(){
         poseUpdater.periodic();
         follower.periodic();
-        intake.periodic();
-        deposit.periodic();
-        drone.periodic();
+        slideSub.periodic();
+        armSub.periodic();
+        linkageSub.periodic();
 
     }
     public void write() {
-        deposit.write();
+        slideSub.write();
         follower.write();
-        intake.write();
-        drone.write();
+        armSub.write();
+        linkageSub.write();
     }
     public void read() {
         values.put(Sensors.SensorType.SLIDE_ENCODER, (leftSlideMotor.getCurrentPosition()+rightSlideMotor.getCurrentPosition())/2);
@@ -299,20 +282,15 @@ public class robotHardware {
         values.put(Sensors.SensorType.POD_PAR0, par0.getPositionAndVelocity());
         values.put(Sensors.SensorType.POD_PAR1, par1.getPositionAndVelocity());
         values.put(Sensors.SensorType.POD_PERP, perp.getPositionAndVelocity());
-        values.put(Sensors.SensorType.INTAKE_VELOCITY, Math.abs(intakeRoller.getVelocity()));
-        values.put(Sensors.SensorType.LEFT_DISTANCE, USLeft.getDistance());
-        values.put(Sensors.SensorType.RIGHT_DISTANCE, USRight.getDistance());
-        values.put(Sensors.SensorType.FRONT_DISTANCE, USFront.getDistance());
-        values.put(Sensors.SensorType.INTAKE_CURRENT, intakeRoller.isOverCurrent());
 
         // non bulk read
 //        values.put(Sensors.SensorType.BATTERY, battery.getCachedVoltage());
 //
         values.put(Sensors.SensorType.BATTERY, battery.getVoltage());
 
-        intake.read();
-        deposit.read();
-        drone.read();
+        linkageSub.read();
+        slideSub.read();
+        armSub.read();
         follower.read();
     }
 
@@ -372,91 +350,9 @@ public class robotHardware {
     public boolean boolSubscriber(Sensors.SensorType topic) {
         return (boolean) values.getOrDefault(topic, 0);
     }
-    public void startCamera() {
-        preloadDetectionPipeline.setTargetAprilTagID(Location.CENTER);
-        aprilTag = new AprilTagProcessor.Builder()
-                // calibrated using 3DF Zephyr 7.021
-                .setLensIntrinsics(605.988, 605.988, 388.845, 214.577   )
-                .build();
-        visionPortal = new VisionPortal.Builder()
-                .setCamera(hardwareMap.get(WebcamName.class, "Webcam"))
-                .setCameraResolution(new Size(800, 448))
-                .setStreamFormat(VisionPortal.StreamFormat.MJPEG)
-                .addProcessors(aprilTag,propDetectionPipeline,preloadDetectionPipeline)
-                .enableLiveView(true)
-                .build();
-//       - visionPortal.setProcessorEnabled(aprilTag, true);
-//        visionPortal.setProcessorEnabled(preloadDetectionPipeline, true);
-
-    }
     public List<AprilTagDetection> getAprilTagDetections() {
         if (aprilTag != null && localizer != null) return aprilTag.getDetections();
         return null;
-    }
-
-    public VisionPortal.CameraState getCameraState() {
-        if (visionPortal != null) return visionPortal.getCameraState();
-        return null;
-    }
-    public Pose getAprilTagPosition() {
-        if (aprilTag != null && localizer != null) {
-            List<AprilTagDetection> currentDetections = aprilTag.getDetections();
-
-            List<Pose> backdropPositions = new ArrayList<>();
-            for (AprilTagDetection detection : currentDetections) {
-                if (detection.metadata != null) {
-                    switch (detection.id) {
-                        case 1:
-                        case 4:
-                            Pose temp1 = new Pose(detection.ftcPose);
-                            temp1.add(new Pose(6, 0, 0));
-                            backdropPositions.add(temp1);
-                            break;
-                        case 2:
-                        case 5:
-                            backdropPositions.add(new Pose(detection.ftcPose));
-                            break;
-                        case 3:
-                        case 6:
-                            Pose temp2 = new Pose(detection.ftcPose);
-                            temp2.subtract(new Pose(6, 0, 0));
-                            backdropPositions.add(temp2);
-                            break;
-                        default:
-                            break;
-                    }
-                }
-            }
-
-            Pose accumulator = new Pose();
-
-            // Manually add each Pose to the accumulator
-            for (Pose pose : backdropPositions) {
-                accumulator.add(pose);
-            }
-
-            // Compute the average position
-            Pose backdropPosition = new Pose(accumulator.getX(), accumulator.getY(), accumulator.getHeading());
-            backdropPosition.scale(1.0 / backdropPositions.size());
-
-
-            Pose globalTagPosition = localizer.getPose().getX() < 0 ?
-                    AprilTagConstants.convertBlueBackdropPoseToGlobal(backdropPosition) :
-                    AprilTagConstants.convertRedBackdropPoseToGlobal(backdropPosition);
-
-            if (Double.isNaN(globalTagPosition.getX()) || Double.isNaN(globalTagPosition.getY()) || Double.isNaN(globalTagPosition.getHeading())) return null;
-
-            return globalTagPosition;
-        } else {
-            return null;
-        }
-    }
-
-    public void closeCamera() {
-        if (visionPortal != null) visionPortal.close();
-    }
-    public void stopCameraStream() {
-        if (visionPortal != null) visionPortal.stopStreaming();
     }
     public void startTimer(){
         startTime = System.nanoTime();

@@ -21,8 +21,6 @@ import org.firstinspires.ftc.teamcode.common.pathing.pathGeneration.Vector;
 public class PoseUpdater {
     private HardwareMap hardwareMap;
 
-    private IMU imu;
-
     private Localizer localizer;
 
     private Pose startingPose = new Pose(0,0,0);
@@ -44,21 +42,10 @@ public class PoseUpdater {
     private long previousPoseTime;
     private long currentPoseTime;
 
-    /**
-     * Creates a new PoseUpdater from a HardwareMap and a Localizer.
-     *
-     * @param hardwareMap the HardwareMap
-     * @param localizer the Localizer
-     */
-    public PoseUpdater(HardwareMap hardwareMap, Localizer localizer) {
-        this.hardwareMap = hardwareMap;
+    public PoseUpdater(Localizer localizer) {
 
-        for (LynxModule module : hardwareMap.getAll(LynxModule.class)) {
-            module.setBulkCachingMode(LynxModule.BulkCachingMode.AUTO);
-        }
 
         this.localizer = localizer;
-        imu = localizer.getIMU();
     }
 
     /**
@@ -68,7 +55,7 @@ public class PoseUpdater {
      */
     public PoseUpdater(HardwareMap hardwareMap) {
         // TODO: replace the second argument with your preferred localizer
-        this(hardwareMap, new ThreeWheelLocalizer(hardwareMap));
+        this(new FusionLocalizer(hardwareMap));
     }
 
     /**
@@ -85,6 +72,9 @@ public class PoseUpdater {
         previousPoseTime = currentPoseTime;
         currentPoseTime = System.nanoTime();
         localizer.update();
+    }
+    public void periodic(){
+        update();
     }
 
     /**
@@ -297,38 +287,6 @@ public class PoseUpdater {
     }
 
     /**
-     * This resets the heading of the robot to the IMU's heading, using Road Runner's pose reset.
-     */
-    public void resetHeadingToIMU() {
-        if (imu != null) {
-            localizer.setPose(new Pose(getPose().getX(), getPose().getY(), getNormalizedIMUHeading() + startingPose.getHeading()));
-        }
-    }
-
-    /**
-     * This resets the heading of the robot to the IMU's heading, using offsets instead of Road
-     * Runner's pose reset. This way, it's faster, but this can be wiped with the resetOffsets()
-     * method.
-     */
-    public void resetHeadingToIMUWithOffsets() {
-        if (imu != null) {
-            setCurrentPoseWithOffset(new Pose(getPose().getX(), getPose().getY(), getNormalizedIMUHeading() + startingPose.getHeading()));
-        }
-    }
-
-    /**
-     * This returns the IMU heading normalized to be between [0, 2 PI] radians.
-     *
-     * @return returns the normalized IMU heading.
-     */
-    public double getNormalizedIMUHeading() {
-        if (imu != null) {
-            return MathFunctions.normalizeAngle(-imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.RADIANS));
-        }
-        return 0;
-    }
-
-    /**
      * This returns the total number of radians the robot has turned.
      *
      * @return the total heading.
@@ -346,10 +304,4 @@ public class PoseUpdater {
         return localizer;
     }
 
-    /**
-     *
-     */
-    public void resetIMU() throws InterruptedException {
-        localizer.resetIMU();
-    }
 }

@@ -8,11 +8,7 @@ public class Sensors {
         POD_PAR0,
         POD_PAR1,
         POD_PERP,
-        INTAKE_CURRENT,
-        INTAKE_VELOCITY,
-        LEFT_DISTANCE,
-        RIGHT_DISTANCE,
-        FRONT_DISTANCE,
+        LINKAGE_POTENTIO,
         BATTERY
     }
 }
