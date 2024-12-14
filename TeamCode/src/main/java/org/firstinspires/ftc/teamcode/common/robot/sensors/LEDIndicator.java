@@ -1,43 +1,41 @@
-package org.firstinspires.ftc.teamcode.common.robot;
+package org.firstinspires.ftc.teamcode.common.robot.sensors;
 
 import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.robotcore.hardware.DigitalChannel;
 import com.qualcomm.robotcore.hardware.DigitalChannelController;
 
 @Config
-public class LimitSwitch implements DigitalChannel{
-    private final DigitalChannel TouchSensor;
+public class LEDIndicator implements DigitalChannel{
+    private final DigitalChannel Indicator;
 
-    public LimitSwitch(DigitalChannel touchSensor){
-        TouchSensor = touchSensor;
-        TouchSensor.setMode(Mode.INPUT);
-    }
-
-    public boolean isPressed() {
-        return !getState();
+    public LEDIndicator(DigitalChannel indicator){
+        Indicator = indicator;
+        Indicator.setMode(Mode.OUTPUT);
     }
 
     @Override
     public void setMode(Mode mode){
-        TouchSensor.setMode(mode);
+        Indicator.setMode(mode);
     }
 
     @Override
     public boolean getState() {
-        return TouchSensor.getState();
+        return Indicator.getState();
     }
+
     @Override
     public void setState(boolean state) {
+        Indicator.setState(state);
     }
 
     @Override
     public void setMode(DigitalChannelController.Mode mode) {
-        TouchSensor.setMode(mode);
+        Indicator.setMode(mode);
     }
 
     @Override
     public Mode getMode() {
-        return TouchSensor.getMode();
+        return Indicator.getMode();
     }
 
     @Override

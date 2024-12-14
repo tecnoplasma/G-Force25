@@ -1,7 +1,5 @@
 package org.firstinspires.ftc.teamcode.common.robot;
 
-import android.util.Size;
-
 import com.acmerobotics.roadrunner.ftc.Encoder;
 import com.acmerobotics.roadrunner.ftc.OverflowEncoder;
 import com.acmerobotics.roadrunner.ftc.PositionVelocityPair;
@@ -24,15 +22,16 @@ import com.qualcomm.robotcore.hardware.VoltageSensor;
 import com.qualcomm.robotcore.hardware.configuration.LynxConstants;
 import com.qualcomm.robotcore.hardware.configuration.typecontainers.MotorConfigurationType;
 
-import org.firstinspires.ftc.robotcore.external.hardware.camera.WebcamName;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
 import org.firstinspires.ftc.teamcode.common.IntoTheDeepConstants;
 import org.firstinspires.ftc.teamcode.common.pathing.localization.FusionLocalizer;
-import org.firstinspires.ftc.teamcode.common.pathing.localization.Localizer;
-import org.firstinspires.ftc.teamcode.common.pathing.localization.Pose;
 import org.firstinspires.ftc.teamcode.common.pathing.localization.PoseUpdater;
 
+import org.firstinspires.ftc.teamcode.common.robot.sensors.AnalogDistanceSensor;
+import org.firstinspires.ftc.teamcode.common.robot.sensors.LimitSwitch;
+import org.firstinspires.ftc.teamcode.common.robot.sensors.Potentiometer;
+import org.firstinspires.ftc.teamcode.common.robot.sensors.Sensors;
 import org.firstinspires.ftc.teamcode.common.subsystem.armSubsytem;
 import org.firstinspires.ftc.teamcode.common.subsystem.linkageSubsystem;
 import org.firstinspires.ftc.teamcode.common.subsystem.followerSubsystem;
@@ -62,12 +61,13 @@ public class robotHardware {
 
     public JServo leftPitch, rightPitch, pivot, roll, grabber;
     public DcMotorEx leftFront, leftRear, rightFront, rightRear;
-    public RevColorSensorV3 leftColorSensor, rightColorSensor;
-    public Encoder par0, par1, perp;
-    public AnalogDistanceSensor USLeft, USRight, USFront;
     public List<DcMotorEx> driveMotors;
     public DcMotorEx linkageMotor, leftSlideMotor, rightSlideMotor;
-    public JActuator lift;
+    public RevColorSensorV3 leftColorSensor, rightColorSensor;
+    public Encoder par0, par1, perp;
+//    public AnalogDistanceSensor USLeft, USRight, USFront;
+    public Potentiometer linkPot;
+    public JActuator lift,linkage;
     public LimitSwitch leftLimit, rightLimit;
     public LED LEDRightRed,LEDRightGreen,LEDRightFrontRed,LEDRightFrontGreen,LEDLeftGreen,LEDLeftRed,LEDLeftFrontGreen,LEDLeftFrontRed;
 
@@ -118,6 +118,7 @@ public class robotHardware {
 //        USLeft = new AnalogDistanceSensor(hardwareMap.get(AnalogInput.class, "USLeft"));
 //        USRight = new AnalogDistanceSensor(hardwareMap.get(AnalogInput.class, "USRight"));
 //        USFront = new AnalogDistanceSensor(hardwareMap.get(AnalogInput.class, "USBack"));
+        linkPot = new Potentiometer(hardwareMap.get(AnalogInput.class,"linkPot"));
 
         leftLimit = new LimitSwitch(hardwareMap.get(DigitalChannel.class, "slideCloseLeft"));
         rightLimit = new LimitSwitch(hardwareMap.get(DigitalChannel.class, "slideCloseRight"));
@@ -188,12 +189,16 @@ public class robotHardware {
             motor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         }
 
-        linkageMotor.setCurrentAlert(robotConstants.currentLimit, CurrentUnit.AMPS);
 
         lift = new JActuator(() -> leftSlideMotor.getCurrentPosition(), leftSlideMotor, rightSlideMotor);
         lift.setPIDController(robotConstants.slideController); //new PIDController(0.02, 0, 0.000475)
         lift.setFeedforward(JActuator.FeedforwardMode.CONSTANT, robotConstants.slideFF);
         lift.setErrorTolerance(5);
+
+        linkage = new JActuator(() -> doubleSubscriber(Sensors.SensorType.LINKAGE_POTENTIO), linkageMotor);
+        linkage.setPIDController(robotConstants.linkageController);
+        linkage.setFeedforward(JActuator.FeedforwardMode.CONSTANT, robotConstants.linkageFF);
+        linkage.setErrorTolerance(5);
 
         roll.setAngularRange(0,Math.toRadians(1),0.56,Math.toRadians(180));
         leftPitch.setAngularRange(0.5,Math.toRadians(0),0.16,Math.toRadians(-96));
@@ -216,7 +221,7 @@ public class robotHardware {
         values.put(Sensors.SensorType.POD_PAR0, par0.getPositionAndVelocity());
         values.put(Sensors.SensorType.POD_PAR1, par1.getPositionAndVelocity());
         values.put(Sensors.SensorType.POD_PERP, perp.getPositionAndVelocity());
-//        values.put(Sensors.SensorType.LINKAGE_POTENTIO, );
+        values.put(Sensors.SensorType.LINKAGE_POTENTIO, linkPot.getAngle());
 
         // non bulk read
 //        values.put(Sensors.SensorType.BATTERY, battery.getCachedVoltage());
@@ -282,6 +287,7 @@ public class robotHardware {
         values.put(Sensors.SensorType.POD_PAR0, par0.getPositionAndVelocity());
         values.put(Sensors.SensorType.POD_PAR1, par1.getPositionAndVelocity());
         values.put(Sensors.SensorType.POD_PERP, perp.getPositionAndVelocity());
+        values.put(Sensors.SensorType.LINKAGE_POTENTIO, linkPot.getAngle());
 
         // non bulk read
 //        values.put(Sensors.SensorType.BATTERY, battery.getCachedVoltage());

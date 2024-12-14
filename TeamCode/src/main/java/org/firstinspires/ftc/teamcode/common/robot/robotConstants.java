@@ -24,6 +24,7 @@ public class  robotConstants {
 
     // Slide constants
     public static PIDController slideController = new PIDController(0.015, 0, 0.000485);
+    public static PIDController linkageController = new PIDController(0, 0, 0);
     // ticks for slide to place in the first row
     public static int slideFirstRowTicks = 0;
     // how many ticks should be added for slides to reach the next row
@@ -32,6 +33,7 @@ public class  robotConstants {
     public static int slideAngleIncreaseTicks = 140;
 
     public static double slideFF = 0.1;
+    public static double linkageFF = 0.4;
     public static double slideFFHang = -0.9;
     // Angle of slide with the ground
     public static double slideAngle = Math.toRadians(60);
@@ -46,33 +48,14 @@ public class  robotConstants {
     public static double pivotRearrangeAngle = Math.toRadians(117);
     public static double pivotWaitAngle= Math.toRadians(-138);
 
-    // values for finger servoes
+    // values for grabber
     public static double releasePos = 0.1;
-    public static double grabPosL = 0.98;
-    public static double grabPosR = 0.93;
+    public static double grabPos = 0.98;
 
-    public static double droneLaunchPosition = 1;
-    public static double droneWaitPosition = 0;
-    public static double droneHeightWaitPos = 1;
-    public static double droneHeightUpPos = 0.66;
+    // linkage constants
+    public static double linkageUp = Math.toRadians(0);
+    public static double linkageDown = Math.toRadians(90);
 
-
-    //intake constants
-    // limits to check if pixel is in intake
-    public static double currentLimit = 1.75; //2.5 old val
-    public static double velocityLimit = 2300; //1500 old val
-    // roller power
-    public static double maxRollerPower = 1; //0.8 old shitty val
-    // height of pivot point of v4bar from ground
-    public static double v4BarHeight = MathUtils.mmToInches(122);
-    // length of v4bar
-    public static double v4BarRadius = MathUtils.mmToInches(104);
-    // length of one spoke of the rollers in intake
-    public static double rollerLength = MathUtils.mmToInches(50);
-    public static double latchClose = 0.08;
-    public static double latchOpen = 0.64;
-    public static double flapDown = 0;
-    public static double flapUp = Math.toRadians(75);
     // localization constants
     public static double par0YTicks = -10688; // y position of the first parallel encoder (in tick units)
     public static double par1YTicks = 10688; // y position of the second parallel encoder (in tick units)

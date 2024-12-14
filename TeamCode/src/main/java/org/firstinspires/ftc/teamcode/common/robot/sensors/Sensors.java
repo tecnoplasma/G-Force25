@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.common.robot;
+package org.firstinspires.ftc.teamcode.common.robot.sensors;
 
 
 public class Sensors {
