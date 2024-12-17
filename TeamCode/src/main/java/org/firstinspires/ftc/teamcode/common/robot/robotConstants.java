@@ -28,7 +28,7 @@ public class  robotConstants {
     // ticks for slide to place in the first row
     public static int slideFirstRowTicks = 0;
     // how many ticks should be added for slides to reach the next row
-    public static int slideRowIncreaseTicks = 322;
+    public static int slideRowIncreaseTicks = 600;
     // how many ticks should be added if angle is changed from 0 to 30 degrees
     public static int slideAngleIncreaseTicks = 140;
 

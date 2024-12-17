@@ -23,19 +23,16 @@ import com.qualcomm.robotcore.hardware.configuration.LynxConstants;
 import com.qualcomm.robotcore.hardware.configuration.typecontainers.MotorConfigurationType;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
-import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
 import org.firstinspires.ftc.teamcode.common.IntoTheDeepConstants;
 import org.firstinspires.ftc.teamcode.common.pathing.localization.FusionLocalizer;
 import org.firstinspires.ftc.teamcode.common.pathing.localization.PoseUpdater;
 
-import org.firstinspires.ftc.teamcode.common.robot.sensors.AnalogDistanceSensor;
 import org.firstinspires.ftc.teamcode.common.robot.sensors.LimitSwitch;
 import org.firstinspires.ftc.teamcode.common.robot.sensors.Potentiometer;
 import org.firstinspires.ftc.teamcode.common.robot.sensors.Sensors;
 import org.firstinspires.ftc.teamcode.common.subsystem.armSubsytem;
 import org.firstinspires.ftc.teamcode.common.subsystem.linkageSubsystem;
 import org.firstinspires.ftc.teamcode.common.subsystem.followerSubsystem;
-import org.firstinspires.ftc.teamcode.common.subsystem.slideSubsystem;
 
 import org.firstinspires.ftc.teamcode.common.util.wrappers.JActuator;
 import org.firstinspires.ftc.teamcode.common.util.wrappers.JServo;
@@ -79,7 +76,6 @@ public class robotHardware {
     public armSubsytem armSub;
     public linkageSubsystem linkageSub;
     public followerSubsystem follower;
-    public slideSubsystem slideSub;
     public List<LynxModule> modules;
     public LynxModule CONTROL_HUB;
 
@@ -206,7 +202,6 @@ public class robotHardware {
         pivot.setAngularRange(0.53,0,0.87,Math.toRadians(90));
         grabber.setAngularRange(0,0,1,Math.toRadians(90));
 
-        slideSub = new slideSubsystem();
         armSub = new armSubsytem();
         linkageSub = new linkageSubsystem();
         follower = new followerSubsystem();
@@ -270,13 +265,11 @@ public class robotHardware {
     public void periodic(){
         poseUpdater.periodic();
         follower.periodic();
-        slideSub.periodic();
         armSub.periodic();
         linkageSub.periodic();
 
     }
     public void write() {
-        slideSub.write();
         follower.write();
         armSub.write();
         linkageSub.write();
@@ -295,7 +288,6 @@ public class robotHardware {
         values.put(Sensors.SensorType.BATTERY, battery.getVoltage());
 
         linkageSub.read();
-        slideSub.read();
         armSub.read();
         follower.read();
     }
