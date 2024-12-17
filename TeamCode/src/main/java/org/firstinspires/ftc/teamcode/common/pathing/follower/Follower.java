@@ -1,23 +1,16 @@
 package org.firstinspires.ftc.teamcode.common.pathing.follower;
 
-import static org.firstinspires.ftc.teamcode.common.pathing.tuning.FollowerConstants.drivePIDFFeedForward;
-import static org.firstinspires.ftc.teamcode.common.pathing.tuning.FollowerConstants.drivePIDFSwitch;
-import static org.firstinspires.ftc.teamcode.common.pathing.tuning.FollowerConstants.forwardZeroPowerAcceleration;
-import static org.firstinspires.ftc.teamcode.common.pathing.tuning.FollowerConstants.headingPIDFFeedForward;
-import static org.firstinspires.ftc.teamcode.common.pathing.tuning.FollowerConstants.headingPIDFSwitch;
-import static org.firstinspires.ftc.teamcode.common.pathing.tuning.FollowerConstants.lateralZeroPowerAcceleration;
-import static org.firstinspires.ftc.teamcode.common.pathing.tuning.FollowerConstants.leftFrontMotorName;
-import static org.firstinspires.ftc.teamcode.common.pathing.tuning.FollowerConstants.leftRearMotorName;
-import static org.firstinspires.ftc.teamcode.common.pathing.tuning.FollowerConstants.rightFrontMotorName;
-import static org.firstinspires.ftc.teamcode.common.pathing.tuning.FollowerConstants.rightRearMotorName;
-import static org.firstinspires.ftc.teamcode.common.pathing.tuning.FollowerConstants.secondaryDrivePIDFFeedForward;
-import static org.firstinspires.ftc.teamcode.common.pathing.tuning.FollowerConstants.secondaryHeadingPIDFFeedForward;
-import static org.firstinspires.ftc.teamcode.common.pathing.tuning.FollowerConstants.secondaryTranslationalPIDFFeedForward;
-import static org.firstinspires.ftc.teamcode.common.pathing.tuning.FollowerConstants.translationalPIDFFeedForward;
-import static org.firstinspires.ftc.teamcode.common.pathing.tuning.FollowerConstants.translationalPIDFSwitch;
-import static org.firstinspires.ftc.teamcode.common.pathing.tuning.FollowerConstants.useSecondaryDrivePID;
-import static org.firstinspires.ftc.teamcode.common.pathing.tuning.FollowerConstants.useSecondaryHeadingPID;
-import static org.firstinspires.ftc.teamcode.common.pathing.tuning.FollowerConstants.useSecondaryTranslationalPID;
+import static org.firstinspires.ftc.teamcode.common.robot.robotConstants.drivePIDFSwitch;
+import static org.firstinspires.ftc.teamcode.common.robot.robotConstants.forwardZeroPowerAcceleration;
+import static org.firstinspires.ftc.teamcode.common.robot.robotConstants.headingPIDFSwitch;
+import static org.firstinspires.ftc.teamcode.common.robot.robotConstants.largeDrivePIDFFeedForward;
+import static org.firstinspires.ftc.teamcode.common.robot.robotConstants.largeHeadingPIDFFeedForward;
+import static org.firstinspires.ftc.teamcode.common.robot.robotConstants.largeTranslationalPIDFFeedForward;
+import static org.firstinspires.ftc.teamcode.common.robot.robotConstants.lateralZeroPowerAcceleration;
+import static org.firstinspires.ftc.teamcode.common.robot.robotConstants.smallDrivePIDFFeedForward;
+import static org.firstinspires.ftc.teamcode.common.robot.robotConstants.smallHeadingPIDFFeedForward;
+import static org.firstinspires.ftc.teamcode.common.robot.robotConstants.smallTranslationalPIDFFeedForward;
+import static org.firstinspires.ftc.teamcode.common.robot.robotConstants.translationalPIDFSwitch;
 
 import com.acmerobotics.dashboard.config.Config;
 import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
@@ -38,11 +31,9 @@ import org.firstinspires.ftc.teamcode.common.pathing.pathGeneration.PathCallback
 import org.firstinspires.ftc.teamcode.common.pathing.pathGeneration.PathChain;
 import org.firstinspires.ftc.teamcode.common.pathing.pathGeneration.Point;
 import org.firstinspires.ftc.teamcode.common.pathing.pathGeneration.Vector;
-import org.firstinspires.ftc.teamcode.common.pathing.tuning.FollowerConstants;
+import org.firstinspires.ftc.teamcode.common.robot.robotConstants;
 import org.firstinspires.ftc.teamcode.common.pathing.util.DashboardPoseTracker;
 import org.firstinspires.ftc.teamcode.common.pathing.util.Drawing;
-import org.firstinspires.ftc.teamcode.common.pathing.util.FilteredPIDFController;
-import org.firstinspires.ftc.teamcode.common.pathing.util.KalmanFilter;
 import org.firstinspires.ftc.teamcode.common.pathing.util.PIDFController;
 
 import java.util.ArrayList;
@@ -53,9 +44,7 @@ import java.util.List;
  * This is the Follower class. It handles the actual following of the paths and all the on-the-fly
  * calculations that are relevant for movement.
  *
- * @author Jayveer Kochhar - 19013 G-Force
- * @author Aryan Shah - 19013 G-Force
- * @author Neev Gupta - 19013 G-Force
+ * @author Jayveer Kocchar - 19013 G-Force
  * @version 1.0, 3/4/2024
  */
 @Config
@@ -79,8 +68,8 @@ public class Follower {
 
     private PathChain currentPathChain;
 
-    private final int BEZIER_CURVE_BINARY_STEP_LIMIT = FollowerConstants.BEZIER_CURVE_BINARY_STEP_LIMIT;
-    private final int AVERAGED_VELOCITY_SAMPLE_NUMBER = FollowerConstants.AVERAGED_VELOCITY_SAMPLE_NUMBER;
+    private final int BEZIER_CURVE_BINARY_STEP_LIMIT = robotConstants.BEZIER_CURVE_BINARY_STEP_LIMIT;
+    private final int AVERAGED_VELOCITY_SAMPLE_NUMBER = robotConstants.AVERAGED_VELOCITY_SAMPLE_NUMBER;
 
     private int chainIndex;
 
@@ -89,22 +78,23 @@ public class Follower {
     private boolean followingPathChain;
     private boolean holdingPosition;
     private boolean isBusy;
+    private boolean auto = true;
     private boolean reachedParametricPathEnd;
     private boolean holdPositionAtEnd;
-    private boolean teleopDrive;
 
     private double maxPower = 1;
-    private double previousSecondaryTranslationalIntegral;
-    private double previousTranslationalIntegral;
-    private double holdPointTranslationalScaling = FollowerConstants.holdPointTranslationalScaling;
-    private double holdPointHeadingScaling = FollowerConstants.holdPointHeadingScaling;
+    private double previousSmallTranslationalIntegral;
+    private double previousLargeTranslationalIntegral;
+    private double holdPointTranslationalScaling = robotConstants.holdPointTranslationalScaling;
+    private double holdPointHeadingScaling = robotConstants.holdPointHeadingScaling;
     public double driveError;
     public double headingError;
 
     private long reachedParametricPathEndTime;
 
     private double[] drivePowers;
-    private double[] teleopDriveValues;
+
+    private Vector[] teleOpMovementVectors = new Vector[]{new Vector(), new Vector(), new Vector()};
 
     private ArrayList<Vector> velocities = new ArrayList<>();
     private ArrayList<Vector> accelerations = new ArrayList<>();
@@ -112,29 +102,23 @@ public class Follower {
     private Vector averageVelocity;
     private Vector averagePreviousVelocity;
     private Vector averageAcceleration;
-    private Vector secondaryTranslationalIntegralVector;
-    private Vector translationalIntegralVector;
-    private Vector teleopDriveVector;
-    private Vector teleopHeadingVector;
+    private Vector smallTranslationalIntegralVector;
+    private Vector largeTranslationalIntegralVector;
     public Vector driveVector;
     public Vector headingVector;
     public Vector translationalVector;
     public Vector centripetalVector;
     public Vector correctiveVector;
 
-    private PIDFController secondaryTranslationalPIDF = new PIDFController(FollowerConstants.secondaryTranslationalPIDFCoefficients);
-    private PIDFController secondaryTranslationalIntegral = new PIDFController(FollowerConstants.secondaryTranslationalIntegral);
-    private PIDFController translationalPIDF = new PIDFController(FollowerConstants.translationalPIDFCoefficients);
-    private PIDFController translationalIntegral = new PIDFController(FollowerConstants.translationalIntegral);
-    private PIDFController secondaryHeadingPIDF = new PIDFController(FollowerConstants.secondaryHeadingPIDFCoefficients);
-    private PIDFController headingPIDF = new PIDFController(FollowerConstants.headingPIDFCoefficients);
-    private FilteredPIDFController secondaryDrivePIDF = new FilteredPIDFController(FollowerConstants.secondaryDrivePIDFCoefficients);
-    private FilteredPIDFController drivePIDF = new FilteredPIDFController(FollowerConstants.drivePIDFCoefficients);
+    private PIDFController smallTranslationalPIDF = new PIDFController(robotConstants.smallTranslationalPIDFCoefficients);
+    private PIDFController smallTranslationalIntegral = new PIDFController(robotConstants.smallTranslationalIntegral);
+    private PIDFController largeTranslationalPIDF = new PIDFController(robotConstants.largeTranslationalPIDFCoefficients);
+    private PIDFController largeTranslationalIntegral = new PIDFController(robotConstants.largeTranslationalIntegral);
+    private PIDFController smallHeadingPIDF = new PIDFController(robotConstants.smallHeadingPIDFCoefficients);
+    private PIDFController largeHeadingPIDF = new PIDFController(robotConstants.largeHeadingPIDFCoefficients);
+    private PIDFController smallDrivePIDF = new PIDFController(robotConstants.smallDrivePIDFCoefficients);
+    private PIDFController largeDrivePIDF = new PIDFController(robotConstants.largeDrivePIDFCoefficients);
 
-    private KalmanFilter driveKalmanFilter = new KalmanFilter(FollowerConstants.driveKalmanFilterParameters);
-    private double[] driveErrors;
-    private double rawDriveError;
-    private double previousRawDriveError;
 
     public static boolean drawOnDashboard = true;
     public static boolean useTranslational = true;
@@ -153,19 +137,32 @@ public class Follower {
     }
 
     /**
+     * This creates a new Follower given a HardwareMap and sets whether the Follower is being used
+     * in autonomous or teleop.
+     *
+     * @param hardwareMap HardwareMap required
+     * @param setAuto     sets whether or not the Follower is being used in autonomous or teleop
+     */
+    public Follower(HardwareMap hardwareMap, boolean setAuto) {
+        this.hardwareMap = hardwareMap;
+        setAuto(setAuto);
+        initialize();
+    }
+
+    /**
      * This initializes the follower.
      * In this, the DriveVectorScaler and PoseUpdater is instantiated, the drive motors are
      * initialized and their behavior is set, and the variables involved in approximating first and
      * second derivatives for teleop are set.
      */
     public void initialize() {
-        driveVectorScaler = new DriveVectorScaler(FollowerConstants.frontLeftVector);
+        driveVectorScaler = new DriveVectorScaler(robotConstants.frontLeftVector);
         poseUpdater = new PoseUpdater(hardwareMap);
 
-        leftFront = hardwareMap.get(DcMotorEx.class, leftFrontMotorName);
-        leftRear = hardwareMap.get(DcMotorEx.class, leftRearMotorName);
-        rightRear = hardwareMap.get(DcMotorEx.class, rightRearMotorName);
-        rightFront = hardwareMap.get(DcMotorEx.class, rightFrontMotorName);
+        leftFront = hardwareMap.get(DcMotorEx.class, "leftFront");
+        leftRear = hardwareMap.get(DcMotorEx.class, "leftBack");
+        rightRear = hardwareMap.get(DcMotorEx.class, "rightBack");
+        rightFront = hardwareMap.get(DcMotorEx.class, "rightFront");
 
         // TODO: Make sure that this is the direction your motors need to be reversed in.
         leftFront.setDirection(DcMotorSimple.Direction.REVERSE);
@@ -183,9 +180,15 @@ public class Follower {
             motor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
         }
 
-        dashboardPoseTracker = new DashboardPoseTracker(poseUpdater);
+        for (int i = 0; i < AVERAGED_VELOCITY_SAMPLE_NUMBER; i++) {
+            velocities.add(new Vector());
+        }
+        for (int i = 0; i < AVERAGED_VELOCITY_SAMPLE_NUMBER / 2; i++) {
+            accelerations.add(new Vector());
+        }
+        calculateAveragedVelocityAndAcceleration();
 
-        breakFollowing();
+        dashboardPoseTracker = new DashboardPoseTracker(poseUpdater);
     }
 
     /**
@@ -366,25 +369,6 @@ public class Follower {
     }
 
     /**
-     * This holds a Point.
-     *
-     * @param point   the Point to stay at.
-     * @param heading the heading to face.
-     */
-    public void holdPoint(Point point, double heading) {
-        holdPoint(new BezierPoint(point), heading);
-    }
-
-    /**
-     * This holds a Point.
-     *
-     * @param pose the Point (as a Pose) to stay at.
-     */
-    public void holdPoint(Pose pose) {
-        holdPoint(new Point(pose), pose.getHeading());
-    }
-
-    /**
      * This follows a Path.
      * This also makes the Follower hold the last Point on the Path.
      *
@@ -437,82 +421,65 @@ public class Follower {
     }
 
     /**
-     * This starts teleop drive control.
+     * This calls an update to the PoseUpdater, which updates the robot's current position estimate.
+     * This also updates all the Follower's PIDFs, which updates the motor powers.
      */
-    public void startTeleopDrive() {
-        breakFollowing();
-        teleopDrive = true;
-    }
-
-    /**
-     * Calls an update to the PoseUpdater, which updates the robot's current position estimate.
-     */
-    public void updatePose() {
+    public void update() {
         poseUpdater.update();
 
         if (drawOnDashboard) {
             dashboardPoseTracker.update();
         }
-    }
 
-    /**
-     * This calls an update to the PoseUpdater, which updates the robot's current position estimate.
-     * This also updates all the Follower's PIDFs, which updates the motor powers.
-     */
-    public void update() {
-        updatePose();
+        if (auto) {
+            if (holdingPosition) {
+                closestPose = currentPath.getClosestPoint(poseUpdater.getPose(), 1);
 
-        if (!teleopDrive) {
-            if (currentPath != null) {
-                if (holdingPosition) {
-                    closestPose = currentPath.getClosestPoint(poseUpdater.getPose(), 1);
+                drivePowers = driveVectorScaler.getDrivePowers(MathFunctions.scalarMultiplyVector(getTranslationalCorrection(), holdPointTranslationalScaling), MathFunctions.scalarMultiplyVector(getHeadingVector(), holdPointHeadingScaling), new Vector(), poseUpdater.getPose().getHeading());
 
-                    drivePowers = driveVectorScaler.getDrivePowers(MathFunctions.scalarMultiplyVector(getTranslationalCorrection(), holdPointTranslationalScaling), MathFunctions.scalarMultiplyVector(getHeadingVector(), holdPointHeadingScaling), new Vector(), poseUpdater.getPose().getHeading());
+                limitDrivePowers();
+
+                for (int i = 0; i < motors.size(); i++) {
+                    motors.get(i).setPower(drivePowers[i]);
+                }
+            } else {
+                if (isBusy) {
+                    closestPose = currentPath.getClosestPoint(poseUpdater.getPose(), BEZIER_CURVE_BINARY_STEP_LIMIT);
+
+                    if (followingPathChain) updateCallbacks();
+
+                    drivePowers = driveVectorScaler.getDrivePowers(getCorrectiveVector(), getHeadingVector(), getDriveVector(), poseUpdater.getPose().getHeading());
 
                     limitDrivePowers();
 
                     for (int i = 0; i < motors.size(); i++) {
                         motors.get(i).setPower(drivePowers[i]);
                     }
-                } else {
-                    if (isBusy) {
+                }
+                if (currentPath.isAtParametricEnd()) {
+                    if (followingPathChain && chainIndex < currentPathChain.size() - 1) {
+                        // Not at last path, keep going
+                        breakFollowing();
+                        pathStartTimes[chainIndex] = System.currentTimeMillis();
+                        isBusy = true;
+                        followingPathChain = true;
+                        chainIndex++;
+                        currentPath = currentPathChain.getPath(chainIndex);
                         closestPose = currentPath.getClosestPoint(poseUpdater.getPose(), BEZIER_CURVE_BINARY_STEP_LIMIT);
-
-                        if (followingPathChain) updateCallbacks();
-
-                        drivePowers = driveVectorScaler.getDrivePowers(getCorrectiveVector(), getHeadingVector(), getDriveVector(), poseUpdater.getPose().getHeading());
-
-                        limitDrivePowers();
-
-                        for (int i = 0; i < motors.size(); i++) {
-                            motors.get(i).setPower(drivePowers[i]);
+                    } else {
+                        // At last path, run some end detection stuff
+                        // set isBusy to false if at end
+                        if (!reachedParametricPathEnd) {
+                            reachedParametricPathEnd = true;
+                            reachedParametricPathEndTime = System.currentTimeMillis();
                         }
-                    }
-                    if (currentPath.isAtParametricEnd()) {
-                        if (followingPathChain && chainIndex < currentPathChain.size() - 1) {
-                            // Not at last path, keep going
-                            breakFollowing();
-                            pathStartTimes[chainIndex] = System.currentTimeMillis();
-                            isBusy = true;
-                            followingPathChain = true;
-                            chainIndex++;
-                            currentPath = currentPathChain.getPath(chainIndex);
-                            closestPose = currentPath.getClosestPoint(poseUpdater.getPose(), BEZIER_CURVE_BINARY_STEP_LIMIT);
-                        } else {
-                            // At last path, run some end detection stuff
-                            // set isBusy to false if at end
-                            if (!reachedParametricPathEnd) {
-                                reachedParametricPathEnd = true;
-                                reachedParametricPathEndTime = System.currentTimeMillis();
-                            }
 
-                            if ((System.currentTimeMillis() - reachedParametricPathEndTime > currentPath.getPathEndTimeoutConstraint()) || (poseUpdater.getVelocity().getMagnitude() < currentPath.getPathEndVelocityConstraint() && MathFunctions.distance(poseUpdater.getPose(), closestPose) < currentPath.getPathEndTranslationalConstraint() && MathFunctions.getSmallestAngleDifference(poseUpdater.getPose().getHeading(), currentPath.getClosestPointHeadingGoal()) < currentPath.getPathEndHeadingConstraint())) {
-                                if (holdPositionAtEnd) {
-                                    holdPositionAtEnd = false;
-                                    holdPoint(new BezierPoint(currentPath.getLastControlPoint()), currentPath.getHeadingGoal(1));
-                                } else {
-                                    breakFollowing();
-                                }
+                        if ((System.currentTimeMillis() - reachedParametricPathEndTime > currentPath.getPathEndTimeoutConstraint()) || (poseUpdater.getVelocity().getMagnitude() < currentPath.getPathEndVelocityConstraint() && MathFunctions.distance(poseUpdater.getPose(), closestPose) < currentPath.getPathEndTranslationalConstraint() && MathFunctions.getSmallestAngleDifference(poseUpdater.getPose().getHeading(), currentPath.getClosestPointHeadingGoal()) < currentPath.getPathEndHeadingConstraint())) {
+                            if (holdPositionAtEnd) {
+                                holdPositionAtEnd = false;
+                                holdPoint(new BezierPoint(currentPath.getLastControlPoint()), currentPath.getHeadingGoal(1));
+                            } else {
+                                breakFollowing();
                             }
                         }
                     }
@@ -524,7 +491,7 @@ public class Follower {
 
             calculateAveragedVelocityAndAcceleration();
 
-            drivePowers = driveVectorScaler.getDrivePowers(getCentripetalForceCorrection(), teleopHeadingVector, teleopDriveVector, poseUpdater.getPose().getHeading());
+            drivePowers = driveVectorScaler.getDrivePowers(teleOpMovementVectors[0], teleOpMovementVectors[1], teleOpMovementVectors[2], poseUpdater.getPose().getHeading());
 
             limitDrivePowers();
 
@@ -532,43 +499,6 @@ public class Follower {
                 motors.get(i).setPower(drivePowers[i]);
             }
         }
-    }
-
-    /**
-     * This sets the teleop drive vectors. This defaults to robot centric.
-     *
-     * @param forwardDrive determines the forward drive vector for the robot in teleop. In field centric
-     *                     movement, this is the x-axis.
-     * @param lateralDrive determines the lateral drive vector for the robot in teleop. In field centric
-     *                     movement, this is the y-axis.
-     * @param heading      determines the heading vector for the robot in teleop.
-     */
-    public void setTeleOpMovementVectors(double forwardDrive, double lateralDrive, double heading) {
-        setTeleOpMovementVectors(forwardDrive, lateralDrive, heading, true);
-    }
-
-    /**
-     * This sets the teleop drive vectors.
-     *
-     * @param forwardDrive determines the forward drive vector for the robot in teleop. In field centric
-     *                     movement, this is the x-axis.
-     * @param lateralDrive determines the lateral drive vector for the robot in teleop. In field centric
-     *                     movement, this is the y-axis.
-     * @param heading      determines the heading vector for the robot in teleop.
-     * @param robotCentric sets if the movement will be field or robot centric
-     */
-    public void setTeleOpMovementVectors(double forwardDrive, double lateralDrive, double heading, boolean robotCentric) {
-        teleopDriveValues[0] = MathFunctions.clamp(forwardDrive, -1, 1);
-        teleopDriveValues[1] = MathFunctions.clamp(lateralDrive, -1, 1);
-        teleopDriveValues[2] = MathFunctions.clamp(heading, -1, 1);
-        teleopDriveVector.setOrthogonalComponents(teleopDriveValues[0], teleopDriveValues[1]);
-        teleopDriveVector.setMagnitude(MathFunctions.clamp(teleopDriveVector.getMagnitude(), 0, 1));
-
-        if (robotCentric) {
-            teleopDriveVector.rotateVector(getPose().getHeading());
-        }
-
-        teleopHeadingVector.setComponents(teleopDriveValues[2], getPose().getHeading());
     }
 
     /**
@@ -626,22 +556,21 @@ public class Follower {
      * This resets the PIDFs and stops following the current Path.
      */
     public void breakFollowing() {
-        teleopDrive = false;
         holdingPosition = false;
         isBusy = false;
         reachedParametricPathEnd = false;
-        secondaryDrivePIDF.reset();
-        drivePIDF.reset();
-        secondaryHeadingPIDF.reset();
-        headingPIDF.reset();
-        secondaryTranslationalPIDF.reset();
-        secondaryTranslationalIntegral.reset();
-        secondaryTranslationalIntegralVector = new Vector();
-        previousSecondaryTranslationalIntegral = 0;
-        translationalPIDF.reset();
-        translationalIntegral.reset();
-        translationalIntegralVector = new Vector();
-        previousTranslationalIntegral = 0;
+        smallDrivePIDF.reset();
+        largeDrivePIDF.reset();
+        smallHeadingPIDF.reset();
+        largeHeadingPIDF.reset();
+        smallTranslationalPIDF.reset();
+        smallTranslationalIntegral.reset();
+        smallTranslationalIntegralVector = new Vector();
+        previousSmallTranslationalIntegral = 0;
+        largeTranslationalPIDF.reset();
+        largeTranslationalIntegral.reset();
+        largeTranslationalIntegralVector = new Vector();
+        previousLargeTranslationalIntegral = 0;
         driveVector = new Vector();
         headingVector = new Vector();
         translationalVector = new Vector();
@@ -649,24 +578,6 @@ public class Follower {
         correctiveVector = new Vector();
         driveError = 0;
         headingError = 0;
-        rawDriveError = 0;
-        previousRawDriveError = 0;
-        driveErrors = new double[2];
-        for (int i = 0; i < driveErrors.length; i++) {
-            driveErrors[i] = 0;
-        }
-        driveKalmanFilter.reset();
-
-        for (int i = 0; i < AVERAGED_VELOCITY_SAMPLE_NUMBER; i++) {
-            velocities.add(new Vector());
-        }
-        for (int i = 0; i < AVERAGED_VELOCITY_SAMPLE_NUMBER / 2; i++) {
-            accelerations.add(new Vector());
-        }
-        calculateAveragedVelocityAndAcceleration();
-        teleopDriveValues = new double[3];
-        teleopDriveVector = new Vector();
-        teleopHeadingVector = new Vector();
 
         for (int i = 0; i < motors.size(); i++) {
             motors.get(i).setPower(0);
@@ -680,6 +591,14 @@ public class Follower {
      */
     public boolean isBusy() {
         return isBusy;
+    }
+
+    /**
+     * Sets the correctional, heading, and drive movement vectors for teleop enhancements.
+     * The correctional Vector only accounts for an approximated centripetal correction.
+     */
+    public void setMovementVectors(Vector correctional, Vector heading, Vector drive) {
+        teleOpMovementVectors = new Vector[]{correctional, heading, drive};
     }
 
     /**
@@ -698,14 +617,14 @@ public class Follower {
 
         driveError = getDriveVelocityError();
 
-        if (Math.abs(driveError) < drivePIDFSwitch && useSecondaryDrivePID) {
-            secondaryDrivePIDF.updateError(driveError);
-            driveVector = new Vector(MathFunctions.clamp(secondaryDrivePIDF.runPIDF() + secondaryDrivePIDFFeedForward * MathFunctions.getSign(driveError), -1, 1), currentPath.getClosestPointTangentVector().getTheta());
+        if (Math.abs(driveError) < drivePIDFSwitch) {
+            smallDrivePIDF.updateError(driveError);
+            driveVector = new Vector(MathFunctions.clamp(smallDrivePIDF.runPIDF() + smallDrivePIDFFeedForward * MathFunctions.getSign(driveError), -1, 1), currentPath.getClosestPointTangentVector().getTheta());
             return MathFunctions.copyVector(driveVector);
         }
 
-        drivePIDF.updateError(driveError);
-        driveVector = new Vector(MathFunctions.clamp(drivePIDF.runPIDF() + drivePIDFFeedForward * MathFunctions.getSign(driveError), -1, 1), currentPath.getClosestPointTangentVector().getTheta());
+        largeDrivePIDF.updateError(driveError);
+        driveVector = new Vector(MathFunctions.clamp(largeDrivePIDF.runPIDF() + largeDrivePIDFFeedForward * MathFunctions.getSign(driveError), -1, 1), currentPath.getClosestPointTangentVector().getTheta());
         return MathFunctions.copyVector(driveVector);
     }
 
@@ -744,19 +663,7 @@ public class Follower {
         Vector lateralVelocityError = new Vector(lateralVelocityGoal - lateralVelocityZeroPowerDecay - lateralVelocity, lateralHeadingVector.getTheta());
         Vector velocityErrorVector = MathFunctions.addVectors(forwardVelocityError, lateralVelocityError);
 
-        previousRawDriveError = rawDriveError;
-        rawDriveError = velocityErrorVector.getMagnitude() * MathFunctions.getSign(MathFunctions.dotProduct(velocityErrorVector, currentPath.getClosestPointTangentVector()));
-
-        double projection = 2 * driveErrors[1] - driveErrors[0];
-
-        driveKalmanFilter.update(rawDriveError - previousRawDriveError, projection);
-
-        for (int i = 0; i < driveErrors.length - 1; i++) {
-            driveErrors[i] = driveErrors[i + 1];
-        }
-        driveErrors[1] = driveKalmanFilter.getState();
-
-        return driveKalmanFilter.getState();
+        return velocityErrorVector.getMagnitude() * MathFunctions.getSign(MathFunctions.dotProduct(velocityErrorVector, currentPath.getClosestPointTangentVector()));
     }
 
     /**
@@ -772,13 +679,13 @@ public class Follower {
     public Vector getHeadingVector() {
         if (!useHeading) return new Vector();
         headingError = MathFunctions.getTurnDirection(poseUpdater.getPose().getHeading(), currentPath.getClosestPointHeadingGoal()) * MathFunctions.getSmallestAngleDifference(poseUpdater.getPose().getHeading(), currentPath.getClosestPointHeadingGoal());
-        if (Math.abs(headingError) < headingPIDFSwitch && useSecondaryHeadingPID) {
-            secondaryHeadingPIDF.updateError(headingError);
-            headingVector = new Vector(MathFunctions.clamp(secondaryHeadingPIDF.runPIDF() + secondaryHeadingPIDFFeedForward * MathFunctions.getTurnDirection(poseUpdater.getPose().getHeading(), currentPath.getClosestPointHeadingGoal()), -1, 1), poseUpdater.getPose().getHeading());
+        if (Math.abs(headingError) < headingPIDFSwitch) {
+            smallHeadingPIDF.updateError(headingError);
+            headingVector = new Vector(MathFunctions.clamp(smallHeadingPIDF.runPIDF() + smallHeadingPIDFFeedForward * MathFunctions.getTurnDirection(poseUpdater.getPose().getHeading(), currentPath.getClosestPointHeadingGoal()), -1, 1), poseUpdater.getPose().getHeading());
             return MathFunctions.copyVector(headingVector);
         }
-        headingPIDF.updateError(headingError);
-        headingVector = new Vector(MathFunctions.clamp(headingPIDF.runPIDF() + headingPIDFFeedForward * MathFunctions.getTurnDirection(poseUpdater.getPose().getHeading(), currentPath.getClosestPointHeadingGoal()), -1, 1), poseUpdater.getPose().getHeading());
+        largeHeadingPIDF.updateError(headingError);
+        headingVector = new Vector(MathFunctions.clamp(largeHeadingPIDF.runPIDF() + largeHeadingPIDFFeedForward * MathFunctions.getTurnDirection(poseUpdater.getPose().getHeading(), currentPath.getClosestPointHeadingGoal()), -1, 1), poseUpdater.getPose().getHeading());
         return MathFunctions.copyVector(headingVector);
     }
 
@@ -822,26 +729,26 @@ public class Follower {
         if (!(currentPath.isAtParametricEnd() || currentPath.isAtParametricStart())) {
             translationalVector = MathFunctions.subtractVectors(translationalVector, new Vector(MathFunctions.dotProduct(translationalVector, MathFunctions.normalizeVector(currentPath.getClosestPointTangentVector())), currentPath.getClosestPointTangentVector().getTheta()));
 
-            secondaryTranslationalIntegralVector = MathFunctions.subtractVectors(secondaryTranslationalIntegralVector, new Vector(MathFunctions.dotProduct(secondaryTranslationalIntegralVector, MathFunctions.normalizeVector(currentPath.getClosestPointTangentVector())), currentPath.getClosestPointTangentVector().getTheta()));
-            translationalIntegralVector = MathFunctions.subtractVectors(translationalIntegralVector, new Vector(MathFunctions.dotProduct(translationalIntegralVector, MathFunctions.normalizeVector(currentPath.getClosestPointTangentVector())), currentPath.getClosestPointTangentVector().getTheta()));
+            smallTranslationalIntegralVector = MathFunctions.subtractVectors(smallTranslationalIntegralVector, new Vector(MathFunctions.dotProduct(smallTranslationalIntegralVector, MathFunctions.normalizeVector(currentPath.getClosestPointTangentVector())), currentPath.getClosestPointTangentVector().getTheta()));
+            largeTranslationalIntegralVector = MathFunctions.subtractVectors(largeTranslationalIntegralVector, new Vector(MathFunctions.dotProduct(largeTranslationalIntegralVector, MathFunctions.normalizeVector(currentPath.getClosestPointTangentVector())), currentPath.getClosestPointTangentVector().getTheta()));
         }
 
-        if (MathFunctions.distance(poseUpdater.getPose(), closestPose) < translationalPIDFSwitch && useSecondaryTranslationalPID) {
-            secondaryTranslationalIntegral.updateError(translationalVector.getMagnitude());
-            secondaryTranslationalIntegralVector = MathFunctions.addVectors(secondaryTranslationalIntegralVector, new Vector(secondaryTranslationalIntegral.runPIDF() - previousSecondaryTranslationalIntegral, translationalVector.getTheta()));
-            previousSecondaryTranslationalIntegral = secondaryTranslationalIntegral.runPIDF();
+        if (MathFunctions.distance(poseUpdater.getPose(), closestPose) < translationalPIDFSwitch) {
+            smallTranslationalIntegral.updateError(translationalVector.getMagnitude());
+            smallTranslationalIntegralVector = MathFunctions.addVectors(smallTranslationalIntegralVector, new Vector(smallTranslationalIntegral.runPIDF() - previousSmallTranslationalIntegral, translationalVector.getTheta()));
+            previousSmallTranslationalIntegral = smallTranslationalIntegral.runPIDF();
 
-            secondaryTranslationalPIDF.updateError(translationalVector.getMagnitude());
-            translationalVector.setMagnitude(secondaryTranslationalPIDF.runPIDF() + secondaryTranslationalPIDFFeedForward);
-            translationalVector = MathFunctions.addVectors(translationalVector, secondaryTranslationalIntegralVector);
+            smallTranslationalPIDF.updateError(translationalVector.getMagnitude());
+            translationalVector.setMagnitude(smallTranslationalPIDF.runPIDF() + smallTranslationalPIDFFeedForward);
+            translationalVector = MathFunctions.addVectors(translationalVector, smallTranslationalIntegralVector);
         } else {
-            translationalIntegral.updateError(translationalVector.getMagnitude());
-            translationalIntegralVector = MathFunctions.addVectors(translationalIntegralVector, new Vector(translationalIntegral.runPIDF() - previousTranslationalIntegral, translationalVector.getTheta()));
-            previousTranslationalIntegral = translationalIntegral.runPIDF();
+            largeTranslationalIntegral.updateError(translationalVector.getMagnitude());
+            largeTranslationalIntegralVector = MathFunctions.addVectors(largeTranslationalIntegralVector, new Vector(largeTranslationalIntegral.runPIDF() - previousLargeTranslationalIntegral, translationalVector.getTheta()));
+            previousLargeTranslationalIntegral = largeTranslationalIntegral.runPIDF();
 
-            translationalPIDF.updateError(translationalVector.getMagnitude());
-            translationalVector.setMagnitude(translationalPIDF.runPIDF() + translationalPIDFFeedForward);
-            translationalVector = MathFunctions.addVectors(translationalVector, translationalIntegralVector);
+            largeTranslationalPIDF.updateError(translationalVector.getMagnitude());
+            translationalVector.setMagnitude(largeTranslationalPIDF.runPIDF() + largeTranslationalPIDFFeedForward);
+            translationalVector = MathFunctions.addVectors(translationalVector, largeTranslationalIntegralVector);
         }
 
         translationalVector.setMagnitude(MathFunctions.clamp(translationalVector.getMagnitude(), 0, 1));
@@ -875,15 +782,15 @@ public class Follower {
     public Vector getCentripetalForceCorrection() {
         if (!useCentripetal) return new Vector();
         double curvature;
-        if (!teleopDrive) {
+        if (auto) {
             curvature = currentPath.getClosestPointCurvature();
         } else {
             double yPrime = averageVelocity.getYComponent() / averageVelocity.getXComponent();
             double yDoublePrime = averageAcceleration.getYComponent() / averageVelocity.getXComponent();
-            curvature = (yDoublePrime) / (Math.pow(Math.sqrt(1 + Math.pow(yPrime, 2)), 3));
+            curvature = (Math.pow(Math.sqrt(1 + Math.pow(yPrime, 2)), 3)) / (yDoublePrime);
         }
         if (Double.isNaN(curvature)) return new Vector();
-        centripetalVector = new Vector(MathFunctions.clamp(FollowerConstants.centripetalScaling * FollowerConstants.mass * Math.pow(MathFunctions.dotProduct(poseUpdater.getVelocity(), MathFunctions.normalizeVector(currentPath.getClosestPointTangentVector())), 2) * curvature, -1, 1), currentPath.getClosestPointTangentVector().getTheta() + Math.PI / 2 * MathFunctions.getSign(currentPath.getClosestPointNormalVector().getTheta()));
+        centripetalVector = new Vector(MathFunctions.clamp(robotConstants.centripetalScaling * robotConstants.mass * Math.pow(MathFunctions.dotProduct(poseUpdater.getVelocity(), MathFunctions.normalizeVector(currentPath.getClosestPointTangentVector())), 2) * curvature, -1, 1), currentPath.getClosestPointTangentVector().getTheta() + Math.PI / 2 * MathFunctions.getSign(currentPath.getClosestPointNormalVector().getTheta()));
         return centripetalVector;
     }
 
@@ -896,6 +803,15 @@ public class Follower {
      */
     public Pose getClosestPose() {
         return closestPose;
+    }
+
+    /**
+     * This sets whether or not the Follower is being used in auto or teleop.
+     *
+     * @param set sets auto or not
+     */
+    public void setAuto(boolean set) {
+        auto = set;
     }
 
     /**
@@ -972,7 +888,6 @@ public class Follower {
         telemetry.addData("total heading", poseUpdater.getTotalHeading());
         telemetry.addData("velocity magnitude", getVelocity().getMagnitude());
         telemetry.addData("velocity heading", getVelocity().getTheta());
-        driveKalmanFilter.debug(telemetry);
         telemetry.update();
         if (drawOnDashboard) {
             Drawing.drawDebug(this);
@@ -1015,5 +930,4 @@ public class Follower {
     public DashboardPoseTracker getDashboardPoseTracker() {
         return dashboardPoseTracker;
     }
-
 }

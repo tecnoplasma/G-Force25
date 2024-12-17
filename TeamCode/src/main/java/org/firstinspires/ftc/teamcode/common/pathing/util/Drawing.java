@@ -5,12 +5,14 @@ import com.acmerobotics.dashboard.canvas.Canvas;
 import com.acmerobotics.dashboard.telemetry.TelemetryPacket;
 
 import org.firstinspires.ftc.teamcode.common.pathing.follower.Follower;
+import org.firstinspires.ftc.teamcode.common.subsystem.followerSubsystem;
 import org.firstinspires.ftc.teamcode.common.pathing.localization.Pose;
 import org.firstinspires.ftc.teamcode.common.pathing.pathGeneration.MathFunctions;
 import org.firstinspires.ftc.teamcode.common.pathing.pathGeneration.Path;
 import org.firstinspires.ftc.teamcode.common.pathing.pathGeneration.PathChain;
 import org.firstinspires.ftc.teamcode.common.pathing.pathGeneration.Point;
 import org.firstinspires.ftc.teamcode.common.pathing.pathGeneration.Vector;
+import org.firstinspires.ftc.teamcode.common.subsystem.followerSubsystem;
 
 /**
  * This is the Drawing class. It handles the drawing of stuff on FTC Dashboard, like the robot.
@@ -20,14 +22,11 @@ import org.firstinspires.ftc.teamcode.common.pathing.pathGeneration.Vector;
  * @version 1.0, 4/22/2024
  */
 public class Drawing {
-    public static final double ROBOT_RADIUS = 9;
-
     private static TelemetryPacket packet;
 
     /**
      * This draws everything that will be used in the Follower's telemetryDebug() method. This takes
      * a Follower as an input, so an instance of the DashbaordDrawingHandler class is not needed.
-     *
      * @param follower
      */
     public static void drawDebug(Follower follower) {
@@ -38,9 +37,19 @@ public class Drawing {
         }
         drawPoseHistory(follower.getDashboardPoseTracker(), "#4CAF50");
         drawRobot(follower.getPose(), "#4CAF50");
-
         sendPacket();
     }
+    public static void drawDebug(followerSubsystem follower) {
+        if (follower.getCurrentPath() != null) {
+            drawPath(follower.getCurrentPath(), "#3F51B5");
+            Point closestPoint = follower.getPointFromPath(follower.getCurrentPath().getClosestPointTValue());
+            drawRobot(new Pose(closestPoint.getX(), closestPoint.getY(), follower.getCurrentPath().getHeadingGoal(follower.getCurrentPath().getClosestPointTValue())), "#3F51B5");
+        }
+        drawPoseHistory(follower.getDashboardPoseTracker(), "#4CAF50");
+        drawRobot(follower.getPose(), "#4CAF50");
+        sendPacket();
+    }
+
 
     /**
      * This adds instructions to the current packet to draw a robot at a specified Pose with a specified
@@ -118,10 +127,12 @@ public class Drawing {
      * @param t the Point to draw at
      */
     public static void drawRobotOnCanvas(Canvas c, Point t) {
+        final double ROBOT_RADIUS = 9;
+
         c.setStrokeWidth(1);
         c.strokeCircle(t.getX(), t.getY(), ROBOT_RADIUS);
 
-        Vector halfv = new Vector(0.5 * ROBOT_RADIUS, t.getTheta());
+        Vector halfv = new Vector(0.5*ROBOT_RADIUS, t.getTheta());
         Vector p1 = MathFunctions.addVectors(halfv, new Vector(t.getR(), t.getTheta()));
         Vector p2 = MathFunctions.addVectors(p1, halfv);
         c.strokeLine(p1.getXComponent(), p1.getYComponent(), p2.getXComponent(), p2.getYComponent());
@@ -135,6 +146,8 @@ public class Drawing {
      * @param t the Pose to draw at
      */
     public static void drawRobotOnCanvas(Canvas c, Pose t) {
+        final double ROBOT_RADIUS = 9;
+
         c.strokeCircle(t.getX(), t.getY(), ROBOT_RADIUS);
         Vector v = t.getHeadingVector();
         v.setMagnitude(v.getMagnitude() * ROBOT_RADIUS);

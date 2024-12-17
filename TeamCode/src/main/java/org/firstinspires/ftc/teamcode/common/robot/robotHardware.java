@@ -30,7 +30,7 @@ import org.firstinspires.ftc.teamcode.common.pathing.localization.PoseUpdater;
 import org.firstinspires.ftc.teamcode.common.robot.sensors.LimitSwitch;
 import org.firstinspires.ftc.teamcode.common.robot.sensors.Potentiometer;
 import org.firstinspires.ftc.teamcode.common.robot.sensors.Sensors;
-import org.firstinspires.ftc.teamcode.common.subsystem.armSubsytem;
+import org.firstinspires.ftc.teamcode.common.subsystem.armSubsystem;
 import org.firstinspires.ftc.teamcode.common.subsystem.linkageSubsystem;
 import org.firstinspires.ftc.teamcode.common.subsystem.followerSubsystem;
 
@@ -73,7 +73,7 @@ public class robotHardware {
 
     private ArrayList<Subsystem> subsystems;
 
-    public armSubsytem armSub;
+    public armSubsystem armSub;
     public linkageSubsystem linkageSub;
     public followerSubsystem follower;
     public List<LynxModule> modules;
@@ -202,7 +202,7 @@ public class robotHardware {
         pivot.setAngularRange(0.53,0,0.87,Math.toRadians(90));
         grabber.setAngularRange(0,0,1,Math.toRadians(90));
 
-        armSub = new armSubsytem();
+        armSub = new armSubsystem();
         linkageSub = new linkageSubsystem();
         follower = new followerSubsystem();
 
