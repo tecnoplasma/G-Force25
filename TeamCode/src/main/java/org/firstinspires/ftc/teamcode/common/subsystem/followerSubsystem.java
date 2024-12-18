@@ -210,7 +210,7 @@ public class followerSubsystem extends JSubsystem {
     }
 
     /**
-     * This returns the current acceleration of the robot as a Vector.
+     ll;molknmm* This returns the current acceleration of the robot as a Vector.
      *
      * @return returns the current acceleration as a Vector.
      */

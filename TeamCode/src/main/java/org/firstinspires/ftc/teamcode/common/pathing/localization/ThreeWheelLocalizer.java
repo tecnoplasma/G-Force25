@@ -1,111 +1,98 @@
-package org.firstinspires.ftc.teamcode.common.pathing.localization.localizers;
+package org.firstinspires.ftc.teamcode.common.pathing.localization;
 
 import com.acmerobotics.dashboard.config.Config;
-import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
-import com.qualcomm.robotcore.hardware.IMU;
 
-import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
-import org.firstinspires.ftc.teamcode.common.pathing.localization.Encoder;
-import org.firstinspires.ftc.teamcode.common.pathing.localization.Localizer;
-import org.firstinspires.ftc.teamcode.common.pathing.localization.Matrix;
-import org.firstinspires.ftc.teamcode.common.pathing.localization.Pose;
 import org.firstinspires.ftc.teamcode.common.pathing.pathGeneration.MathFunctions;
 import org.firstinspires.ftc.teamcode.common.pathing.pathGeneration.Vector;
 import org.firstinspires.ftc.teamcode.common.pathing.util.NanoTimer;
 
 /**
- * This is the TwoWheelLocalizer class. This class extends the Localizer superclass and is a
- * localizer that uses the two wheel odometry with IMU set up. The diagram below, which is modified from
+ * This is the ThreeWheelLocalizer class. This class extends the Localizer superclass and is a
+ * localizer that uses the three wheel odometry set up. The diagram below, which is taken from
  * Road Runner, shows a typical set up.
  *
- * The view is from the top of the robot looking downwards.
+ * The view is from the bottom of the robot looking upwards.
  *
- * left on robot is the y positive direction
+ * left on robot is y pos
  *
- * forward on robot is the x positive direction
+ * front on robot is x pos
  *
-*                         forward (x positive)
- *                                △
- *                                |
- *                                |
- *                         /--------------\
- *                         |              |
- *                         |              |
- *                         |           || |
- *  left (y positive) <--- |           || |  
- *                         |     ____     |
- *                         |     ----     |
- *                         \--------------/
+ *    /--------------\
+ *    |     ____     |
+ *    |     ----     |
+ *    | ||        || |
+ *    | ||        || |   left (y pos)
+ *    |              |
+ *    |              |
+ *    \--------------/
+ *      front (x pos)
  *
  * @author Anyi Lin - 10158 Scott's Bots
  * @version 1.0, 4/2/2024
  */
 @Config
-public class TwoWheelLocalizer extends Localizer { // todo: make two wheel odo work
+public class ThreeWheelLocalizer extends Localizer {
     private HardwareMap hardwareMap;
-    private IMU imu;
     private Pose startPose;
     private Pose displacementPose;
     private Pose currentVelocity;
     private Matrix prevRotationMatrix;
     private NanoTimer timer;
     private long deltaTimeNano;
-    private Encoder forwardEncoder;
+    private Encoder leftEncoder;
+    private Encoder rightEncoder;
     private Encoder strafeEncoder;
-    private Pose forwardEncoderPose;
+    private Pose leftEncoderPose;
+    private Pose rightEncoderPose;
     private Pose strafeEncoderPose;
-    private double previousIMUOrientation;
-    private double deltaRadians;
     private double totalHeading;
-    public static double FORWARD_TICKS_TO_INCHES = 8192 * 1.37795 * 2 * Math.PI * 0.5008239963;
-    public static double STRAFE_TICKS_TO_INCHES = 8192 * 1.37795 * 2 * Math.PI * 0.5018874659;
-
+    public static double FORWARD_TICKS_TO_INCHES = 0.0005191;//8192 * 1.37795 * 2 * Math.PI * 0.5008239963;
+    public static double STRAFE_TICKS_TO_INCHES = 0.0005191;//8192 * 1.37795 * 2 * Math.PI * 0.5018874659;
+    public static double TURN_TICKS_TO_RADIANS = -0.000527349739;//8192 * 1.37795 * 2 * Math.PI * 0.5;
     /**
-     * This creates a new TwoWheelLocalizer from a HardwareMap, with a starting Pose at (0,0)
+     * This creates a new ThreeWheelLocalizer from a HardwareMap, with a starting Pose at (0,0)
      * facing 0 heading.
      *
      * @param map the HardwareMap
      */
-    public TwoWheelLocalizer(HardwareMap map) {
+    public ThreeWheelLocalizer(HardwareMap map) {
         this(map, new Pose());
     }
 
     /**
-     * This creates a new TwoWheelLocalizer from a HardwareMap and a Pose, with the Pose
+     * This creates a new ThreeWheelLocalizer from a HardwareMap and a Pose, with the Pose
      * specifying the starting pose of the localizer.
      *
      * @param map the HardwareMap
      * @param setStartPose the Pose to start from
      */
-    public TwoWheelLocalizer(HardwareMap map, Pose setStartPose) {
+    public ThreeWheelLocalizer(HardwareMap map, Pose setStartPose) {
         // TODO: replace these with your encoder positions
-        forwardEncoderPose = new Pose(-18.5/25.4 - 0.1, 164.4/25.4, 0);
-        strafeEncoderPose = new Pose(-107.9/25.4+0.25, -1.1/25.4-0.23, Math.toRadians(90));
+        leftEncoderPose = new Pose(-1.89, 5, 0);
+        rightEncoderPose = new Pose(-1.89, -5, 0);
+        strafeEncoderPose = new Pose(4.336, 0, Math.toRadians(90));
 
         hardwareMap = map;
 
-        imu = hardwareMap.get(IMU.class, "imu");
-        // TODO: replace this with your IMU's orientation
-        imu.initialize(new IMU.Parameters(new RevHubOrientationOnRobot(RevHubOrientationOnRobot.LogoFacingDirection.UP, RevHubOrientationOnRobot.UsbFacingDirection.LEFT)));
-
         // TODO: replace these with your encoder ports
-        forwardEncoder = new Encoder(hardwareMap.get(DcMotorEx.class, "leftRear"));
-        strafeEncoder = new Encoder(hardwareMap.get(DcMotorEx.class, "strafeEncoder"));
+        leftEncoder = new Encoder(hardwareMap.get(DcMotorEx.class, "leftFront"));
+        rightEncoder = new Encoder(hardwareMap.get(DcMotorEx.class, "leftBack"));
+        strafeEncoder = new Encoder(hardwareMap.get(DcMotorEx.class, "rightFront"));
 
         // TODO: reverse any encoders necessary
-        forwardEncoder.setDirection(Encoder.REVERSE);
-        strafeEncoder.setDirection(Encoder.FORWARD);
+        leftEncoder.setDirection(Encoder.REVERSE);
+        strafeEncoder.setDirection(Encoder.REVERSE);
 
         setStartPose(setStartPose);
         timer = new NanoTimer();
         deltaTimeNano = 1;
         displacementPose = new Pose();
         currentVelocity = new Pose();
+        totalHeading = 0;
 
-        previousIMUOrientation = MathFunctions.normalizeAngle(imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.RADIANS));
-        deltaRadians = 0;
+        resetEncoders();
     }
 
     /**
@@ -137,6 +124,9 @@ public class TwoWheelLocalizer extends Localizer { // todo: make two wheel odo w
     public Vector getVelocityVector() {
         return currentVelocity.getVector();
     }
+    public void periodic(){
+        update();
+    }
 
     /**
      * This sets the start pose. Changing the start pose should move the robot as if all its
@@ -163,7 +153,7 @@ public class TwoWheelLocalizer extends Localizer { // todo: make two wheel odo w
         prevRotationMatrix.set(2, 2, 1.0);
     }
 
-    /**
+    /*
      * This sets the current pose estimate. Changing this should just change the robot's current
      * pose estimate, not anything to do with the start pose.
      *
@@ -177,8 +167,8 @@ public class TwoWheelLocalizer extends Localizer { // todo: make two wheel odo w
 
     /**
      * This updates the elapsed time timer that keeps track of time between updates, as well as the
-     * change position of the Encoders and the IMU readings. Then, the robot's global change in
-     * position is calculated using the pose exponential method.
+     * change position of the Encoders. Then, the robot's global change in position is calculated
+     * using the pose exponential method.
      */
     @Override
     public void update() {
@@ -208,45 +198,43 @@ public class TwoWheelLocalizer extends Localizer { // todo: make two wheel odo w
         globalDeltas = Matrix.multiply(Matrix.multiply(prevRotationMatrix, transformation), robotDeltas);
 
         displacementPose.add(new Pose(globalDeltas.get(0, 0), globalDeltas.get(1, 0), globalDeltas.get(2, 0)));
-        currentVelocity = new Pose(globalDeltas.get(0, 0) / (deltaTimeNano / Math.pow(10.0, 9)), globalDeltas.get(1, 0) / (deltaTimeNano / Math.pow(10.0, 9)), globalDeltas.get(2, 0) / (deltaTimeNano / Math.pow(10.0, 9)));
+        currentVelocity = new Pose(globalDeltas.get(0, 0) / (deltaTimeNano * Math.pow(10.0, 9)), globalDeltas.get(1, 0) / (deltaTimeNano * Math.pow(10.0, 9)), globalDeltas.get(2, 0) / (deltaTimeNano * Math.pow(10.0, 9)));
 
         totalHeading += globalDeltas.get(2, 0);
     }
 
     /**
-     * This updates the Encoders as well as the IMU.
+     * This updates the Encoders.
      */
     public void updateEncoders() {
-        forwardEncoder.update();
+        leftEncoder.update();
+        rightEncoder.update();
         strafeEncoder.update();
-
-        double currentIMUOrientation = MathFunctions.normalizeAngle(imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.RADIANS));
-        deltaRadians = MathFunctions.getTurnDirection(previousIMUOrientation, currentIMUOrientation) * MathFunctions.getSmallestAngleDifference(currentIMUOrientation, previousIMUOrientation);
-        previousIMUOrientation = currentIMUOrientation;
     }
 
     /**
      * This resets the Encoders.
      */
     public void resetEncoders() {
-        forwardEncoder.reset();
+        leftEncoder.reset();
+        rightEncoder.reset();
         strafeEncoder.reset();
     }
 
     /**
      * This calculates the change in position from the perspective of the robot using information
-     * from the Encoders and IMU.
+     * from the Encoders.
      *
      * @return returns a Matrix containing the robot relative movement.
      */
     public Matrix getRobotDeltas() {
         Matrix returnMatrix = new Matrix(3,1);
         // x/forward movement
-        returnMatrix.set(0,0, FORWARD_TICKS_TO_INCHES * (forwardEncoder.getDeltaPosition() - forwardEncoderPose.getY() * deltaRadians));
+        returnMatrix.set(0,0, FORWARD_TICKS_TO_INCHES * ((rightEncoder.getDeltaPosition() * leftEncoderPose.getY() - leftEncoder.getDeltaPosition() * rightEncoderPose.getY()) / (leftEncoderPose.getY() - rightEncoderPose.getY())));
         //y/strafe movement
-        returnMatrix.set(1,0, STRAFE_TICKS_TO_INCHES * (strafeEncoder.getDeltaPosition() - strafeEncoderPose.getX() * deltaRadians));
+        returnMatrix.set(1,0, STRAFE_TICKS_TO_INCHES * (strafeEncoder.getDeltaPosition() - strafeEncoderPose.getX() * ((rightEncoder.getDeltaPosition() - leftEncoder.getDeltaPosition()) / (leftEncoderPose.getY() - rightEncoderPose.getY()))));
         // theta/turning
-        returnMatrix.set(2,0, deltaRadians);
+        returnMatrix.set(2,0, TURN_TICKS_TO_RADIANS * ((rightEncoder.getDeltaPosition() - leftEncoder.getDeltaPosition()) / (leftEncoderPose.getY() - rightEncoderPose.getY())));
         return returnMatrix;
     }
 
@@ -287,23 +275,6 @@ public class TwoWheelLocalizer extends Localizer { // todo: make two wheel odo w
      * @return returns the turning ticks to radians multiplier
      */
     public double getTurningMultiplier() {
-        return 1;
-    }
-
-    /**
-     * This resets the IMU.
-     */
-    public void resetIMU() {
-        imu.resetYaw();
-    }
-
-    /**
-     * This is returns the IMU.
-     *
-     * @return returns the IMU
-     */
-    @Override
-    public IMU getIMU() {
-        return imu;
+        return TURN_TICKS_TO_RADIANS;
     }
 }

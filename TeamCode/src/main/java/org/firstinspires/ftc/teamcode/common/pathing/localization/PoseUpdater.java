@@ -1,11 +1,9 @@
 package org.firstinspires.ftc.teamcode.common.pathing.localization;
 
-import com.qualcomm.hardware.lynx.LynxModule;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.IMU;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
-import org.firstinspires.ftc.teamcode.common.pathing.localization.localizers.ThreeWheelLocalizer;
 import org.firstinspires.ftc.teamcode.common.pathing.pathGeneration.MathFunctions;
 import org.firstinspires.ftc.teamcode.common.pathing.pathGeneration.Vector;
 
@@ -19,7 +17,9 @@ import org.firstinspires.ftc.teamcode.common.pathing.pathGeneration.Vector;
  * @version 1.0, 3/4/2024
  */
 public class PoseUpdater {
-    private HardwareMap hardwareMap;
+
+
+    private IMU imu;
 
     private Localizer localizer;
 
@@ -42,6 +42,12 @@ public class PoseUpdater {
     private long previousPoseTime;
     private long currentPoseTime;
 
+    /**
+     * Creates a new PoseUpdater from a HardwareMap and a Localizer.
+     *
+     * @param
+     * @param localizer the Localizer
+     */
     public PoseUpdater(Localizer localizer) {
 
 
@@ -250,10 +256,9 @@ public class PoseUpdater {
      */
     public Vector getVelocity() {
         if (currentVelocity == null) {
-//            currentVelocity = new Vector();
-//            currentVelocity.setOrthogonalComponents(getPose().getX() - previousPose.getX(), getPose().getY() - previousPose.getY());
-//            currentVelocity.setMagnitude(MathFunctions.distance(getPose(), previousPose) / ((currentPoseTime - previousPoseTime) / Math.pow(10.0, 9)));
-            currentVelocity = localizer.getVelocityVector();
+            currentVelocity = new Vector();
+            currentVelocity.setOrthogonalComponents(getPose().getX() - previousPose.getX(), getPose().getY() - previousPose.getY());
+            currentVelocity.setMagnitude(MathFunctions.distance(getPose(), previousPose) / ((currentPoseTime - previousPoseTime) / Math.pow(10.0, 9)));
             return MathFunctions.copyVector(currentVelocity);
         } else {
             return MathFunctions.copyVector(currentVelocity);
@@ -287,6 +292,31 @@ public class PoseUpdater {
     }
 
     /**
+     * This resets the heading of the robot to the IMU's heading, using Road Runner's pose reset.
+     */
+    public void resetHeadingToIMU() {
+        localizer.setPose(new Pose(getPose().getX(), getPose().getY(), getNormalizedIMUHeading() + startingPose.getHeading()));
+    }
+
+    /**
+     * This resets the heading of the robot to the IMU's heading, using offsets instead of Road
+     * Runner's pose reset. This way, it's faster, but this can be wiped with the resetOffsets()
+     * method.
+     */
+    public void resetHeadingToIMUWithOffsets() {
+        setCurrentPoseWithOffset(new Pose(getPose().getX(), getPose().getY(), getNormalizedIMUHeading() + startingPose.getHeading()));
+    }
+
+    /**
+     * This returns the IMU heading normalized to be between [0, 2 PI] radians.
+     *
+     * @return returns the normalized IMU heading.
+     */
+    public double getNormalizedIMUHeading() {
+        return MathFunctions.normalizeAngle(-imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.RADIANS));
+    }
+
+    /**
      * This returns the total number of radians the robot has turned.
      *
      * @return the total heading.
@@ -303,5 +333,4 @@ public class PoseUpdater {
     public Localizer getLocalizer() {
         return localizer;
     }
-
 }

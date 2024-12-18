@@ -1,62 +1,86 @@
 package org.firstinspires.ftc.teamcode.common.pathing.examples;
 
-import static org.firstinspires.ftc.teamcode.common.pathing.tuning.FollowerConstants.leftFrontMotorName;
-import static org.firstinspires.ftc.teamcode.common.pathing.tuning.FollowerConstants.leftRearMotorName;
-import static org.firstinspires.ftc.teamcode.common.pathing.tuning.FollowerConstants.rightFrontMotorName;
-import static org.firstinspires.ftc.teamcode.common.pathing.tuning.FollowerConstants.rightRearMotorName;
-
+import com.arcrobotics.ftclib.gamepad.GamepadEx;
+import com.arcrobotics.ftclib.gamepad.GamepadKeys;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 
-import org.firstinspires.ftc.teamcode.common.pathing.follower.Follower;
+import org.firstinspires.ftc.teamcode.common.CenterstageConstants;
+import org.firstinspires.ftc.teamcode.common.pathing.pathGeneration.MathFunctions;
+import org.firstinspires.ftc.teamcode.common.pathing.pathGeneration.Vector;
+import org.firstinspires.ftc.teamcode.common.robot.robotHardware;
 
 /**
  * This is the TeleOpEnhancements OpMode. It is an example usage of the TeleOp enhancements that
- * Pedro Pathing is capable of.
+ * Jayveer Pathing is capable of.
  *
- * @author Anyi Lin - 10158 Scott's Bots
- * @author Aaron Yang - 10158 Scott's Bots
- * @author Harrison Womack - 10158 Scott's Bots
+ * @author Jayveer Kocchar - 19013 G-Force
  * @version 1.0, 3/21/2024
  */
-@TeleOp(name = "Pedro Pathing TeleOp Enhancements", group = "Test")
+@TeleOp(name = "Jayveer Pathing TeleOp Enhancements", group = "Test")
+@Disabled
 public class TeleOpEnhancements extends OpMode {
-    private Follower follower;
+    private final robotHardware robot = robotHardware.getInstance();
+
+    GamepadEx pad1;
 
     private DcMotorEx leftFront;
     private DcMotorEx leftRear;
     private DcMotorEx rightFront;
     private DcMotorEx rightRear;
 
+    private Vector driveVector;
+    private Vector headingVector;
+
     /**
      * This initializes the drive motors as well as the Follower and motion Vectors.
      */
     @Override
     public void init() {
-        follower = new Follower(hardwareMap);
+        robot.init(hardwareMap);
+        robot.follower.setAuto(CenterstageConstants.IS_AUTO);
+        robot.follower.read();
+        robot.follower.periodic();
+        robot.poseUpdater.periodic();
+        robot.follower.write();
 
-        leftFront = hardwareMap.get(DcMotorEx.class, leftFrontMotorName);
-        leftRear = hardwareMap.get(DcMotorEx.class, leftRearMotorName);
-        rightRear = hardwareMap.get(DcMotorEx.class, rightRearMotorName);
-        rightFront = hardwareMap.get(DcMotorEx.class, rightFrontMotorName);
+        pad1=new GamepadEx(gamepad1);
+
+        leftFront = robot.leftFront;
+        leftRear = robot.leftRear;
+        rightRear = robot.rightRear;
+        rightFront = robot.rightFront   ;
 
         leftFront.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         leftRear.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         rightRear.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         rightFront.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
-        follower.startTeleopDrive();
+        driveVector = new Vector();
+        headingVector = new Vector();
     }
 
     /**
-     * This runs the OpMode. This is only drive control with Pedro Pathing live centripetal force
+     * This runs the OpMode. This is only drive control with Jayveer Pathing live centripetal force
      * correction.
      */
     @Override
     public void loop() {
-        follower.setTeleOpMovementVectors(-gamepad1.left_stick_y, -gamepad1.left_stick_x, -gamepad1.right_stick_x);
-        follower.update();
+        robot.follower.read();
+
+        driveVector.setOrthogonalComponents(-pad1.getLeftY(), -pad1.getLeftX());
+        driveVector.setMagnitude(MathFunctions.clamp(driveVector.getMagnitude(), 0, 1));
+        driveVector.rotateVector(robot.follower.getPose().getHeading());
+
+        headingVector.setComponents(-pad1.getTrigger(GamepadKeys.Trigger.LEFT_TRIGGER)+pad1.getTrigger(GamepadKeys.Trigger.RIGHT_TRIGGER), robot.follower.getPose().getHeading());
+
+        robot.follower.setMovementVectors(robot.follower.getCentripetalForceCorrection(), headingVector, driveVector);
+
+        robot.follower.periodic();
+        robot.poseUpdater.periodic();
+        robot.follower.write();
     }
 }

@@ -1,7 +1,7 @@
 package org.firstinspires.ftc.teamcode.common.pathing.pathGeneration;
 
 
-import org.firstinspires.ftc.teamcode.common.pathing.tuning.FollowerConstants;
+import org.firstinspires.ftc.teamcode.common.robot.robotConstants;
 
 import java.util.ArrayList;
 
@@ -26,7 +26,7 @@ public class BezierCurve {
 
     private Vector endTangent = new Vector();
 
-    private final int APPROXIMATION_STEPS = FollowerConstants.APPROXIMATION_STEPS;
+    private final int APPROXIMATION_STEPS = robotConstants.APPROXIMATION_STEPS;
 
     private final int DASHBOARD_DRAWING_APPROXIMATION_STEPS = 100;
 
