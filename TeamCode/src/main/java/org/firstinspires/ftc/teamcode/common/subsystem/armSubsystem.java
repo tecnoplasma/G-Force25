@@ -9,8 +9,6 @@ import org.jetbrains.annotations.NotNull;
 
 public class armSubsystem extends JSubsystem {
     robotHardware robot = robotHardware.getInstance();
-    public int slideTargetPosition = 0;
-    private int slideTargetRow = 0;
     armState pivotState;
     armState pitchState;
     grabberState grabState;
@@ -91,21 +89,11 @@ public class armSubsystem extends JSubsystem {
                 grabberPos = robotConstants.grabPos;
                 break;
         }
-        if(slideTargetRow!=0){
-            slideTargetPosition = (slideTargetRow-1)*robotConstants.slideRowIncreaseTicks+robotConstants.slideFirstRowTicks;}
-        else{
-            slideTargetPosition = 0;
-        }
-        if(rollAngle != 0 && rollAngle != Math.toRadians(180)) slideTargetPosition+=robotConstants.slideAngleIncreaseTicks;
-
-        robot.lift.setTargetPosition(slideTargetPosition);
-        robot.lift.periodic();
 
 
     }
     @Override
     public void write() {
-        robot.lift.write();
 
         robot.leftPitch.setAngle(pitchTargetAngle);
         robot.rightPitch.setAngle(pitchTargetAngle);
@@ -115,14 +103,10 @@ public class armSubsystem extends JSubsystem {
     }
     @Override
     public void reset() {
-        slideTargetPosition = 0;
         pitchState = armState.wait;
         pivotState = armState.wait;
         grabState = grabberState.release;
 
-    }
-    public void setTargetPosition(int position){
-        slideTargetPosition = position;
     }
     public boolean isReached(){
         return (robot.lift.hasReached());
@@ -143,13 +127,6 @@ public class armSubsystem extends JSubsystem {
     }
     public void updateGrabberState(@NotNull armSubsystem.grabberState state) {
         this.grabState = state;
-    }
-    public void setSlideTargetRow(int row){
-        slideTargetRow = row;
-    }
-    public int getSlideTargetRow() {return slideTargetRow;}
-    public void setFeedForward(double ff){
-        robot.lift.setFeedforward(JActuator.FeedforwardMode.CONSTANT, ff);
     }
     public grabberState getGrabState(){
         return grabState;
