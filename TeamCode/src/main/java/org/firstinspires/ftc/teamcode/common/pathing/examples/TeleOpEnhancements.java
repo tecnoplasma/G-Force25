@@ -8,7 +8,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 
-import org.firstinspires.ftc.teamcode.common.CenterstageConstants;
+import org.firstinspires.ftc.teamcode.common.IntoTheDeepConstants;
 import org.firstinspires.ftc.teamcode.common.pathing.pathGeneration.MathFunctions;
 import org.firstinspires.ftc.teamcode.common.pathing.pathGeneration.Vector;
 import org.firstinspires.ftc.teamcode.common.robot.robotHardware;
@@ -41,7 +41,7 @@ public class TeleOpEnhancements extends OpMode {
     @Override
     public void init() {
         robot.init(hardwareMap);
-        robot.follower.setAuto(CenterstageConstants.IS_AUTO);
+        robot.follower.setAuto(IntoTheDeepConstants.IS_AUTO);
         robot.follower.read();
         robot.follower.periodic();
         robot.poseUpdater.periodic();
