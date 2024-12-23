@@ -3,7 +3,6 @@ package org.firstinspires.ftc.teamcode.common.subsystem;
 import org.firstinspires.ftc.teamcode.common.IntoTheDeepConstants;
 import org.firstinspires.ftc.teamcode.common.robot.robotConstants;
 import org.firstinspires.ftc.teamcode.common.robot.robotHardware;
-import org.firstinspires.ftc.teamcode.common.util.wrappers.JActuator;
 import org.firstinspires.ftc.teamcode.common.util.wrappers.JSubsystem;
 import org.jetbrains.annotations.NotNull;
 
@@ -95,8 +94,7 @@ public class armSubsystem extends JSubsystem {
     @Override
     public void write() {
 
-        robot.leftPitch.setAngle(pitchTargetAngle);
-        robot.rightPitch.setAngle(pitchTargetAngle);
+        robot.pitch.setAngle(pitchTargetAngle);
         robot.pivot.setAngle(pivotTargetAngle);
         robot.grabber.setPosition(grabberPos);
         robot.roll.setAngle(targetRollAngle);
@@ -119,13 +117,13 @@ public class armSubsystem extends JSubsystem {
         rollAngle = angle;
     }
     public double getRollAngle(){return rollAngle;}
-    public void updatePitchState(@NotNull armSubsystem.armState state) {
+    public void updatePitchState(@NotNull armState state) {
         this.pitchState = state;
     }
-    public void updatePivotState(@NotNull armSubsystem.armState state) {
+    public void updatePivotState(@NotNull armState state) {
         this.pivotState = state;
     }
-    public void updateGrabberState(@NotNull armSubsystem.grabberState state) {
+    public void updateGrabberState(@NotNull grabberState state) {
         this.grabState = state;
     }
     public grabberState getGrabState(){

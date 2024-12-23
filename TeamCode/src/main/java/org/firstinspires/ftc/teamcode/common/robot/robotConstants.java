@@ -7,7 +7,6 @@ import org.firstinspires.ftc.teamcode.common.pathing.pathGeneration.MathFunction
 import org.firstinspires.ftc.teamcode.common.pathing.pathGeneration.Point;
 import org.firstinspires.ftc.teamcode.common.pathing.pathGeneration.Vector;
 import org.firstinspires.ftc.teamcode.common.pathing.util.CustomPIDFCoefficients;
-import org.firstinspires.ftc.teamcode.common.util.MathUtils;
 
 /**
  * This is the FollowerConstants class. It holds many constants and parameters for various parts of

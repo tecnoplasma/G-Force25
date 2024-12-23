@@ -6,8 +6,8 @@ import com.arcrobotics.ftclib.controller.PIDController;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.HardwareDevice;
 
-import org.firstinspires.ftc.teamcode.common.robot.sensors.Sensors;
 import org.firstinspires.ftc.teamcode.common.robot.robotHardware;
+import org.firstinspires.ftc.teamcode.common.robot.sensors.Sensors;
 
 import java.util.ArrayList;
 import java.util.HashMap;

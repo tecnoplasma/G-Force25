@@ -6,11 +6,8 @@ import org.firstinspires.ftc.teamcode.common.robot.robotConstants;
 import org.firstinspires.ftc.teamcode.common.robot.robotHardware;
 import org.firstinspires.ftc.teamcode.common.util.MathUtils;
 import org.firstinspires.ftc.teamcode.common.util.wrappers.JActuator;
-import org.firstinspires.ftc.teamcode.common.robot.sensors.Sensors;
 import org.firstinspires.ftc.teamcode.common.util.wrappers.JSubsystem;
 import org.jetbrains.annotations.NotNull;
-
-import java.util.ArrayList;
 
 public class linkageSubsystem extends JSubsystem {
     robotHardware robot = robotHardware.getInstance();
@@ -28,8 +25,8 @@ public class linkageSubsystem extends JSubsystem {
 
     @Override
     public void read(){
-        robot.linkage.read();
-        robot.lift.read();
+//        robot.linkage.read();
+//        robot.lift.read();
     }
     @Override
     public void periodic() {
@@ -51,15 +48,15 @@ public class linkageSubsystem extends JSubsystem {
                  }
                 break;
         }
-        robot.linkage.setTargetPosition(linkTargetAngle);
-        robot.linkage.periodic();
-        robot.lift.setTargetPosition(slideTargetPosition);
-        robot.lift.periodic();
+//        robot.linkage.setTargetPosition(linkTargetAngle);
+//        robot.linkage.periodic();
+//        robot.lift.setTargetPosition(slideTargetPosition);
+//        robot.lift.periodic();
     }
     @Override
     public void write() {
-        robot.linkage.write();
-        robot.lift.write();
+//        robot.linkage.write();
+//        robot.lift.write();
     }
 
 
@@ -67,7 +64,7 @@ public class linkageSubsystem extends JSubsystem {
     public void reset() {
         state = linkageState.up;
     }
-    public void updateState(@NotNull linkageSubsystem.linkageState state) {
+    public void updateState(@NotNull linkageState state) {
         this.state = state;
     }
     public void setTargetPosition(int position){

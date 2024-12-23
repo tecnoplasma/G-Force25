@@ -26,14 +26,12 @@ import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.teamcode.common.IntoTheDeepConstants;
 import org.firstinspires.ftc.teamcode.common.pathing.localization.FusionLocalizer;
 import org.firstinspires.ftc.teamcode.common.pathing.localization.PoseUpdater;
-
 import org.firstinspires.ftc.teamcode.common.robot.sensors.LimitSwitch;
 import org.firstinspires.ftc.teamcode.common.robot.sensors.Potentiometer;
 import org.firstinspires.ftc.teamcode.common.robot.sensors.Sensors;
 import org.firstinspires.ftc.teamcode.common.subsystem.armSubsystem;
-import org.firstinspires.ftc.teamcode.common.subsystem.linkageSubsystem;
 import org.firstinspires.ftc.teamcode.common.subsystem.followerSubsystem;
-
+import org.firstinspires.ftc.teamcode.common.subsystem.linkageSubsystem;
 import org.firstinspires.ftc.teamcode.common.util.wrappers.JActuator;
 import org.firstinspires.ftc.teamcode.common.util.wrappers.JServo;
 import org.firstinspires.ftc.vision.VisionPortal;
@@ -56,7 +54,7 @@ public class robotHardware {
     private static robotHardware instance = null;
     private boolean enabled;
 
-    public JServo leftPitch, rightPitch, pivot, roll, grabber;
+    public JServo pitch, pivot, roll, grabber;
     public DcMotorEx leftFront, leftRear, rightFront, rightRear;
     public List<DcMotorEx> driveMotors;
     public DcMotorEx linkageMotor, leftSlideMotor, rightSlideMotor;
@@ -130,27 +128,10 @@ public class robotHardware {
         rightSlideMotor = hardwareMap.get(DcMotorEx.class, "slideRight");
         linkageMotor = hardwareMap.get(DcMotorEx.class, "linkageMotor");
 
-//        transferFlap = new JServo(hardwareMap.get(Servo.class, "flapServo"));
-//        v4Bar = new JServo(hardwareMap.get(Servo.class, "fourBarServo"));
-//        fingerRight = new JServo(hardwareMap.get(Servo.class, "fingerServoRight"));
-//        fingerLeft = new JServo(hardwareMap.get(Servo.class, "fingerServoLeft"));
         roll = new JServo(hardwareMap.get(Servo.class, "wristServo"));
         pivot = new JServo(hardwareMap.get(Servo.class, "pivotServo"));
-        leftPitch = new JServo(hardwareMap.get(Servo.class, "pitchServoLeft"));
-        rightPitch = new JServo(hardwareMap.get(Servo.class, "pitchServoRight"));
+        pitch = new JServo(hardwareMap.get(Servo.class, "pitchServo"));
         grabber = new JServo(hardwareMap.get(Servo.class,"grabServo"));
-//        droneServo = new JServo(hardwareMap.get(Servo.class, "droneLaunchServo"));
-//        latch = new JServo(hardwareMap.get(Servo.class, "latchServo"));
-//        droneHeight = new JServo(hardwareMap.get(Servo.class, "droneHeightServo"));
-
-//        LEDLeftRed = hardwareMap.get(LED.class,"LEDLeftRed");
-//        LEDLeftGreen = hardwareMap.get(LED.class,"LEDLeftGreen");
-//        LEDLeftFrontRed = hardwareMap.get(LED.class,"LEDLeftFrontRed");
-//        LEDLeftFrontGreen = hardwareMap.get(LED.class,"LEDLeftFrontGreen");
-//        LEDRightRed = hardwareMap.get(LED.class,"LEDRightRed");
-//        LEDRightGreen = hardwareMap.get(LED.class,"LEDRightGreen");
-//        LEDRightFrontRed = hardwareMap.get(LED.class,"LEDRightFrontRed");
-//        LEDRightFrontGreen = hardwareMap.get(LED.class,"LEDRightFrontGreen");
 
         // TODO: reverse MOTOR directions if needed
         leftFront.setDirection(DcMotorSimple.Direction.REVERSE);
@@ -166,7 +147,7 @@ public class robotHardware {
         // TODO: reverse encoder directions if needed
         par0.setDirection(DcMotorEx.Direction.REVERSE);
         par1.setDirection(DcMotorSimple.Direction.REVERSE);
-
+ 
         localizer = new FusionLocalizer();
         poseUpdater = new PoseUpdater(localizer);
 
@@ -187,18 +168,17 @@ public class robotHardware {
 
 
         lift = new JActuator(() -> leftSlideMotor.getCurrentPosition(), leftSlideMotor, rightSlideMotor);
-        lift.setPIDController(robotConstants.slideController); //new PIDController(0.02, 0, 0.000475)
-        lift.setFeedforward(JActuator.FeedforwardMode.CONSTANT, robotConstants.slideFF);
-        lift.setErrorTolerance(5);
+//        lift.setPIDController(robotConstants.slideController); //new PIDController(0.02, 0, 0.000475)
+//        lift.setFeedforward(JActuator.FeedforwardMode.CONSTANT, robotConstants.slideFF);
+//        lift.setErrorTolerance(5);
 
         linkage = new JActuator(() -> doubleSubscriber(Sensors.SensorType.LINKAGE_POTENTIO), linkageMotor);
-        linkage.setPIDController(robotConstants.linkageController);
-        linkage.setFeedforward(JActuator.FeedforwardMode.CONSTANT, robotConstants.linkageFF);
-        linkage.setErrorTolerance(5);
+//        linkage.setPIDController(robotConstants.linkageController);
+//        linkage.setFeedforward(JActuator.FeedforwardMode.CONSTANT, robotConstants.linkageFF);
+//        linkage.setErrorTolerance(5);
 
         roll.setAngularRange(0,Math.toRadians(1),0.56,Math.toRadians(180));
-        leftPitch.setAngularRange(0.5,Math.toRadians(0),0.16,Math.toRadians(-96));
-        rightPitch.setAngularRange(0.5,Math.toRadians(0),0.16,Math.toRadians(-96));
+        pitch.setAngularRange(0.5,Math.toRadians(0),0.16,Math.toRadians(-96));
         pivot.setAngularRange(0.53,0,0.87,Math.toRadians(90));
         grabber.setAngularRange(0,0,1,Math.toRadians(90));
 
@@ -249,13 +229,11 @@ public class robotHardware {
             for (DcMotorEx motor : driveMotors) {
                 motor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
             }
-            leftPitch.setAngle(robotConstants.transferPitch);
-            rightPitch.setAngle(robotConstants.transferPitch);
+            pitch.setAngle(robotConstants.transferPitch);
             pivot.setAngle(robotConstants.pivotTransferAngle);
         }
         else {
-            leftPitch.setAngle(robotConstants.waitPitch);
-            rightPitch.setAngle(robotConstants.waitPitch);
+            pitch.setAngle(robotConstants.waitPitch);
             pivot.setAngle(robotConstants.pivotWaitAngle);
         }
         roll.setAngle(0);
