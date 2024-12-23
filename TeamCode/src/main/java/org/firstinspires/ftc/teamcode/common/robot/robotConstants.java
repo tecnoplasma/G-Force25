@@ -22,8 +22,9 @@ import org.firstinspires.ftc.teamcode.common.pathing.util.CustomPIDFCoefficients
 public class  robotConstants {
 
     // Slide constants
-    public static PIDController slideController = new PIDController(0.015, 0, 0.000485);
-    public static PIDController linkageController = new PIDController(0, 0, 0);
+    public static PIDController slideControllerDown = new PIDController(0.015, 0, 0.00045);
+    public static PIDController slideControllerUp = new PIDController(0.018, 0, 0.000425);
+    public static PIDController linkageController = new PIDController(3.2, 0.2, 0.18);
     // ticks for slide to place in the first row
     public static int slideFirstRowTicks = 0;
     // how many ticks should be added for slides to reach the next row
@@ -31,8 +32,9 @@ public class  robotConstants {
     // how many ticks should be added if angle is changed from 0 to 30 degrees
     public static int slideAngleIncreaseTicks = 140;
 
-    public static double slideFF = 0.1;
-    public static double linkageFF = 0.4;
+    public static double slideFFDown = 0.05;
+    public static double slideFFUp = 0.1;
+    public static double linkageFF = -0.015; //Math.cos(target/linkPot.getAngle())*f;
     public static double slideFFHang = -0.9;
     // Angle of slide with the ground
     public static double slideAngle = Math.toRadians(60);
@@ -52,14 +54,14 @@ public class  robotConstants {
     public static double grabPos = 0.98;
 
     // linkage constants
-    public static double linkageUp = Math.toRadians(0);
-    public static double linkageDown = Math.toRadians(90);
+    public static double linkageUp = Math.toRadians(20.41); //0.35 rad
+    public static double linkageDown = Math.toRadians(81); //1.42 rad  //84.5 is full 90 deg down
 
     // localization constants
     public static double par0YTicks = -10688; // y position of the first parallel encoder (in tick units)
     public static double par1YTicks = 10688; // y position of the second parallel encoder (in tick units)
     public static double perpXTicks = 12295; // x position of the perpendicular encoder (in tick units)
-    public static double inPerTick = 0.0005258084305;
+    public static double inPerTick = 0.000529742854;
 
     // Pathing constants
 //     This section is for setting the actual drive vector for the front left wheel, if the robot

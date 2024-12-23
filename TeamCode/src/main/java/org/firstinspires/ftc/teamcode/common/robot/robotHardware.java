@@ -168,9 +168,9 @@ public class robotHardware {
 
 
         lift = new JActuator(() -> leftSlideMotor.getCurrentPosition(), leftSlideMotor, rightSlideMotor);
-//        lift.setPIDController(robotConstants.slideController); //new PIDController(0.02, 0, 0.000475)
-//        lift.setFeedforward(JActuator.FeedforwardMode.CONSTANT, robotConstants.slideFF);
-//        lift.setErrorTolerance(5);
+        lift.setPIDController(robotConstants.slideControllerDown); //new PIDController(0.02, 0, 0.000475)
+        lift.setFeedforward(JActuator.FeedforwardMode.CONSTANT, robotConstants.slideFFDown);
+        lift.setErrorTolerance(5);
 
         linkage = new JActuator(() -> doubleSubscriber(Sensors.SensorType.LINKAGE_POTENTIO), linkageMotor);
 //        linkage.setPIDController(robotConstants.linkageController);

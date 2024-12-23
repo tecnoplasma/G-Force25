@@ -4,6 +4,7 @@ package org.firstinspires.ftc.teamcode.common.subsystem;
 
 import org.firstinspires.ftc.teamcode.common.robot.robotConstants;
 import org.firstinspires.ftc.teamcode.common.robot.robotHardware;
+import org.firstinspires.ftc.teamcode.common.robot.sensors.Sensors;
 import org.firstinspires.ftc.teamcode.common.util.MathUtils;
 import org.firstinspires.ftc.teamcode.common.util.wrappers.JActuator;
 import org.firstinspires.ftc.teamcode.common.util.wrappers.JSubsystem;
@@ -13,7 +14,6 @@ public class linkageSubsystem extends JSubsystem {
     robotHardware robot = robotHardware.getInstance();
     public int slideTargetPosition = 0;
     private int slideTargetRow = 0;
-    private double linkCurrentAngle = 0;
     private double linkTargetAngle = 0;
     linkageState state = linkageState.up;
     public enum linkageState{
@@ -38,6 +38,9 @@ public class linkageSubsystem extends JSubsystem {
                 else{
                     slideTargetPosition = 0;
                 }
+                robot.lift.setTargetPosition(0);
+                robot.lift.setPIDController(robotConstants.slideControllerDown);
+                robot.lift.setFeedforward(JActuator.FeedforwardMode.CONSTANT, robotConstants.slideFFDown);
                 break;
             case up:
                 linkTargetAngle = robotConstants.linkageUp;
@@ -46,17 +49,21 @@ public class linkageSubsystem extends JSubsystem {
                  else{
                      slideTargetPosition = 0;
                  }
+                robot.lift.setTargetPosition(0);
+                robot.lift.setPIDController(robotConstants.slideControllerUp);
+                robot.lift.setFeedforward(JActuator.FeedforwardMode.CONSTANT, robotConstants.slideFFUp);
                 break;
         }
-//        robot.linkage.setTargetPosition(linkTargetAngle);
-//        robot.linkage.periodic();
-//        robot.lift.setTargetPosition(slideTargetPosition);
-//        robot.lift.periodic();
+        robot.linkage.setTargetPosition(MathUtils.clamp(linkTargetAngle,robotConstants.linkageUp,robotConstants.linkageDown));
+        robot.linkage.setFeedforward(JActuator.FeedforwardMode.CONSTANT,Math.cos(linkTargetAngle/robot.doubleSubscriber(Sensors.SensorType.LINKAGE_POTENTIO))*robotConstants.linkageFF);
+        robot.linkage.periodic();
+        robot.lift.setTargetPosition(slideTargetPosition);
+        robot.lift.periodic();
     }
     @Override
     public void write() {
-//        robot.linkage.write();
-//        robot.lift.write();
+        robot.linkage.write();
+        robot.lift.write();
     }
 
 
