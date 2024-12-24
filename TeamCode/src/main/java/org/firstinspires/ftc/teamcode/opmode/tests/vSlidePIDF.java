@@ -14,12 +14,12 @@ import org.firstinspires.ftc.teamcode.common.robot.sensors.Potentiometer;
 
 @TeleOp
 @Config
-@Disabled
+//@Disabled
 public class vSlidePIDF extends OpMode {
     private PIDController controller;
 
-    public static double p=0, i=0, d=0;
-    public static double f=0;
+    public static double p=3.2, i=0.2, d=0.18;
+    public static double f=-0.015;
 
     public static double target = 0;
 

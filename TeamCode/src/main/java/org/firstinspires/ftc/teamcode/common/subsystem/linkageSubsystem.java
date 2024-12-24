@@ -25,8 +25,8 @@ public class linkageSubsystem extends JSubsystem {
 
     @Override
     public void read(){
-//        robot.linkage.read();
-//        robot.lift.read();
+        robot.linkage.read();
+        robot.lift.read();
     }
     @Override
     public void periodic() {
@@ -38,7 +38,6 @@ public class linkageSubsystem extends JSubsystem {
                 else{
                     slideTargetPosition = 0;
                 }
-                robot.lift.setTargetPosition(0);
                 robot.lift.setPIDController(robotConstants.slideControllerDown);
                 robot.lift.setFeedforward(JActuator.FeedforwardMode.CONSTANT, robotConstants.slideFFDown);
                 break;
@@ -49,12 +48,11 @@ public class linkageSubsystem extends JSubsystem {
                  else{
                      slideTargetPosition = 0;
                  }
-                robot.lift.setTargetPosition(0);
                 robot.lift.setPIDController(robotConstants.slideControllerUp);
                 robot.lift.setFeedforward(JActuator.FeedforwardMode.CONSTANT, robotConstants.slideFFUp);
                 break;
         }
-        robot.linkage.setTargetPosition(MathUtils.clamp(linkTargetAngle,robotConstants.linkageUp,robotConstants.linkageDown));
+        robot.linkage.setTargetPosition(linkTargetAngle);
         robot.linkage.setFeedforward(JActuator.FeedforwardMode.CONSTANT,Math.cos(linkTargetAngle/robot.doubleSubscriber(Sensors.SensorType.LINKAGE_POTENTIO))*robotConstants.linkageFF);
         robot.linkage.periodic();
         robot.lift.setTargetPosition(slideTargetPosition);

@@ -94,10 +94,10 @@ public class armSubsystem extends JSubsystem {
     @Override
     public void write() {
 
-        robot.pitch.setAngle(pitchTargetAngle);
-        robot.pivot.setAngle(pivotTargetAngle);
-        robot.grabber.setPosition(grabberPos);
-        robot.roll.setAngle(targetRollAngle);
+//        robot.pitch.setAngle(pitchTargetAngle);
+//        robot.pivot.setAngle(pivotTargetAngle);
+//        robot.grabber.setPosition(grabberPos);
+//        robot.roll.setAngle(targetRollAngle);
     }
     @Override
     public void reset() {

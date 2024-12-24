@@ -136,8 +136,8 @@ public class robotHardware {
         // TODO: reverse MOTOR directions if needed
         leftFront.setDirection(DcMotorSimple.Direction.REVERSE);
         leftRear.setDirection(DcMotorSimple.Direction.REVERSE);
-//        linkageMotor.setDirection(DcMotorSimple.Direction.REVERSE);
-        rightSlideMotor.setDirection(DcMotorSimple.Direction.REVERSE);
+        linkageMotor.setDirection(DcMotorSimple.Direction.REVERSE);
+        leftSlideMotor.setDirection(DcMotorSimple.Direction.REVERSE);
 
 
         par0 = new OverflowEncoder(new RawEncoder(hardwareMap.get(DcMotorEx.class, "leftFront")));
@@ -173,9 +173,10 @@ public class robotHardware {
         lift.setErrorTolerance(5);
 
         linkage = new JActuator(() -> doubleSubscriber(Sensors.SensorType.LINKAGE_POTENTIO), linkageMotor);
-//        linkage.setPIDController(robotConstants.linkageController);
+        linkage.setPIDController(robotConstants.linkageController);
+        linkage.setTargetPosition(linkage.getPosition());
 //        linkage.setFeedforward(JActuator.FeedforwardMode.CONSTANT, robotConstants.linkageFF);
-//        linkage.setErrorTolerance(5);
+        linkage.setErrorTolerance(Math.toRadians(5));
 
         roll.setAngularRange(0,Math.toRadians(1),0.56,Math.toRadians(180));
         pitch.setAngularRange(0.5,Math.toRadians(0),0.16,Math.toRadians(-96));
@@ -229,14 +230,14 @@ public class robotHardware {
             for (DcMotorEx motor : driveMotors) {
                 motor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
             }
-            pitch.setAngle(robotConstants.transferPitch);
-            pivot.setAngle(robotConstants.pivotTransferAngle);
+//            pitch.setAngle(robotConstants.transferPitch);
+//            pivot.setAngle(robotConstants.pivotTransferAngle);
         }
         else {
-            pitch.setAngle(robotConstants.waitPitch);
-            pivot.setAngle(robotConstants.pivotWaitAngle);
+//            pitch.setAngle(robotConstants.waitPitch);
+//            pivot.setAngle(robotConstants.pivotWaitAngle);
         }
-        roll.setAngle(0);
+//        roll.setAngle(0);
 
     }
 

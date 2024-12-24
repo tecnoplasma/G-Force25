@@ -54,7 +54,7 @@ public class  robotConstants {
     public static double grabPos = 0.98;
 
     // linkage constants
-    public static double linkageUp = Math.toRadians(20.41); //0.35 rad
+    public static double linkageUp = Math.toRadians(14); //0.24 rad
     public static double linkageDown = Math.toRadians(81); //1.42 rad  //84.5 is full 90 deg down
 
     // localization constants
