@@ -18,7 +18,8 @@ public class linkageSubsystem extends JSubsystem {
     linkageState state = linkageState.up;
     public enum linkageState{
         down,
-        up
+        up,
+        ninty
     }
     public linkageSubsystem() {
     }
@@ -33,27 +34,48 @@ public class linkageSubsystem extends JSubsystem {
         switch(state){
             case down:
                 linkTargetAngle = robotConstants.linkageDown;
-                if(slideTargetRow>1){
-                    slideTargetPosition = (int)MathUtils.clamp(slideTargetRow-1,-1,5)*robotConstants.slideRowIncreaseTicks+robotConstants.slideFirstRowTicks;}
-                else{
-                    slideTargetPosition = 0;
-                }
+//                if(slideTargetRow>1){
+//                    slideTargetPosition = (int)MathUtils.clamp(slideTargetRow-1,-1,5)*robotConstants.slideRowIncreaseTicks+robotConstants.slideFirstRowTicks;}
+//                else{
+//                    slideTargetPosition = 0;
+//                }
+                slideTargetPosition = (int)MathUtils.clamp(slideTargetPosition,0,2300);
                 robot.lift.setPIDController(robotConstants.slideControllerDown);
                 robot.lift.setFeedforward(JActuator.FeedforwardMode.CONSTANT, robotConstants.slideFFDown);
                 break;
             case up:
                 linkTargetAngle = robotConstants.linkageUp;
-                 if(slideTargetRow>1){
-                     slideTargetPosition = (int)MathUtils.clamp(slideTargetRow-1,-1,5)*robotConstants.slideRowIncreaseTicks+robotConstants.slideFirstRowTicks;}
-                 else{
-                     slideTargetPosition = 0;
-                 }
+//                 if(slideTargetRow>1){
+//                     slideTargetPosition = (int)MathUtils.clamp(slideTargetRow-1,-1,12)*robotConstants.slideRowIncreaseTicks+robotConstants.slideFirstRowTicks;}
+//                 else{
+//                     slideTargetPosition = 0;
+//                 }
+                robot.lift.setPIDController(robotConstants.slideControllerUp);
+                robot.lift.setFeedforward(JActuator.FeedforwardMode.CONSTANT, robotConstants.slideFFUp);
+                break;
+            case ninty:
+                linkTargetAngle = robotConstants.linkageNinty;
+//                if(slideTargetRow>1){
+//                    slideTargetPosition = (int)MathUtils.clamp(slideTargetRow-1,-1,5)*robotConstants.slideRowIncreaseTicks+robotConstants.slideFirstRowTicks;}
+//                else{
+//                    slideTargetPosition = 0;
+//                }
                 robot.lift.setPIDController(robotConstants.slideControllerUp);
                 robot.lift.setFeedforward(JActuator.FeedforwardMode.CONSTANT, robotConstants.slideFFUp);
                 break;
         }
+
+        if (robot.linkage.hasReached()){
+            robot.linkage.setPIDController(robotConstants.blankController);
+            robot.linkage.setFeedforward(JActuator.FeedforwardMode.NONE, 0);
+        }
+        else {
+            slideTargetPosition=0;
+            robot.linkage.setPIDController(robotConstants.linkageController);
+            robot.linkage.setFeedforward(JActuator.FeedforwardMode.ANGLE_BASED, robotConstants.linkageFF);
+        }
+        slideTargetPosition = (int)MathUtils.clamp(slideTargetPosition,0,2900);
         robot.linkage.setTargetPosition(linkTargetAngle);
-        robot.linkage.setFeedforward(JActuator.FeedforwardMode.CONSTANT,Math.cos(linkTargetAngle/robot.doubleSubscriber(Sensors.SensorType.LINKAGE_POTENTIO))*robotConstants.linkageFF);
         robot.linkage.periodic();
         robot.lift.setTargetPosition(slideTargetPosition);
         robot.lift.periodic();
@@ -83,5 +105,11 @@ public class linkageSubsystem extends JSubsystem {
     }
     public void setFeedForward(double ff){
         robot.lift.setFeedforward(JActuator.FeedforwardMode.CONSTANT, ff);
+    }
+    public boolean hasSlideReached(){
+        return robot.lift.hasReached();
+    }
+    public boolean hasLinkReached(){
+        return robot.linkage.hasReached();
     }
 }

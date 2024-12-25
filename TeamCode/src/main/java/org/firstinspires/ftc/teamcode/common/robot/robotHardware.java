@@ -174,14 +174,14 @@ public class robotHardware {
 
         linkage = new JActuator(() -> doubleSubscriber(Sensors.SensorType.LINKAGE_POTENTIO), linkageMotor);
         linkage.setPIDController(robotConstants.linkageController);
-        linkage.setTargetPosition(linkage.getPosition());
-//        linkage.setFeedforward(JActuator.FeedforwardMode.CONSTANT, robotConstants.linkageFF);
-        linkage.setErrorTolerance(Math.toRadians(5));
+        linkage.setTargetPosition(robotConstants.linkageUp);
+        linkage.setFeedforward(JActuator.FeedforwardMode.ANGLE_BASED, robotConstants.linkageFF);
+        linkage.setErrorTolerance(Math.toRadians(3));
 
-        roll.setAngularRange(0,Math.toRadians(1),0.56,Math.toRadians(180));
-        pitch.setAngularRange(0.5,Math.toRadians(0),0.16,Math.toRadians(-96));
-        pivot.setAngularRange(0.53,0,0.87,Math.toRadians(90));
-        grabber.setAngularRange(0,0,1,Math.toRadians(90));
+        roll.setAngularRange(0.52,Math.toRadians(0),1,Math.toRadians(336));
+        pitch.setAngularRange(0,Math.toRadians(-140),1,Math.toRadians(90));
+        pivot.setAngularRange(0,Math.toRadians(-114),1,Math.toRadians(99));
+
 
         armSub = new armSubsystem();
         linkageSub = new linkageSubsystem();

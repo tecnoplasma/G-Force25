@@ -25,37 +25,56 @@ public class  robotConstants {
     public static PIDController slideControllerDown = new PIDController(0.015, 0, 0.00045);
     public static PIDController slideControllerUp = new PIDController(0.018, 0, 0.000425);
     public static PIDController linkageController = new PIDController(3.2, 0.2, 0.18);
+    public static PIDController blankController = new PIDController(0, 0, 0);
     // ticks for slide to place in the first row
     public static int slideFirstRowTicks = 0;
     // how many ticks should be added for slides to reach the next row
-    public static int slideRowIncreaseTicks = 600;
+    public static int slideRowIncreaseTicks = 300;
+    public static int slideRowMax = 2900;
     // how many ticks should be added if angle is changed from 0 to 30 degrees
     public static int slideAngleIncreaseTicks = 140;
 
     public static double slideFFDown = 0.05;
     public static double slideFFUp = 0.1;
-    public static double linkageFF = -0.015; //Math.cos(target/linkPot.getAngle())*f;
+    public static double linkageFF = 0.015; //Math.cos(target/linkPot.getAngle())*f;
     public static double slideFFHang = -0.9;
     // Angle of slide with the ground
     public static double slideAngle = Math.toRadians(60);
+
+
+
     // pitch of arm at different functions
-    public static double dropPitch = Math.toRadians(30);
-    public static double waitPitch = Math.toRadians(-94);
+
+    public static double pickPitch = Math.toRadians(9);
+    public static double pickPivot = Math.toRadians(88);
+    public static double chuckPitch = Math.toRadians(10);
+    public static double chuckPivot = Math.toRadians(25);
+    public static double wallpickPitch = Math.toRadians(90);
+    public static double wallpickPivot = Math.toRadians(-17);
+    public static double holdPitch = Math.toRadians(-15);
+    public static double holdPivot= Math.toRadians(100);
+    public static double waitPitch = Math.toRadians(0);
+    public static double waitPivot= Math.toRadians(0);
     public static double transferPitch = Math.toRadians(-116);
     public static double rearrangePitch = Math.toRadians(36);
-    public static double spikePitch = Math.toRadians(75);
+    public static double spikePitch = Math.toRadians(0);
+    public static double dropPitch = Math.toRadians(0);
+    public static double dropPivot = Math.toRadians(0);
     public static double pivotSpikeAngle = Math.toRadians(66);
     public static double pivotTransferAngle = Math.toRadians(-98); //-97
     public static double pivotRearrangeAngle = Math.toRadians(117);
-    public static double pivotWaitAngle= Math.toRadians(-138);
+
+
+
 
     // values for grabber
-    public static double releasePos = 0.1;
-    public static double grabPos = 0.98;
+    public static double releasePos = 0.42;
+    public static double grabPos = 0.88;
 
     // linkage constants
-    public static double linkageUp = Math.toRadians(14); //0.24 rad
+    public static double linkageUp = Math.toRadians(12.5); //0.24 rad
     public static double linkageDown = Math.toRadians(81); //1.42 rad  //84.5 is full 90 deg down
+    public static double linkageNinty = Math.toRadians(20); //not tuned
 
     // localization constants
     public static double par0YTicks = -10688; // y position of the first parallel encoder (in tick units)

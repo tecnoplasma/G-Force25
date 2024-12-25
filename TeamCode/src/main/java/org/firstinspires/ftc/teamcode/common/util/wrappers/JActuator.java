@@ -125,11 +125,14 @@ public class JActuator {
             this.power = controller.calculate(position, targetPosition + targetPositionOffset);
 
             switch (mode) {
+                case NONE:
+                    this.power += 0;
+                    break;
                 case CONSTANT:
                     this.power += currentFeedforward;
                     break;
                 case ANGLE_BASED:
-                    this.power -= Math.cos(targetPosition + targetPositionOffset) * currentFeedforward;
+                    this.power -= Math.cos((targetPosition + targetPositionOffset)/position) * currentFeedforward;
                     break;
                 case ANGLE_BASED_SIN:
                     this.power -= Math.sin(targetPosition + targetPositionOffset) * currentFeedforward;

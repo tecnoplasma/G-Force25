@@ -22,7 +22,9 @@ public class armSubsystem extends JSubsystem {
         wait,
         transfer,
         drop,
-        rearrange,
+        pick,
+        hold,
+        chuck
     }
     public enum grabberState{
         grab,
@@ -58,13 +60,19 @@ public class armSubsystem extends JSubsystem {
             case drop:
                 pitchTargetAngle = robotConstants.dropPitch;
                 break;
-            case rearrange:
-                pitchTargetAngle = robotConstants.rearrangePitch;
+            case pick:
+                pitchTargetAngle = robotConstants.pickPitch;
+                break;
+            case hold:
+                pitchTargetAngle = robotConstants.holdPitch;
+                break;
+            case chuck:
+                pitchTargetAngle = robotConstants.chuckPitch;
                 break;
         }
         switch (pivotState){
             case wait:
-                pivotTargetAngle = robotConstants.pivotWaitAngle;
+                pivotTargetAngle = robotConstants.waitPivot;
                 targetRollAngle = 0;
                 break;
             case transfer:
@@ -72,11 +80,19 @@ public class armSubsystem extends JSubsystem {
                 targetRollAngle = 0;
                 break;
             case drop:
-                pivotTargetAngle = getPivotAngle(pitchTargetAngle);
+//                pivotTargetAngle = getPivotAngle(pitchTargetAngle);
+                targetRollAngle = 0;
+                break;
+            case pick:
+                pivotTargetAngle = robotConstants.pickPivot;
                 targetRollAngle = rollAngle;
                 break;
-            case rearrange:
-                pivotTargetAngle = robotConstants.pivotRearrangeAngle;
+            case hold:
+                pivotTargetAngle = robotConstants.holdPivot;
+                targetRollAngle = rollAngle;
+                break;
+            case chuck:
+                pivotTargetAngle = robotConstants.chuckPivot;
                 targetRollAngle = 0;
                 break;
         }
@@ -94,10 +110,10 @@ public class armSubsystem extends JSubsystem {
     @Override
     public void write() {
 
-//        robot.pitch.setAngle(pitchTargetAngle);
-//        robot.pivot.setAngle(pivotTargetAngle);
-//        robot.grabber.setPosition(grabberPos);
-//        robot.roll.setAngle(targetRollAngle);
+        robot.pitch.setAngle(pitchTargetAngle);
+        robot.pivot.setAngle(pivotTargetAngle);
+        robot.grabber.setPosition(grabberPos);
+        robot.roll.setAngle(targetRollAngle);
     }
     @Override
     public void reset() {
@@ -109,9 +125,24 @@ public class armSubsystem extends JSubsystem {
     public boolean isReached(){
         return (robot.lift.hasReached());
     }
-    private double getPivotAngle(double pitchAngle){
-        return(Math.toRadians(90)+robotConstants.slideAngle-Math.toRadians(60)-pitchAngle);
-    }
+//    private double getPivotAngle(double norm){
+//        return(Math.toRadians(90)+robotConstants.slideAngle-Math.toRadians(60)-pitchAngle);
+//        return norm*robotConstants.pickPivot + robotConstants.pickPivot;
+//    }
+
+//    private double getPitchAngle(double norm) {
+//        double maxSlideTicks = 2300;
+//        double norm = slideticks / maxSlideTicks;
+//
+//        return slideticks;
+//    }
+//    public double getSlideNorm(double slideticks){
+//        double maxSlideTicks = 2300;
+//        double norm = slideticks / maxSlideTicks;
+//
+//        return slideticks;
+//    }
+
 
     public void setRollAngle(double angle){
         rollAngle = angle;
