@@ -34,12 +34,12 @@ public class ServoTestFour extends LinearOpMode {
 
         linkPot = new Potentiometer(hardwareMap.get(AnalogInput.class,"linkPot"));
 
-        roll.setAngularRange(0.52,Math.toRadians(0),1,Math.toRadians(336));
+        roll.setAngularRange(0,Math.toRadians(0),1,Math.toRadians(320));
         pitch.setAngularRange(0,Math.toRadians(-140),1,Math.toRadians(90));
         pivot.setAngularRange(0,Math.toRadians(-114),1,Math.toRadians(99));
 
         finger.setPosition(0.5);
-        roll.setPosition(0.5);
+        roll.setPosition(0);
         pivot.setPosition(0.5);
         pitch.setPosition(0.5);
 
@@ -75,12 +75,12 @@ public class ServoTestFour extends LinearOpMode {
             if (gamepad1.x){
                 rollpos--;
                 roll.setAngle(Math.toRadians(rollpos));
-                sleep(100);
+                sleep(10);
             }
             if (gamepad1.b){
                 rollpos++;
                 roll.setAngle(Math.toRadians(rollpos));
-                sleep(100);
+                sleep(10);
             }
 
             if (gamepad2.x){

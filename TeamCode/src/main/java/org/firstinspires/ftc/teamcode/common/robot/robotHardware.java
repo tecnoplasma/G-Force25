@@ -178,7 +178,7 @@ public class robotHardware {
         linkage.setFeedforward(JActuator.FeedforwardMode.ANGLE_BASED, robotConstants.linkageFF);
         linkage.setErrorTolerance(Math.toRadians(3));
 
-        roll.setAngularRange(0.52,Math.toRadians(0),1,Math.toRadians(336));
+        roll.setAngularRange(0,Math.toRadians(0),1,Math.toRadians(320));
         pitch.setAngularRange(0,Math.toRadians(-140),1,Math.toRadians(90));
         pivot.setAngularRange(0,Math.toRadians(-114),1,Math.toRadians(99));
 

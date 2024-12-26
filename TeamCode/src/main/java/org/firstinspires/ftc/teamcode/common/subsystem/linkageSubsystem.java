@@ -34,6 +34,7 @@ public class linkageSubsystem extends JSubsystem {
         switch(state){
             case down:
                 linkTargetAngle = robotConstants.linkageDown;
+                robot.linkage.setErrorTolerance(Math.toRadians(3));
 //                if(slideTargetRow>1){
 //                    slideTargetPosition = (int)MathUtils.clamp(slideTargetRow-1,-1,5)*robotConstants.slideRowIncreaseTicks+robotConstants.slideFirstRowTicks;}
 //                else{
@@ -45,6 +46,7 @@ public class linkageSubsystem extends JSubsystem {
                 break;
             case up:
                 linkTargetAngle = robotConstants.linkageUp;
+                robot.linkage.setErrorTolerance(Math.toRadians(3));
 //                 if(slideTargetRow>1){
 //                     slideTargetPosition = (int)MathUtils.clamp(slideTargetRow-1,-1,12)*robotConstants.slideRowIncreaseTicks+robotConstants.slideFirstRowTicks;}
 //                 else{
@@ -55,6 +57,7 @@ public class linkageSubsystem extends JSubsystem {
                 break;
             case ninty:
                 linkTargetAngle = robotConstants.linkageNinty;
+                robot.linkage.setErrorTolerance(Math.toRadians(1));
 //                if(slideTargetRow>1){
 //                    slideTargetPosition = (int)MathUtils.clamp(slideTargetRow-1,-1,5)*robotConstants.slideRowIncreaseTicks+robotConstants.slideFirstRowTicks;}
 //                else{
@@ -74,7 +77,7 @@ public class linkageSubsystem extends JSubsystem {
             robot.linkage.setPIDController(robotConstants.linkageController);
             robot.linkage.setFeedforward(JActuator.FeedforwardMode.ANGLE_BASED, robotConstants.linkageFF);
         }
-        slideTargetPosition = (int)MathUtils.clamp(slideTargetPosition,0,2900);
+        slideTargetPosition = (int)MathUtils.clamp(slideTargetPosition,0,robotConstants.slideRowMax);
         robot.linkage.setTargetPosition(linkTargetAngle);
         robot.linkage.periodic();
         robot.lift.setTargetPosition(slideTargetPosition);
@@ -93,6 +96,9 @@ public class linkageSubsystem extends JSubsystem {
     }
     public void updateState(@NotNull linkageState state) {
         this.state = state;
+    }
+    public linkageState getLinkageState() {
+        return state;
     }
     public void setTargetPosition(int position){
         slideTargetPosition = position;

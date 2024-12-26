@@ -20,11 +20,11 @@ public class armSubsystem extends JSubsystem {
 
     public enum armState{
         wait,
-        transfer,
         drop,
         pick,
         hold,
-        chuck
+        chuck,
+        wallpick
     }
     public enum grabberState{
         grab,
@@ -32,9 +32,9 @@ public class armSubsystem extends JSubsystem {
     }
     public armSubsystem() {
         if (IntoTheDeepConstants.IS_AUTO){
-            pivotState = armState.transfer;
-            pitchState = armState.transfer;
-            grabState = grabberState.grab;
+            pivotState = armState.wait;
+            pitchState = armState.wait;
+            grabState = grabberState.release;
         }
         else {
             pivotState = armState.wait;
@@ -54,9 +54,6 @@ public class armSubsystem extends JSubsystem {
             case wait:
                 pitchTargetAngle = robotConstants.waitPitch;
                 break;
-            case transfer:
-                pitchTargetAngle = robotConstants.transferPitch;
-                break;
             case drop:
                 pitchTargetAngle = robotConstants.dropPitch;
                 break;
@@ -69,19 +66,18 @@ public class armSubsystem extends JSubsystem {
             case chuck:
                 pitchTargetAngle = robotConstants.chuckPitch;
                 break;
+            case wallpick:
+                pitchTargetAngle = robotConstants.wallpickPitch;
+                break;
         }
         switch (pivotState){
             case wait:
                 pivotTargetAngle = robotConstants.waitPivot;
                 targetRollAngle = 0;
                 break;
-            case transfer:
-                pivotTargetAngle = robotConstants.pivotTransferAngle;
-                targetRollAngle = 0;
-                break;
             case drop:
-//                pivotTargetAngle = getPivotAngle(pitchTargetAngle);
-                targetRollAngle = 0;
+                pivotTargetAngle = robotConstants.dropPivot;
+                targetRollAngle = 180;
                 break;
             case pick:
                 pivotTargetAngle = robotConstants.pickPivot;
@@ -93,6 +89,10 @@ public class armSubsystem extends JSubsystem {
                 break;
             case chuck:
                 pivotTargetAngle = robotConstants.chuckPivot;
+                targetRollAngle = 0;
+                break;
+            case wallpick:
+                pivotTargetAngle = robotConstants.wallpickPivot;
                 targetRollAngle = 0;
                 break;
         }
