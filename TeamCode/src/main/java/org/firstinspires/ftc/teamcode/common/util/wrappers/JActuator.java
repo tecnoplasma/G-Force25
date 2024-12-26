@@ -170,13 +170,13 @@ public class JActuator {
             }
         }
 
-        else {
-            this.power = -0.7;
-            if (robot.boolSubscriber(Sensors.SensorType.SLIDE_LIMIT)) {
-                targetPosition = 0;
-                power=0;
-            }
-        }
+//        else {
+//            this.power = -0.7;
+//            if (robot.boolSubscriber(Sensors.SensorType.SLIDE_LIMIT)) {
+//                targetPosition = 0;
+//                power=0;
+//            }
+//        }
     }
 
 

@@ -34,7 +34,7 @@ public class linkageSubsystem extends JSubsystem {
         switch(state){
             case down:
                 linkTargetAngle = robotConstants.linkageDown;
-                robot.linkage.setErrorTolerance(Math.toRadians(3));
+                robot.linkage.setErrorTolerance(Math.toRadians(5));
 //                if(slideTargetRow>1){
 //                    slideTargetPosition = (int)MathUtils.clamp(slideTargetRow-1,-1,5)*robotConstants.slideRowIncreaseTicks+robotConstants.slideFirstRowTicks;}
 //                else{
@@ -46,7 +46,7 @@ public class linkageSubsystem extends JSubsystem {
                 break;
             case up:
                 linkTargetAngle = robotConstants.linkageUp;
-                robot.linkage.setErrorTolerance(Math.toRadians(3));
+                robot.linkage.setErrorTolerance(Math.toRadians(5));
 //                 if(slideTargetRow>1){
 //                     slideTargetPosition = (int)MathUtils.clamp(slideTargetRow-1,-1,12)*robotConstants.slideRowIncreaseTicks+robotConstants.slideFirstRowTicks;}
 //                 else{
@@ -68,12 +68,12 @@ public class linkageSubsystem extends JSubsystem {
                 break;
         }
 
-        if (robot.linkage.hasReached()){
+        if (robot.linkage.hasReached() && state==linkageState.down){
             robot.linkage.setPIDController(robotConstants.blankController);
             robot.linkage.setFeedforward(JActuator.FeedforwardMode.NONE, 0);
         }
         else {
-            slideTargetPosition=0;
+//            slideTargetPosition=0;
             robot.linkage.setPIDController(robotConstants.linkageController);
             robot.linkage.setFeedforward(JActuator.FeedforwardMode.ANGLE_BASED, robotConstants.linkageFF);
         }

@@ -159,17 +159,18 @@ public class tele extends CommandOpMode {
                                 targetPos=robotConstants.slideRowSpecimenTicks;
                             }
                         }),
+                        new WaitCommand(1000),
+                        new pitchToWaitPosition(),
                         new WaitCommand(600),
-                        new pivotToDropPosition(),
-                        new pitchToWaitPosition()
+                        new pivotToDropPosition()
                 )
         );
         gamepadDrivetrain.getGamepadButton(GamepadKeys.Button.B).whenPressed(
                 new SequentialCommandGroup(
                         new pitchToDropPosition(),
-                        new WaitCommand(100),
+                        new WaitCommand(500),
                         new releaseCmd(),
-                        new WaitCommand(100),
+                        new WaitCommand(500),
                         new InstantCommand(new Runnable() { @Override
                         public void run() {
                             targetPos=0;
@@ -205,10 +206,16 @@ public class tele extends CommandOpMode {
         robot.write();
 
 
-        driveVector.setOrthogonalComponents(gamepadDrivetrain.getLeftY(), (gamepadDrivetrain.getTrigger(GamepadKeys.Trigger.LEFT_TRIGGER)-gamepadDrivetrain.getTrigger(GamepadKeys.Trigger.RIGHT_TRIGGER))*0.5);
+//        driveVector.setOrthogonalComponents(gamepadDrivetrain.getLeftY(), (gamepadDrivetrain.getTrigger(GamepadKeys.Trigger.LEFT_TRIGGER)-gamepadDrivetrain.getTrigger(GamepadKeys.Trigger.RIGHT_TRIGGER))*0.5);
+//        driveVector.setMagnitude(MathFunctions.clamp(driveVector.getMagnitude(), 0, 1));
+//        driveVector.rotateVector(robot.follower.getPose().getHeading());
+//        headingVector.setComponents(gamepadDrivetrain.getRightX(), robot.follower.getPose().getHeading());
+//        robot.follower.setMovementVectors(robot.follower.getCentripetalForceCorrection(), headingVector, driveVector);
+
+        driveVector.setOrthogonalComponents(gamepadDrivetrain.getLeftY(), gamepadDrivetrain.getRightX());
         driveVector.setMagnitude(MathFunctions.clamp(driveVector.getMagnitude(), 0, 1));
         driveVector.rotateVector(robot.follower.getPose().getHeading());
-        headingVector.setComponents(gamepadDrivetrain.getRightX(), robot.follower.getPose().getHeading());
+        headingVector.setComponents((gamepadDrivetrain.getTrigger(GamepadKeys.Trigger.LEFT_TRIGGER)-gamepadDrivetrain.getTrigger(GamepadKeys.Trigger.RIGHT_TRIGGER))*0.5, robot.follower.getPose().getHeading());
         robot.follower.setMovementVectors(robot.follower.getCentripetalForceCorrection(), headingVector, driveVector);
 
 

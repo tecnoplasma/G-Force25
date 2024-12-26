@@ -77,7 +77,7 @@ public class armSubsystem extends JSubsystem {
                 break;
             case drop:
                 pivotTargetAngle = robotConstants.dropPivot;
-                targetRollAngle = 180;
+                targetRollAngle = Math.toRadians(180);
                 break;
             case pick:
                 pivotTargetAngle = robotConstants.pickPivot;

@@ -176,7 +176,7 @@ public class robotHardware {
         linkage.setPIDController(robotConstants.linkageController);
         linkage.setTargetPosition(robotConstants.linkageUp);
         linkage.setFeedforward(JActuator.FeedforwardMode.ANGLE_BASED, robotConstants.linkageFF);
-        linkage.setErrorTolerance(Math.toRadians(3));
+        linkage.setErrorTolerance(Math.toRadians(4));
 
         roll.setAngularRange(0,Math.toRadians(0),1,Math.toRadians(320));
         pitch.setAngularRange(0,Math.toRadians(-140),1,Math.toRadians(90));
