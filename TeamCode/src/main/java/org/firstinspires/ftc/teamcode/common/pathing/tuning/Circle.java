@@ -10,6 +10,7 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.common.pathing.follower.Follower;
 import org.firstinspires.ftc.teamcode.common.pathing.pathGeneration.BezierCurve;
+import org.firstinspires.ftc.teamcode.common.pathing.pathGeneration.BezierLine;
 import org.firstinspires.ftc.teamcode.common.pathing.pathGeneration.PathChain;
 import org.firstinspires.ftc.teamcode.common.pathing.pathGeneration.Point;
 import org.firstinspires.ftc.teamcode.common.robot.robotHardware;
@@ -32,7 +33,7 @@ public class Circle extends OpMode {
     robotHardware robot;
     private Telemetry telemetryA;
 
-    public static double RADIUS = 10;
+    public static double RADIUS = 90;
 
     private Follower follower;
 
@@ -49,10 +50,10 @@ public class Circle extends OpMode {
         follower = new Follower(hardwareMap);
 
         circle = follower.pathBuilder()
-                .addPath(new BezierCurve(new Point(0,0, Point.CARTESIAN), new Point(RADIUS,0, Point.CARTESIAN), new Point(RADIUS, RADIUS, Point.CARTESIAN)))
-                .addPath(new BezierCurve(new Point(RADIUS, RADIUS, Point.CARTESIAN), new Point(RADIUS,2*RADIUS, Point.CARTESIAN), new Point(0,2*RADIUS, Point.CARTESIAN)))
-                .addPath(new BezierCurve(new Point(0,2*RADIUS, Point.CARTESIAN), new Point(-RADIUS,2*RADIUS, Point.CARTESIAN), new Point(-RADIUS, RADIUS, Point.CARTESIAN)))
-                .addPath(new BezierCurve(new Point(-RADIUS, RADIUS, Point.CARTESIAN), new Point(-RADIUS,0, Point.CARTESIAN), new Point(0,0, Point.CARTESIAN)))
+                .addPath(new BezierLine(new Point(0,0, Point.CARTESIAN), new Point(0, RADIUS, Point.CARTESIAN)))
+                .addPath(new BezierLine(new Point(0, RADIUS, Point.CARTESIAN),  new Point(-RADIUS,RADIUS, Point.CARTESIAN)))
+                .addPath(new BezierLine(new Point(-RADIUS,RADIUS, Point.CARTESIAN),  new Point(-RADIUS, 0, Point.CARTESIAN)))
+                .addPath(new BezierLine(new Point(-RADIUS, 0, Point.CARTESIAN), new Point(0,0, Point.CARTESIAN)))
                 .build();
 
         follower.followPath(circle);

@@ -88,10 +88,10 @@ public class  robotConstants {
 
     // Large translational PIDF coefficients
     public static CustomPIDFCoefficients largeTranslationalPIDFCoefficients = new CustomPIDFCoefficients(
-            0.37,
+            0.5, //0.37
             0,
-            0.049,
-            0.15);
+            0.02, //0.049
+            0); //0.15
 
     // Feed forward constant added on to the large translational PIDF
     public static double largeTranslationalPIDFFeedForward = 0.015;
@@ -108,9 +108,9 @@ public class  robotConstants {
 
     // Small translational PIDF coefficients
     public static CustomPIDFCoefficients smallTranslationalPIDFCoefficients = new CustomPIDFCoefficients(
-            0.3,
+            0.35, //0.03
             0,
-            0.045,
+            0.035, //0.045
             0);
 
     // Small translational Integral value
@@ -149,10 +149,10 @@ public class  robotConstants {
 
     // Large drive PIDF coefficients
     public static CustomPIDFCoefficients largeDrivePIDFCoefficients = new CustomPIDFCoefficients(
-            0.03,
+            0.02, //0.03
             0,
-            0.000006,
-            0.1);
+            0.000007, //0.000006,
+            0);
 
     // Feed forward constant added on to the large drive PIDF
     public static double largeDrivePIDFFeedForward = 0.01;
@@ -164,8 +164,8 @@ public class  robotConstants {
     public static CustomPIDFCoefficients smallDrivePIDFCoefficients = new CustomPIDFCoefficients(
             0.03,
             0,
-            0.000007,
-            0.1);
+            0.000007, //0.000007,
+            0);
 
     // Feed forward constant added on to the small drive PIDF
     public static double smallDrivePIDFFeedForward = 0.01;
