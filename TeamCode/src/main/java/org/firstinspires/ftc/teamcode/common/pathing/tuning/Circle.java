@@ -12,6 +12,7 @@ import org.firstinspires.ftc.teamcode.common.pathing.follower.Follower;
 import org.firstinspires.ftc.teamcode.common.pathing.pathGeneration.BezierCurve;
 import org.firstinspires.ftc.teamcode.common.pathing.pathGeneration.PathChain;
 import org.firstinspires.ftc.teamcode.common.pathing.pathGeneration.Point;
+import org.firstinspires.ftc.teamcode.common.robot.robotHardware;
 
 /**
  * This is the Circle autonomous OpMode. It runs the robot in a PathChain that's actually not quite
@@ -26,8 +27,9 @@ import org.firstinspires.ftc.teamcode.common.pathing.pathGeneration.Point;
  */
 @Config
 @Autonomous (name = "Circle", group = "Autonomous Pathing Tuning")
-@Disabled
+//@Disabled
 public class Circle extends OpMode {
+    robotHardware robot;
     private Telemetry telemetryA;
 
     public static double RADIUS = 10;
@@ -42,6 +44,8 @@ public class Circle extends OpMode {
      */
     @Override
     public void init() {
+        robot = robotHardware.getInstance();
+        robot.init(hardwareMap);
         follower = new Follower(hardwareMap);
 
         circle = follower.pathBuilder()

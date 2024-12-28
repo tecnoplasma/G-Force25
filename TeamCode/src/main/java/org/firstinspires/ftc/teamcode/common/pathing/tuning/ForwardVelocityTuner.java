@@ -15,6 +15,7 @@ import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.common.pathing.localization.PoseUpdater;
 import org.firstinspires.ftc.teamcode.common.pathing.pathGeneration.MathFunctions;
 import org.firstinspires.ftc.teamcode.common.pathing.pathGeneration.Vector;
+import org.firstinspires.ftc.teamcode.common.robot.robotHardware;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -37,10 +38,9 @@ import java.util.List;
  */
 @Config
 @Autonomous (name = "Forward Velocity Tuner", group = "Autonomous Pathing Tuning")
-@Disabled
+//@Disabled
 public class ForwardVelocityTuner extends OpMode {
-
-
+    robotHardware robot;
 
     private ArrayList<Double> velocities = new ArrayList<>();
 
@@ -66,6 +66,8 @@ public class ForwardVelocityTuner extends OpMode {
 
     @Override
     public void init() {
+        robot = robotHardware.getInstance();
+        robot.init(hardwareMap);
         poseUpdater = new PoseUpdater(hardwareMap);
 
         leftFront = hardwareMap.get(DcMotorEx.class, "leftFront");

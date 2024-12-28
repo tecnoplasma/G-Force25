@@ -13,12 +13,14 @@ import org.firstinspires.ftc.teamcode.common.IntoTheDeepConstants;
 import org.firstinspires.ftc.teamcode.common.commands.armCommands.pitchToChuckPosition;
 import org.firstinspires.ftc.teamcode.common.commands.armCommands.pitchToDropPosition;
 import org.firstinspires.ftc.teamcode.common.commands.armCommands.pitchToHoldPosition;
+import org.firstinspires.ftc.teamcode.common.commands.armCommands.pitchToHumanPosition;
 import org.firstinspires.ftc.teamcode.common.commands.armCommands.pitchToPickPosition;
 import org.firstinspires.ftc.teamcode.common.commands.armCommands.pitchToWaitPosition;
 import org.firstinspires.ftc.teamcode.common.commands.armCommands.pitchToWallpickPosition;
 import org.firstinspires.ftc.teamcode.common.commands.armCommands.pivotToChuckPosition;
 import org.firstinspires.ftc.teamcode.common.commands.armCommands.pivotToDropPosition;
 import org.firstinspires.ftc.teamcode.common.commands.armCommands.pivotToHoldPosition;
+import org.firstinspires.ftc.teamcode.common.commands.armCommands.pivotToHumanPosition;
 import org.firstinspires.ftc.teamcode.common.commands.armCommands.pivotToPickPosition;
 import org.firstinspires.ftc.teamcode.common.commands.armCommands.pivotToWaitPosition;
 import org.firstinspires.ftc.teamcode.common.commands.armCommands.pivotToWallpickPosition;
@@ -27,6 +29,7 @@ import org.firstinspires.ftc.teamcode.common.commands.grabberCommands.grabCmd;
 import org.firstinspires.ftc.teamcode.common.commands.grabberCommands.releaseCmd;
 import org.firstinspires.ftc.teamcode.common.commands.linkageCommands.linkageDown;
 import org.firstinspires.ftc.teamcode.common.commands.linkageCommands.linkageUp;
+import org.firstinspires.ftc.teamcode.common.commands.linkageCommands.slideChangePos;
 import org.firstinspires.ftc.teamcode.common.commands.linkageCommands.slideToPosition;
 import org.firstinspires.ftc.teamcode.common.commands.linkageCommands.slideToRow;
 import org.firstinspires.ftc.teamcode.common.pathing.pathGeneration.MathFunctions;
@@ -100,10 +103,10 @@ public class tele extends CommandOpMode {
                         new pivotToWaitPosition(),
                         new pitchToWaitPosition(),
                         new linkageUp(),
+                        new slideToPosition(0),
                         new InstantCommand(new Runnable() {
                             @Override
                             public void run() {
-                                targetPos=0;
                                 rollIndex=0;
                             }
                         })
@@ -116,12 +119,13 @@ public class tele extends CommandOpMode {
 //                        new WaitCommand(50),
                         new releaseCmd(),
                         new WaitCommand(300),
-                        new InstantCommand(new Runnable() {
-                            @Override
-                            public void run() {
-                                targetPos=0;
-                            }
-                        }),
+//                        new InstantCommand(new Runnable() {
+//                            @Override
+//                            public void run() {
+//                                targetPos=0;
+//                            }
+//                        }),
+                        new slideToPosition(0),
                         new pitchToWaitPosition(),
                         new pivotToWaitPosition(),
                         new linkageUp()
@@ -141,6 +145,15 @@ public class tele extends CommandOpMode {
                 else rollIndex = 0;
             }
         }));
+        gamepadMechanism.getGamepadButton(GamepadKeys.Button.DPAD_RIGHT).whenPressed(
+                new SequentialCommandGroup(
+                        new linkageUp(),
+                        new pivotToHumanPosition(),
+                        new pitchToHumanPosition(),
+                        new WaitCommand(600),
+                        new releaseCmd()
+                )
+          );
         gamepadDrivetrain.getGamepadButton(GamepadKeys.Button.X).whenPressed(
                 new SequentialCommandGroup(
                         new linkageUp(),
@@ -154,14 +167,15 @@ public class tele extends CommandOpMode {
         );
         gamepadDrivetrain.getGamepadButton(GamepadKeys.Button.A).whenPressed(
                 new SequentialCommandGroup(
-                        new InstantCommand(new Runnable() { @Override
-                            public void run() {
-                                targetPos=robotConstants.slideRowSpecimenTicks;
-                            }
-                        }),
-                        new WaitCommand(1000),
+//                        new InstantCommand(new Runnable() { @Override
+//                            public void run() {
+//                                targetPos=robotConstants.slideRowSpecimenTicks;
+//                            }
+//                        }),
+                        new slideToPosition(robotConstants.slideRowSpecimenTicks),
+                        new WaitCommand(500),
                         new pitchToWaitPosition(),
-                        new WaitCommand(600),
+                        new WaitCommand(200),
                         new pivotToDropPosition()
                 )
         );
@@ -171,11 +185,12 @@ public class tele extends CommandOpMode {
                         new WaitCommand(500),
                         new releaseCmd(),
                         new WaitCommand(500),
-                        new InstantCommand(new Runnable() { @Override
-                        public void run() {
-                            targetPos=0;
-                        }
-                        }),
+//                        new InstantCommand(new Runnable() { @Override
+//                        public void run() {
+//                            targetPos=0;
+//                        }
+//                        }),
+                        new slideToPosition(0),
                         new pitchToWaitPosition(),
                         new pivotToWaitPosition()
                 )
@@ -212,7 +227,7 @@ public class tele extends CommandOpMode {
 //        headingVector.setComponents(gamepadDrivetrain.getRightX(), robot.follower.getPose().getHeading());
 //        robot.follower.setMovementVectors(robot.follower.getCentripetalForceCorrection(), headingVector, driveVector);
 
-        driveVector.setOrthogonalComponents(gamepadDrivetrain.getLeftY(), gamepadDrivetrain.getRightX());
+        driveVector.setOrthogonalComponents(gamepadDrivetrain.getLeftY(), -gamepadDrivetrain.getLeftX());
         driveVector.setMagnitude(MathFunctions.clamp(driveVector.getMagnitude(), 0, 1));
         driveVector.rotateVector(robot.follower.getPose().getHeading());
         headingVector.setComponents((gamepadDrivetrain.getTrigger(GamepadKeys.Trigger.LEFT_TRIGGER)-gamepadDrivetrain.getTrigger(GamepadKeys.Trigger.RIGHT_TRIGGER))*0.5, robot.follower.getPose().getHeading());
@@ -222,12 +237,13 @@ public class tele extends CommandOpMode {
 
         if (robot.armSub.getGrabState()== armSubsystem.grabberState.grab && gamepadMechanism.getGamepadButton(GamepadKeys.Button.DPAD_UP).get()){
             CommandScheduler.getInstance().schedule(new SequentialCommandGroup(
-                    new InstantCommand(new Runnable() {
-                        @Override
-                        public void run() {
-                            targetPos=robotConstants.slideRowMax;
-                        }
-                    }),
+//                    new InstantCommand(new Runnable() {
+//                        @Override
+//                        public void run() {
+//                            targetPos=robotConstants.slideRowMax;
+//                        }
+//                    }),
+                    new slideToPosition(robotConstants.slideRowMax),
                     new WaitCommand(1000),
                     new pivotToDropPosition()
             ));
@@ -236,14 +252,16 @@ public class tele extends CommandOpMode {
             CommandScheduler.getInstance().schedule(new setRollAngle(rollAngles[rollIndex]));
         }
         if (gamepadMechanism.getGamepadButton(GamepadKeys.Button.DPAD_UP).get()){
-            targetPos+=35;
+            CommandScheduler.getInstance().schedule(new slideChangePos(45));
+//            targetPos+=35;
         }
         if (gamepadMechanism.getGamepadButton(GamepadKeys.Button.DPAD_DOWN).get()){
-            targetPos-=35;
+            CommandScheduler.getInstance().schedule(new slideChangePos(-45));
+//            targetPos-=35;
         }
-        if (Math.abs(targetPos-robot.linkage.getPosition())>5) {
-            CommandScheduler.getInstance().schedule(new slideToPosition(targetPos));
-        }
+//        if (Math.abs(targetPos-robot.linkage.getPosition())>5) {
+//            CommandScheduler.getInstance().schedule(new slideToPosition(targetPos));
+//        }
 
 
     }

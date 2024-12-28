@@ -55,6 +55,7 @@ public class robotHardware {
     private boolean enabled;
 
     public JServo pitch, pivot, roll, grabber;
+    public JServo hangLeft,hangRight;
     public DcMotorEx leftFront, leftRear, rightFront, rightRear;
     public List<DcMotorEx> driveMotors;
     public DcMotorEx linkageMotor, leftSlideMotor, rightSlideMotor;
@@ -133,6 +134,8 @@ public class robotHardware {
         pitch = new JServo(hardwareMap.get(Servo.class, "pitchServo"));
         grabber = new JServo(hardwareMap.get(Servo.class,"grabServo"));
 
+        hangLeft = new JServo(hardwareMap.get(Servo.class, "hangLeft"));
+        hangRight = new JServo(hardwareMap.get(Servo.class,"hangRight"));
         // TODO: reverse MOTOR directions if needed
         leftFront.setDirection(DcMotorSimple.Direction.REVERSE);
         leftRear.setDirection(DcMotorSimple.Direction.REVERSE);
@@ -140,9 +143,9 @@ public class robotHardware {
         leftSlideMotor.setDirection(DcMotorSimple.Direction.REVERSE);
 
 
-        par0 = new OverflowEncoder(new RawEncoder(hardwareMap.get(DcMotorEx.class, "leftFront")));
-        par1 = new OverflowEncoder(new RawEncoder(hardwareMap.get(DcMotorEx.class, "rightBack")));
-        perp = new OverflowEncoder(new RawEncoder(hardwareMap.get(DcMotorEx.class, "leftBack")));
+        par0 = new OverflowEncoder(new RawEncoder(hardwareMap.get(DcMotorEx.class, "rightBack")));
+        par1 = new OverflowEncoder(new RawEncoder(hardwareMap.get(DcMotorEx.class, "leftFront")));
+        perp = new OverflowEncoder(new RawEncoder(hardwareMap.get(DcMotorEx.class, "rightFront")));
 
         // TODO: reverse encoder directions if needed
         par0.setDirection(DcMotorEx.Direction.REVERSE);

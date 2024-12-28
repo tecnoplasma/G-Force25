@@ -77,6 +77,9 @@ public class linkageSubsystem extends JSubsystem {
             robot.linkage.setPIDController(robotConstants.linkageController);
             robot.linkage.setFeedforward(JActuator.FeedforwardMode.ANGLE_BASED, robotConstants.linkageFF);
         }
+        if (robot.boolSubscriber(Sensors.SensorType.SLIDE_LIMIT)) {
+
+        }
         slideTargetPosition = (int)MathUtils.clamp(slideTargetPosition,0,robotConstants.slideRowMax);
         robot.linkage.setTargetPosition(linkTargetAngle);
         robot.linkage.periodic();
@@ -102,6 +105,9 @@ public class linkageSubsystem extends JSubsystem {
     }
     public void setTargetPosition(int position){
         slideTargetPosition = position;
+    }
+    public void changeTargetPosition(int position){
+        slideTargetPosition += position;
     }
     public void setSlideTargetRow(int row){
         slideTargetRow = row;

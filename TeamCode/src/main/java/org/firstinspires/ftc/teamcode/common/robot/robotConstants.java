@@ -47,8 +47,8 @@ public class  robotConstants {
 
     public static double pickPitch = Math.toRadians(9);
     public static double pickPivot = Math.toRadians(88);
-    public static double chuckPitch = Math.toRadians(10);
-    public static double chuckPivot = Math.toRadians(25);
+    public static double chuckPitch = Math.toRadians(-23);
+    public static double chuckPivot = Math.toRadians(-29);
     public static double wallpickPitch = Math.toRadians(-110);
     public static double wallpickPivot = Math.toRadians(35);
     public static double holdPitch = Math.toRadians(-15);
@@ -57,6 +57,8 @@ public class  robotConstants {
     public static double waitPivot= Math.toRadians(0);
     public static double dropPitch = Math.toRadians(70);
     public static double dropPivot = Math.toRadians(0);
+    public static double humanPitch = Math.toRadians(-140);
+    public static double humanPivot = Math.toRadians(-45);
 
 
 
@@ -71,16 +73,16 @@ public class  robotConstants {
     public static double linkageNinty = Math.toRadians(19.5); //0.3404 rad
 
     // localization constants
-    public static double par0YTicks = -10688; // y position of the first parallel encoder (in tick units)
-    public static double par1YTicks = 10688; // y position of the second parallel encoder (in tick units)
-    public static double perpXTicks = 12295; // x position of the perpendicular encoder (in tick units)
+    public static double par0YTicks = 13076; // y position of the first parallel encoder (in tick units)
+    public static double par1YTicks = -13076; // y position of the second parallel encoder (in tick units)
+    public static double perpXTicks = 12717; // x position of the perpendicular encoder (in tick units)
     public static double inPerTick = 0.000529742854;
 
     // Pathing constants
 //     This section is for setting the actual drive vector for the front left wheel, if the robot
     // is facing a heading of 0 radians with the wheel centered at (0,0)
-    private static double xMovement = 70.8858790145608;
-    private static double yMovement = 49.38739020320126;
+    private static double xMovement = 71.7085390918391;
+    private static double yMovement = 47.36934158913872;
     private static double[] convertToPolar = Point.cartesianToPolar(xMovement, -yMovement);
     public static Vector frontLeftVector = MathFunctions.normalizeVector(new Vector(convertToPolar[0],convertToPolar[1]));
 
@@ -169,18 +171,18 @@ public class  robotConstants {
     public static double smallDrivePIDFFeedForward = 0.01;
 
     // Mass of robot in kilograms
-    public static double mass = 15.3;
+    public static double mass = 16;
 
     // Centripetal force to power scaling
     public static double centripetalScaling = 0.0005;
 
     // Acceleration of the drivetrain when power is cut in inches/second^2 (should be negative)
     // if not negative, then the robot thinks that its going to go faster under 0 power
-    public static double forwardZeroPowerAcceleration = -41.29930210499062;
+    public static double forwardZeroPowerAcceleration = -46.3624956710127;
 
     // Acceleration of the drivetrain when power is cut in inches/second^2 (should be negative)
     // if not negative, then the robot thinks that its going to go faster under 0 power
-    public static double lateralZeroPowerAcceleration = -81.58620816957131;
+    public static double lateralZeroPowerAcceleration = -82.45863194776885;
 
     // A multiplier for the zero power acceleration to change the speed the robot decelerates at
     // the end of paths.

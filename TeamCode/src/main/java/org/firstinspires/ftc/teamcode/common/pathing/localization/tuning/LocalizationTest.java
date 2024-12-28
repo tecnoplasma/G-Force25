@@ -15,6 +15,7 @@ import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.common.pathing.localization.PoseUpdater;
 import org.firstinspires.ftc.teamcode.common.pathing.util.DashboardPoseTracker;
 import org.firstinspires.ftc.teamcode.common.pathing.util.Drawing;
+import org.firstinspires.ftc.teamcode.common.robot.robotHardware;
 
 import java.util.Arrays;
 import java.util.List;
@@ -29,8 +30,9 @@ import java.util.List;
  */
 @Config
 @TeleOp(group = "Pedro Pathing Tuning", name = "Localization Test")
-@Disabled
+//@Disabled
 public class LocalizationTest extends OpMode {
+    robotHardware robot;
     private PoseUpdater poseUpdater;
     private DashboardPoseTracker dashboardPoseTracker;
     private Telemetry telemetryA;
@@ -46,6 +48,8 @@ public class LocalizationTest extends OpMode {
      */
     @Override
     public void init() {
+        robot = robotHardware.getInstance();
+        robot.init(hardwareMap);
         poseUpdater = new PoseUpdater(hardwareMap);
 
         dashboardPoseTracker = new DashboardPoseTracker(poseUpdater);

@@ -24,7 +24,8 @@ public class armSubsystem extends JSubsystem {
         pick,
         hold,
         chuck,
-        wallpick
+        wallpick,
+        human
     }
     public enum grabberState{
         grab,
@@ -69,6 +70,9 @@ public class armSubsystem extends JSubsystem {
             case wallpick:
                 pitchTargetAngle = robotConstants.wallpickPitch;
                 break;
+            case human:
+                pitchTargetAngle = robotConstants.humanPitch;
+                break;
         }
         switch (pivotState){
             case wait:
@@ -94,6 +98,9 @@ public class armSubsystem extends JSubsystem {
             case wallpick:
                 pivotTargetAngle = robotConstants.wallpickPivot;
                 targetRollAngle = 0;
+                break;
+            case human:
+                pivotTargetAngle = robotConstants.humanPivot;
                 break;
         }
         switch(grabState){

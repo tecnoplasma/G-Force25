@@ -16,6 +16,7 @@ import org.firstinspires.ftc.teamcode.common.util.wrappers.JServo;
 //@Disabled
 public class ServoTestFour extends LinearOpMode {
     public JServo pitch, pivot, roll, finger;
+    public JServo hangLeft,hangRight;
     double pivotpos,pitchpos,rollpos,fingerangle;
     private Potentiometer linkPot;
 
@@ -29,6 +30,10 @@ public class ServoTestFour extends LinearOpMode {
         roll = new JServo(hardwareMap.get(Servo.class, "wristServo"));
         pivot = new JServo(hardwareMap.get(Servo.class, "pivotServo"));
         pitch = new JServo(hardwareMap.get(Servo.class, "pitchServo"));
+
+        hangLeft = new JServo(hardwareMap.get(Servo.class, "hangLeft"));
+        hangRight = new JServo(hardwareMap.get(Servo.class,"hangRight"));
+
         vslideLeft = hardwareMap.get(DcMotorEx.class, "slideLeft");
         vslideLeft.setDirection(DcMotorEx.Direction.REVERSE);
 
@@ -93,6 +98,17 @@ public class ServoTestFour extends LinearOpMode {
                 finger.setPosition(fingerangle);
                 sleep(100);
             }
+
+//            if (gamepad2.left_trigger!=0){
+//                hangLeft.setPosition(gamepad2.left_trigger);
+//                hangRight.setPosition(gamepad2.left_trigger);
+//                sleep(100);
+//            }
+//            if (gamepad2.right_trigger!=0){
+//                hangLeft.setPosition(gamepad2.right_trigger);
+//                hangRight.setPosition(gamepad2.right_trigger);
+//                sleep(100);
+//            }
 
             telemetry.addData("pitch",pitchpos);
             telemetry.addData("pivbot", pivotpos);

@@ -12,6 +12,7 @@ import org.firstinspires.ftc.teamcode.common.pathing.follower.Follower;
 import org.firstinspires.ftc.teamcode.common.pathing.pathGeneration.BezierLine;
 import org.firstinspires.ftc.teamcode.common.pathing.pathGeneration.Path;
 import org.firstinspires.ftc.teamcode.common.pathing.pathGeneration.Point;
+import org.firstinspires.ftc.teamcode.common.robot.robotHardware;
 
 /**
  * This is the StraightBackAndForth autonomous OpMode. It runs the robot in a specified distance
@@ -28,8 +29,9 @@ import org.firstinspires.ftc.teamcode.common.pathing.pathGeneration.Point;
  */
 @Config
 @Autonomous (name = "Straight Back And Forth", group = "Autonomous Pathing Tuning")
-@Disabled
+//@Disabled
 public class StraightBackAndForth extends OpMode {
+    robotHardware robot;
     private Telemetry telemetryA;
 
     public static double DISTANCE = 40;
@@ -47,6 +49,8 @@ public class StraightBackAndForth extends OpMode {
      */
     @Override
     public void init() {
+        robot = robotHardware.getInstance();
+        robot.init(hardwareMap);
         follower = new Follower(hardwareMap);
 
         forwards = new Path(new BezierLine(new Point(0,0, Point.CARTESIAN), new Point(DISTANCE,0, Point.CARTESIAN)));
