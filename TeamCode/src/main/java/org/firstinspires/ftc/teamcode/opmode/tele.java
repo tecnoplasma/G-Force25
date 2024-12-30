@@ -27,6 +27,9 @@ import org.firstinspires.ftc.teamcode.common.commands.armCommands.pivotToWallpic
 import org.firstinspires.ftc.teamcode.common.commands.armCommands.setRollAngle;
 import org.firstinspires.ftc.teamcode.common.commands.grabberCommands.grabCmd;
 import org.firstinspires.ftc.teamcode.common.commands.grabberCommands.releaseCmd;
+import org.firstinspires.ftc.teamcode.common.commands.hangCommands.hangChill;
+import org.firstinspires.ftc.teamcode.common.commands.hangCommands.hangDown;
+import org.firstinspires.ftc.teamcode.common.commands.hangCommands.hangUp;
 import org.firstinspires.ftc.teamcode.common.commands.linkageCommands.linkageDown;
 import org.firstinspires.ftc.teamcode.common.commands.linkageCommands.linkageUp;
 import org.firstinspires.ftc.teamcode.common.commands.linkageCommands.slideChangePos;
@@ -195,7 +198,18 @@ public class tele extends CommandOpMode {
                         new pivotToWaitPosition()
                 )
         );
-
+        gamepadMechanism.getGamepadButton(GamepadKeys.Button.LEFT_STICK_BUTTON).whenPressed(
+                new hangUp()
+        );
+//        gamepadMechanism.getGamepadButton(GamepadKeys.Button.LEFT_STICK_BUTTON).whenInactive(
+//                new hangChill()
+//        );
+        gamepadMechanism.getGamepadButton(GamepadKeys.Button.RIGHT_STICK_BUTTON).whenPressed(
+                new hangDown()
+        );
+//        gamepadMechanism.getGamepadButton(GamepadKeys.Button.RIGHT_STICK_BUTTON).whenInactive(
+//                new hangChill()
+//        );
 
 
 

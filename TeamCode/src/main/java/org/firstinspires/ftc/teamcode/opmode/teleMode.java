@@ -50,7 +50,11 @@ public class teleMode extends CommandOpMode {
     private int targetPos = 1;
     private double[] rollAngles = {0, Math.toRadians(90), Math.toRadians(270)};
     private int rollIndex = 0;
-    private boolean modeSpecimen;
+    private enum Mode{
+        specimen,
+        sample
+    }
+    Mode mode = Mode.sample;
 
     @Override
     public void initialize(){
@@ -61,24 +65,6 @@ public class teleMode extends CommandOpMode {
         robot.init(hardwareMap);
         robot.follower.setAuto(IntoTheDeepConstants.IS_AUTO);
 
-//        gamepadMechanism.getGamepadButton(GamepadKeys.Button.DPAD_UP).whenActive(
-//                new InstantCommand(new Runnable() {
-//                @Override
-//                public void run() {
-//                    targetPos+=10;
-//                }
-//                })
-//
-//        );
-//        gamepadMechanism.getGamepadButton(GamepadKeys.Button.DPAD_DOWN).whenActive(
-//                new InstantCommand(new Runnable() {
-//                    @Override
-//                    public void run() {
-//                                if(targetPos!=0)targetPos-=10;
-//                            }
-//                })
-//
-//        );
         gamepadMechanism.getGamepadButton(GamepadKeys.Button.X).whenPressed(
                 new SequentialCommandGroup(
                         new linkageDown(),

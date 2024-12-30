@@ -18,7 +18,7 @@ public class IntoTheDeepConstants {
      * Match constants.
      */
     public static boolean IS_AUTO;
-    public static Location ALLIANCE = Location.BLUE;
+//    public static Location ALLIANCE = Location.BLUE;
     public static Location ROUTE = Location.STAGEDOOR;
 
 

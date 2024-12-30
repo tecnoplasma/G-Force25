@@ -34,6 +34,10 @@ public class  robotConstants {
     // how many ticks should be added if angle is changed from 0 to 30 degrees
     public static int slideAngleIncreaseTicks = 140;
 
+    public static double hangChill = 0.5;
+    public static double hangDown = 0;
+    public static double hangUp = 1;
+
     public static double slideFFDown = 0.05;
     public static double slideFFUp = 0.1;
     public static double linkageFF = 0.015; //Math.cos(target/linkPot.getAngle())*f;
@@ -55,7 +59,7 @@ public class  robotConstants {
     public static double holdPivot= Math.toRadians(100);
     public static double waitPitch = Math.toRadians(0);
     public static double waitPivot= Math.toRadians(0);
-    public static double dropPitch = Math.toRadians(70);
+    public static double dropPitch = Math.toRadians(50);
     public static double dropPivot = Math.toRadians(0);
     public static double humanPitch = Math.toRadians(-140);
     public static double humanPivot = Math.toRadians(-45);

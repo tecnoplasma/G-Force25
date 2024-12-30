@@ -35,7 +35,7 @@ public class armSubsystem extends JSubsystem {
         if (IntoTheDeepConstants.IS_AUTO){
             pivotState = armState.wait;
             pitchState = armState.wait;
-            grabState = grabberState.release;
+            grabState = grabberState.grab;
         }
         else {
             pivotState = armState.wait;
@@ -116,7 +116,6 @@ public class armSubsystem extends JSubsystem {
     }
     @Override
     public void write() {
-
         robot.pitch.setAngle(pitchTargetAngle);
         robot.pivot.setAngle(pivotTargetAngle);
         robot.grabber.setPosition(grabberPos);

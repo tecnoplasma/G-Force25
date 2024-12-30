@@ -31,6 +31,7 @@ import org.firstinspires.ftc.teamcode.common.robot.sensors.Potentiometer;
 import org.firstinspires.ftc.teamcode.common.robot.sensors.Sensors;
 import org.firstinspires.ftc.teamcode.common.subsystem.armSubsystem;
 import org.firstinspires.ftc.teamcode.common.subsystem.followerSubsystem;
+import org.firstinspires.ftc.teamcode.common.subsystem.hangSubsystem;
 import org.firstinspires.ftc.teamcode.common.subsystem.linkageSubsystem;
 import org.firstinspires.ftc.teamcode.common.util.wrappers.JActuator;
 import org.firstinspires.ftc.teamcode.common.util.wrappers.JServo;
@@ -75,6 +76,7 @@ public class robotHardware {
     public armSubsystem armSub;
     public linkageSubsystem linkageSub;
     public followerSubsystem follower;
+    public hangSubsystem hangSub;
     public List<LynxModule> modules;
     public LynxModule CONTROL_HUB;
 
@@ -170,7 +172,7 @@ public class robotHardware {
         }
 
 
-        lift = new JActuator(() -> leftSlideMotor.getCurrentPosition(), leftSlideMotor, rightSlideMotor);
+        lift = new JActuator(() -> leftSlideMotor.getCurrentPosition(), () -> boolSubscriber(Sensors.SensorType.SLIDE_LIMIT),leftSlideMotor, rightSlideMotor);
         lift.setPIDController(robotConstants.slideControllerDown); //new PIDController(0.02, 0, 0.000475)
         lift.setFeedforward(JActuator.FeedforwardMode.CONSTANT, robotConstants.slideFFDown);
         lift.setErrorTolerance(5);
@@ -189,6 +191,7 @@ public class robotHardware {
         armSub = new armSubsystem();
         linkageSub = new linkageSubsystem();
         follower = new followerSubsystem();
+        hangSub = new hangSubsystem();
 
 
 
@@ -249,15 +252,17 @@ public class robotHardware {
         follower.periodic();
         armSub.periodic();
         linkageSub.periodic();
+        hangSub.periodic();
 
     }
     public void write() {
         follower.write();
         armSub.write();
         linkageSub.write();
+        hangSub.write();
     }
     public void read() {
-        values.put(Sensors.SensorType.SLIDE_ENCODER, (leftSlideMotor.getCurrentPosition()+rightSlideMotor.getCurrentPosition())/2);
+//        values.put(Sensors.SensorType.SLIDE_ENCODER, leftSlideMotor.getCurrentPosition());
         values.put(Sensors.SensorType.SLIDE_LIMIT, (leftLimit.isPressed() || rightLimit.isPressed()));
         values.put(Sensors.SensorType.POD_PAR0, par0.getPositionAndVelocity());
         values.put(Sensors.SensorType.POD_PAR1, par1.getPositionAndVelocity());
@@ -272,6 +277,7 @@ public class robotHardware {
         linkageSub.read();
         armSub.read();
         follower.read();
+        hangSub.read();
     }
 
     public void startIMUThread(LinearOpMode opMode) {
