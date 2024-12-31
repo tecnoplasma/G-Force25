@@ -59,7 +59,7 @@ public class armSubsystem extends JSubsystem {
                 pitchTargetAngle = robotConstants.dropPitch;
                 break;
             case pick:
-                pitchTargetAngle = robotConstants.pickPitch;
+                pitchTargetAngle = getPitchAngle();
                 break;
             case hold:
                 pitchTargetAngle = robotConstants.holdPitch;
@@ -84,7 +84,7 @@ public class armSubsystem extends JSubsystem {
                 targetRollAngle = Math.toRadians(180);
                 break;
             case pick:
-                pivotTargetAngle = robotConstants.pickPivot;
+                pivotTargetAngle = getPivotAngle();
                 targetRollAngle = rollAngle;
                 break;
             case hold:
@@ -131,23 +131,16 @@ public class armSubsystem extends JSubsystem {
     public boolean isReached(){
         return (robot.lift.hasReached());
     }
-//    private double getPivotAngle(double norm){
-//        return(Math.toRadians(90)+robotConstants.slideAngle-Math.toRadians(60)-pitchAngle);
-//        return norm*robotConstants.pickPivot + robotConstants.pickPivot;
-//    }
+    private double getPivotAngle(){
+        return robotConstants.pickPivot - getSlideNorm(robot.linkage.getPosition())*10;
+    }
 
-//    private double getPitchAngle(double norm) {
-//        double maxSlideTicks = 2300;
-//        double norm = slideticks / maxSlideTicks;
-//
-//        return slideticks;
-//    }
-//    public double getSlideNorm(double slideticks){
-//        double maxSlideTicks = 2300;
-//        double norm = slideticks / maxSlideTicks;
-//
-//        return slideticks;
-//    }
+    private double getPitchAngle() {
+        return robotConstants.pickPitch + getSlideNorm(robot.linkage.getPosition())*6;
+    }
+    public double getSlideNorm(double slideticks){
+        return slideticks/robotConstants.slideRowMaxHorizontal;
+    }
 
 
     public void setRollAngle(double angle){

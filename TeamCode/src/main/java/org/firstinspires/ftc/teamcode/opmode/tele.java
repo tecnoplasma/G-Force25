@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.opmode;
 
 import com.arcrobotics.ftclib.command.CommandOpMode;
 import com.arcrobotics.ftclib.command.CommandScheduler;
+import com.arcrobotics.ftclib.command.ConditionalCommand;
 import com.arcrobotics.ftclib.command.InstantCommand;
 import com.arcrobotics.ftclib.command.SequentialCommandGroup;
 import com.arcrobotics.ftclib.command.WaitCommand;
@@ -42,6 +43,8 @@ import org.firstinspires.ftc.teamcode.common.robot.robotHardware;
 import org.firstinspires.ftc.teamcode.common.subsystem.armSubsystem;
 import org.firstinspires.ftc.teamcode.common.subsystem.linkageSubsystem;
 
+import java.util.function.BooleanSupplier;
+
 
 @TeleOp
 public class tele extends CommandOpMode {
@@ -50,10 +53,12 @@ public class tele extends CommandOpMode {
     private GamepadEx gamepadMechanism;
     private Vector driveVector;
     private Vector headingVector;
+    public float looptime, previousTime, currentTime;
 
     private int targetPos = 1;
     private double[] rollAngles = {0, Math.toRadians(90), Math.toRadians(270)};
     private int rollIndex = 0;
+    private BooleanSupplier linkageDown = () -> robot.linkageSub.getLinkageState()== linkageSubsystem.linkageState.down;
 
     @Override
     public void initialize(){
@@ -91,14 +96,26 @@ public class tele extends CommandOpMode {
                 )
         );
         gamepadMechanism.getGamepadButton(GamepadKeys.Button.A).whenPressed(
-                new SequentialCommandGroup(
-                        new pivotToPickPosition(),
-                        new pitchToPickPosition(),
-                        new WaitCommand(300),
-                        new grabCmd(),
-                        new WaitCommand(300),
-                        new pitchToWaitPosition(),
-                        new pivotToWaitPosition()
+                new ConditionalCommand(
+                        new SequentialCommandGroup(
+                                new pivotToPickPosition(),
+                                new pitchToPickPosition(),
+                                new WaitCommand(300),
+                                new grabCmd(),
+                                new WaitCommand(300),
+                                new pitchToWaitPosition(),
+                                new pivotToWaitPosition()
+                        ),
+                        new SequentialCommandGroup(
+                                new grabCmd(),
+                                new WaitCommand(200),
+                                new slideToPosition(robotConstants.slideRowSpecimenTicks),
+                                new WaitCommand(500),
+                                new pitchToWaitPosition(),
+                                new WaitCommand(200),
+                                new pivotToDropPosition()
+                        ),
+                        linkageDown
                 )
         );
         gamepadMechanism.getGamepadButton(GamepadKeys.Button.Y).whenPressed(
@@ -166,19 +183,19 @@ public class tele extends CommandOpMode {
                 )
         );
         gamepadDrivetrain.getGamepadButton(GamepadKeys.Button.Y).whenPressed(
-                new grabCmd()
-        );
-        gamepadDrivetrain.getGamepadButton(GamepadKeys.Button.A).whenPressed(
                 new SequentialCommandGroup(
-//                        new InstantCommand(new Runnable() { @Override
-//                            public void run() {
-//                                targetPos=robotConstants.slideRowSpecimenTicks;
-//                            }
-//                        }),
+                        new grabCmd(),
+                        new WaitCommand(200),
                         new slideToPosition(robotConstants.slideRowSpecimenTicks),
                         new WaitCommand(500),
                         new pitchToWaitPosition(),
                         new WaitCommand(200),
+                        new pivotToDropPosition()
+                )
+        );
+        gamepadDrivetrain.getGamepadButton(GamepadKeys.Button.A).whenPressed(
+                new SequentialCommandGroup(
+                        new pitchToDropPosition(),
                         new pivotToDropPosition()
                 )
         );
@@ -277,6 +294,11 @@ public class tele extends CommandOpMode {
 //            CommandScheduler.getInstance().schedule(new slideToPosition(targetPos));
 //        }
 
+        currentTime=System.nanoTime();
+        looptime = currentTime-previousTime;
+        previousTime= currentTime;
+        telemetry.addData("looptime",looptime);
+        telemetry.update();
 
     }
 }

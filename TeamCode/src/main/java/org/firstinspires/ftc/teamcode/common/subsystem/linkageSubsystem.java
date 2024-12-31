@@ -18,8 +18,7 @@ public class linkageSubsystem extends JSubsystem {
     linkageState state = linkageState.up;
     public enum linkageState{
         down,
-        up,
-        ninty
+        up
     }
     public linkageSubsystem() {
     }
@@ -35,34 +34,13 @@ public class linkageSubsystem extends JSubsystem {
             case down:
                 linkTargetAngle = robotConstants.linkageDown;
                 robot.linkage.setErrorTolerance(Math.toRadians(5));
-//                if(slideTargetRow>1){
-//                    slideTargetPosition = (int)MathUtils.clamp(slideTargetRow-1,-1,5)*robotConstants.slideRowIncreaseTicks+robotConstants.slideFirstRowTicks;}
-//                else{
-//                    slideTargetPosition = 0;
-//                }
                 slideTargetPosition = (int)MathUtils.clamp(slideTargetPosition,0,2300);
                 robot.lift.setPIDController(robotConstants.slideControllerDown);
                 robot.lift.setFeedforward(JActuator.FeedforwardMode.CONSTANT, robotConstants.slideFFDown);
                 break;
             case up:
                 linkTargetAngle = robotConstants.linkageUp;
-                robot.linkage.setErrorTolerance(Math.toRadians(5));
-//                 if(slideTargetRow>1){
-//                     slideTargetPosition = (int)MathUtils.clamp(slideTargetRow-1,-1,12)*robotConstants.slideRowIncreaseTicks+robotConstants.slideFirstRowTicks;}
-//                 else{
-//                     slideTargetPosition = 0;
-//                 }
-                robot.lift.setPIDController(robotConstants.slideControllerUp);
-                robot.lift.setFeedforward(JActuator.FeedforwardMode.CONSTANT, robotConstants.slideFFUp);
-                break;
-            case ninty:
-                linkTargetAngle = robotConstants.linkageNinty;
                 robot.linkage.setErrorTolerance(Math.toRadians(1));
-//                if(slideTargetRow>1){
-//                    slideTargetPosition = (int)MathUtils.clamp(slideTargetRow-1,-1,5)*robotConstants.slideRowIncreaseTicks+robotConstants.slideFirstRowTicks;}
-//                else{
-//                    slideTargetPosition = 0;
-//                }
                 robot.lift.setPIDController(robotConstants.slideControllerUp);
                 robot.lift.setFeedforward(JActuator.FeedforwardMode.CONSTANT, robotConstants.slideFFUp);
                 break;
@@ -77,13 +55,11 @@ public class linkageSubsystem extends JSubsystem {
             robot.linkage.setPIDController(robotConstants.linkageController);
             robot.linkage.setFeedforward(JActuator.FeedforwardMode.ANGLE_BASED, robotConstants.linkageFF);
         }
-        if (robot.boolSubscriber(Sensors.SensorType.SLIDE_LIMIT)) {
-
-        }
         slideTargetPosition = (int)MathUtils.clamp(slideTargetPosition,0,robotConstants.slideRowMax);
+        linkTargetAngle = MathUtils.clamp(linkTargetAngle,Math.toRadians(19.8),Math.toRadians(81));
         robot.linkage.setTargetPosition(linkTargetAngle);
-        robot.linkage.periodic();
         robot.lift.setTargetPosition(slideTargetPosition);
+        robot.linkage.periodic();
         robot.lift.periodic();
     }
     @Override

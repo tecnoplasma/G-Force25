@@ -31,6 +31,7 @@ public class  robotConstants {
     // how many ticks should be added for slides to reach the next row
     public static int slideRowSpecimenTicks = 500;
     public static int slideRowMax = 2850;
+    public static int slideRowMaxHorizontal = 2300;
     // how many ticks should be added if angle is changed from 0 to 30 degrees
     public static int slideAngleIncreaseTicks = 140;
 
@@ -49,17 +50,17 @@ public class  robotConstants {
 
     // pitch of arm at different functions
 
-    public static double pickPitch = Math.toRadians(9);
+    public static double pickPitch = Math.toRadians(8);
     public static double pickPivot = Math.toRadians(88);
-    public static double chuckPitch = Math.toRadians(-23);
-    public static double chuckPivot = Math.toRadians(-29);
+    public static double chuckPitch = Math.toRadians(-9);
+    public static double chuckPivot = Math.toRadians(-31);
     public static double wallpickPitch = Math.toRadians(-110);
     public static double wallpickPivot = Math.toRadians(35);
     public static double holdPitch = Math.toRadians(-15);
     public static double holdPivot= Math.toRadians(100);
     public static double waitPitch = Math.toRadians(0);
     public static double waitPivot= Math.toRadians(0);
-    public static double dropPitch = Math.toRadians(50);
+    public static double dropPitch = Math.toRadians(60);
     public static double dropPivot = Math.toRadians(0);
     public static double humanPitch = Math.toRadians(-140);
     public static double humanPivot = Math.toRadians(-45);
@@ -72,9 +73,9 @@ public class  robotConstants {
     public static double grabPos = 0.88;
 
     // linkage constants
-    public static double linkageUp = Math.toRadians(19.5); //0.24 rad //it was 12.5 degrees
+    public static double linkageUp = Math.toRadians(19.8); //0.24 rad //it was 12.5 degrees
     public static double linkageDown = Math.toRadians(81); //1.42 rad  //84.5 is full 90 deg down
-    public static double linkageNinty = Math.toRadians(19.5); //0.3404 rad
+//    public static double linkageNinty = Math.toRadians(19.5); //0.3404 rad
 
     // localization constants
     public static double par0YTicks = 13076; // y position of the first parallel encoder (in tick units)
