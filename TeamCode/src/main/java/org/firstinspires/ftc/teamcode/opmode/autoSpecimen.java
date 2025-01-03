@@ -48,6 +48,7 @@ public class autoSpecimen extends CommandOpMode {
     private BooleanSupplier busy = () -> !robot.follower.isBusy();
     private BooleanSupplier pastDropX = () -> robot.follower.getPose().getX()>49;
     private BooleanSupplier pastHumanX = () -> robot.follower.getPose().getX()<7.5;
+    public float looptime, previousTime, currentTime;
 
     public void initialize(){
         toDropZoneOne= new Path(new BezierCurve(
@@ -262,7 +263,11 @@ public class autoSpecimen extends CommandOpMode {
         robot.read();
         robot.periodic();
         robot.write();
+        currentTime=System.nanoTime();
+        looptime = currentTime-previousTime;
+        previousTime= currentTime;
+        telemetry.addData("looptime",looptime);
 //        telemetry.addData("is it busy", busy.getAsBoolean());
-//        telemetry.update();
+        telemetry.update();
     }
 }

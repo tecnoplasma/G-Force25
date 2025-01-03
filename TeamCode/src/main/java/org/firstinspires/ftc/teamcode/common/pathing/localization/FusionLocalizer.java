@@ -44,6 +44,10 @@ import org.firstinspires.ftc.teamcode.common.robot.sensors.Sensors;
 @Config
 public class FusionLocalizer extends Localizer {
     private final robotHardware robot = robotHardware.getInstance();
+    PositionVelocityPair par0PosVel;
+    PositionVelocityPair par1PosVel;
+    PositionVelocityPair perpPosVel;
+
     public static class Params {
         public double par0YTicks = robotConstants.par0YTicks; // y position of the first parallel encoder (in tick units)
         public double par1YTicks = robotConstants.par1YTicks; // y position of the second parallel encoder (in tick units)
@@ -149,13 +153,13 @@ public class FusionLocalizer extends Localizer {
 
     @Override
     public void update() {
-//        PositionVelocityPair par0PosVel = robot.encoderSubscriber(Sensors.SensorType.POD_PAR0);
-//        PositionVelocityPair par1PosVel = robot.encoderSubscriber(Sensors.SensorType.POD_PAR1);
-//        PositionVelocityPair perpPosVel = robot.encoderSubscriber(Sensors.SensorType.POD_PERP);
+        par0PosVel = robot.encoderSubscriber(Sensors.SensorType.POD_PAR0);
+        par1PosVel = robot.encoderSubscriber(Sensors.SensorType.POD_PAR1);
+        perpPosVel = robot.encoderSubscriber(Sensors.SensorType.POD_PERP);
 
-        PositionVelocityPair par0PosVel = robot.par0.getPositionAndVelocity();
-        PositionVelocityPair par1PosVel = robot.par1.getPositionAndVelocity();
-        PositionVelocityPair perpPosVel = robot.perp.getPositionAndVelocity();
+//        PositionVelocityPair par0PosVel = robot.par0.getPositionAndVelocity();
+//        PositionVelocityPair par1PosVel = robot.par1.getPositionAndVelocity();
+//        PositionVelocityPair perpPosVel = robot.perp.getPositionAndVelocity();
 
 
 

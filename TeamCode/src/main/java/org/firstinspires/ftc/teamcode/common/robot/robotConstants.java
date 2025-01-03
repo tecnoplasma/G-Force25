@@ -53,7 +53,7 @@ public class  robotConstants {
     public static double pickPitch = Math.toRadians(8);
     public static double pickPivot = Math.toRadians(88);
     public static double chuckPitch = Math.toRadians(-9);
-    public static double chuckPivot = Math.toRadians(-31);
+    public static double chuckPivot = Math.toRadians(-26);
     public static double wallpickPitch = Math.toRadians(-110);
     public static double wallpickPivot = Math.toRadians(35);
     public static double holdPitch = Math.toRadians(-15);

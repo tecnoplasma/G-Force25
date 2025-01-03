@@ -266,19 +266,19 @@ public class tele extends CommandOpMode {
 
 
 
-        if (robot.armSub.getGrabState()== armSubsystem.grabberState.grab && gamepadMechanism.getGamepadButton(GamepadKeys.Button.DPAD_UP).get()){
-            CommandScheduler.getInstance().schedule(new SequentialCommandGroup(
-//                    new InstantCommand(new Runnable() {
-//                        @Override
-//                        public void run() {
-//                            targetPos=robotConstants.slideRowMax;
-//                        }
-//                    }),
-                    new slideToPosition(robotConstants.slideRowMax),
-                    new WaitCommand(1000),
-                    new pivotToDropPosition()
-            ));
-        }
+//        if (robot.armSub.getGrabState()== armSubsystem.grabberState.grab && gamepadMechanism.getGamepadButton(GamepadKeys.Button.DPAD_UP).get()){
+//            CommandScheduler.getInstance().schedule(new SequentialCommandGroup(
+////                    new InstantCommand(new Runnable() {
+////                        @Override
+////                        public void run() {
+////                            targetPos=robotConstants.slideRowMax;
+////                        }
+////                    }),
+//                    new slideToPosition(robotConstants.slideRowMax),
+//                    new WaitCommand(1000),
+//                    new pivotToDropPosition()
+//            ));
+//        }
         if ((robot.armSub.getPivotState() == armSubsystem.armState.hold) || (robot.armSub.getPivotState() == armSubsystem.armState.pick) && rollAngles[rollIndex]!=robot.armSub.getRollAngle() && (robot.linkageSub.getLinkageState() == linkageSubsystem.linkageState.up)){
             CommandScheduler.getInstance().schedule(new setRollAngle(rollAngles[rollIndex]));
         }
