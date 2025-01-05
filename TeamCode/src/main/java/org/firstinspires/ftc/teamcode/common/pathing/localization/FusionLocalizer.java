@@ -153,13 +153,13 @@ public class FusionLocalizer extends Localizer {
 
     @Override
     public void update() {
-        par0PosVel = robot.encoderSubscriber(Sensors.SensorType.POD_PAR0);
-        par1PosVel = robot.encoderSubscriber(Sensors.SensorType.POD_PAR1);
-        perpPosVel = robot.encoderSubscriber(Sensors.SensorType.POD_PERP);
+//        par0PosVel = robot.encoderSubscriber(Sensors.SensorType.POD_PAR0);
+//        par1PosVel = robot.encoderSubscriber(Sensors.SensorType.POD_PAR1);
+//        perpPosVel = robot.encoderSubscriber(Sensors.SensorType.POD_PERP);
 
-//        PositionVelocityPair par0PosVel = robot.par0.getPositionAndVelocity();
-//        PositionVelocityPair par1PosVel = robot.par1.getPositionAndVelocity();
-//        PositionVelocityPair perpPosVel = robot.perp.getPositionAndVelocity();
+        par0PosVel = robot.par0.getPositionAndVelocity();
+        par1PosVel = robot.par1.getPositionAndVelocity();
+        perpPosVel = robot.perp.getPositionAndVelocity();
 
 
 

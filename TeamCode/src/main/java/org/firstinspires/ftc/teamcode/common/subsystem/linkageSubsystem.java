@@ -13,7 +13,6 @@ import org.jetbrains.annotations.NotNull;
 public class linkageSubsystem extends JSubsystem {
     robotHardware robot = robotHardware.getInstance();
     public int slideTargetPosition = 0;
-    private int slideTargetRow = 0;
     private double linkTargetAngle = 0;
     linkageState state = linkageState.up;
     public enum linkageState{
@@ -51,7 +50,7 @@ public class linkageSubsystem extends JSubsystem {
             robot.linkage.setFeedforward(JActuator.FeedforwardMode.NONE, 0);
         }
         else {
-//            slideTargetPosition=0;
+//            slideTargetPosition=0;r
             robot.linkage.setPIDController(robotConstants.linkageController);
             robot.linkage.setFeedforward(JActuator.FeedforwardMode.ANGLE_BASED, robotConstants.linkageFF);
         }
@@ -84,12 +83,6 @@ public class linkageSubsystem extends JSubsystem {
     }
     public void changeTargetPosition(int position){
         slideTargetPosition += position;
-    }
-    public void setSlideTargetRow(int row){
-        slideTargetRow = row;
-    }
-    public int getSlideTargetRow() {
-        return slideTargetRow;
     }
     public void setFeedForward(double ff){
         robot.lift.setFeedforward(JActuator.FeedforwardMode.CONSTANT, ff);

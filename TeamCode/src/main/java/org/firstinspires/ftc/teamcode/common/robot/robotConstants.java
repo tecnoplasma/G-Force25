@@ -52,8 +52,8 @@ public class  robotConstants {
 
     public static double pickPitch = Math.toRadians(8);
     public static double pickPivot = Math.toRadians(88);
-    public static double chuckPitch = Math.toRadians(-9);
-    public static double chuckPivot = Math.toRadians(-26);
+    public static double chuckPitch = Math.toRadians(-13);
+    public static double chuckPivot = Math.toRadians(-44);
     public static double wallpickPitch = Math.toRadians(-110);
     public static double wallpickPivot = Math.toRadians(35);
     public static double holdPitch = Math.toRadians(-15);
@@ -70,7 +70,7 @@ public class  robotConstants {
 
     // values for grabber
     public static double releasePos = 0.42;
-    public static double grabPos = 0.88;
+    public static double grabPos = 0.91;
 
     // linkage constants
     public static double linkageUp = Math.toRadians(19.8); //0.24 rad //it was 12.5 degrees

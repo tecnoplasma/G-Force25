@@ -153,8 +153,8 @@ public class robotHardware {
         par0.setDirection(DcMotorEx.Direction.REVERSE);
         par1.setDirection(DcMotorSimple.Direction.REVERSE);
  
-        localizer = new FusionLocalizer();
-        poseUpdater = new PoseUpdater(localizer);
+//        localizer = new FusionLocalizer();
+        poseUpdater = new PoseUpdater(hardwareMap);
 
 
         driveMotors = Arrays.asList(leftFront, leftRear, rightFront, rightRear);

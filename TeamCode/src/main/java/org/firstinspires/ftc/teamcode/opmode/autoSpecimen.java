@@ -11,10 +11,14 @@ import org.firstinspires.ftc.teamcode.common.IntoTheDeepConstants;
 import org.firstinspires.ftc.teamcode.common.commands.armCommands.pitchToDropPosition;
 import org.firstinspires.ftc.teamcode.common.commands.armCommands.pitchToHoldPosition;
 import org.firstinspires.ftc.teamcode.common.commands.armCommands.pitchToWaitPosition;
+import org.firstinspires.ftc.teamcode.common.commands.armCommands.pitchToWallpickPosition;
 import org.firstinspires.ftc.teamcode.common.commands.armCommands.pivotToDropPosition;
 import org.firstinspires.ftc.teamcode.common.commands.armCommands.pivotToWaitPosition;
+import org.firstinspires.ftc.teamcode.common.commands.armCommands.pivotToWallpickPosition;
 import org.firstinspires.ftc.teamcode.common.commands.followPath;
+import org.firstinspires.ftc.teamcode.common.commands.grabberCommands.grabCmd;
 import org.firstinspires.ftc.teamcode.common.commands.grabberCommands.releaseCmd;
+import org.firstinspires.ftc.teamcode.common.commands.interruptFollower;
 import org.firstinspires.ftc.teamcode.common.commands.linkageCommands.slideToPosition;
 import org.firstinspires.ftc.teamcode.common.commands.linkageCommands.slideToShut;
 import org.firstinspires.ftc.teamcode.common.pathing.pathGeneration.BezierCurve;
@@ -25,6 +29,7 @@ import org.firstinspires.ftc.teamcode.common.robot.Location;
 import org.firstinspires.ftc.teamcode.common.robot.robotConstants;
 import org.firstinspires.ftc.teamcode.common.robot.robotHardware;
 
+import java.util.WeakHashMap;
 import java.util.function.BooleanSupplier;
 
 @Autonomous
@@ -54,7 +59,7 @@ public class autoSpecimen extends CommandOpMode {
         toDropZoneOne= new Path(new BezierCurve(
                 new Point(0,0,Point.CARTESIAN),
                 new Point(17,5,Point.CARTESIAN),
-                new Point(31.5,18.5,Point.CARTESIAN)
+                new Point(31.2,18.5,Point.CARTESIAN)
         )
         );
         toDropZoneOne.setConstantHeadingInterpolation(Math.toRadians(0));
@@ -129,45 +134,41 @@ public class autoSpecimen extends CommandOpMode {
 
         toHumanPick= new Path(new BezierLine(
                 new Point(7,-47.5,Point.CARTESIAN),
-                new Point(6.4,-19.95,Point.CARTESIAN)
+                new Point(6,-21,Point.CARTESIAN)
         )
         );
         toHumanPick.setConstantHeadingInterpolation(Math.toRadians(0));
 
-        toDropZoneTwo= new Path(new BezierCurve(
-                new Point(6.4,-19.95,Point.CARTESIAN),
-                new Point(7.8,-10,Point.CARTESIAN),
-                new Point(10,13,Point.CARTESIAN),
-                new Point(27,16.5,Point.CARTESIAN),
-                new Point(32,18.6,Point.CARTESIAN)
+        toDropZoneTwo= new Path(new BezierLine(
+                new Point(6,-21,Point.CARTESIAN),
+                new Point(31.2,15,Point.CARTESIAN)
         )
         );
         toDropZoneTwo.setConstantHeadingInterpolation(0);
 
         toHumanPickFromDrop= new Path(new BezierLine(
                 new Point(33.2,18.6,Point.CARTESIAN),
-                new Point(6.4,-19.95,Point.CARTESIAN)
+                new Point(6.1,-21,Point.CARTESIAN)
         )
         );
         toHumanPickFromDrop.setConstantHeadingInterpolation(Math.toRadians(0));
 
         toDropZoneThree= new Path(new BezierLine(
-                new Point(6.4,-19.95,Point.CARTESIAN),
-                new Point(32,17,Point.CARTESIAN)
-        )
-        );
+                new Point(6,-21,Point.CARTESIAN),
+                new Point(31.2,12,Point.CARTESIAN)
+        )                                             );
         toDropZoneThree.setConstantHeadingInterpolation(0);
 
         toDropZoneFour= new Path(new BezierLine(
-                new Point(6.4,-19.95,Point.CARTESIAN),
-                new Point(32,15.8,Point.CARTESIAN)
+                new Point(6.1,-21,Point.CARTESIAN),
+                new Point(31.2,11,Point.CARTESIAN)
         )
         );
         toDropZoneFour.setConstantHeadingInterpolation(0);
 
         toDropZoneFive= new Path(new BezierLine(
-                new Point(6.4,-19.95,Point.CARTESIAN),
-                new Point(32,14.8,Point.CARTESIAN)
+                new Point(6.1,-21,Point.CARTESIAN),
+                new Point(31.2,9,Point.CARTESIAN)
         )
         );
         toDropZoneFive.setConstantHeadingInterpolation(0);
@@ -184,18 +185,20 @@ public class autoSpecimen extends CommandOpMode {
             CommandScheduler.getInstance().schedule(
                     new SequentialCommandGroup(
                             new followPath(toDropZoneOne),
-                            new slideToPosition(robotConstants.slideRowSpecimenTicks),
                             new pitchToWaitPosition(),
                             new pivotToDropPosition(),
                             new WaitUntilCommand(busy),
-                            new WaitCommand(1000),
+                            new interruptFollower(),
+                            new slideToPosition(robotConstants.slideRowSpecimenTicks),
+                            new WaitCommand(500),
                             new pitchToDropPosition(),
-                            new WaitCommand(50),
+                            new WaitCommand(200),
                             new releaseCmd(),
                             new WaitCommand(200),
                             new pivotToWaitPosition(),
                             new pitchToWaitPosition(),
                             new slideToShut(),
+                            new WaitCommand(25),
 
                             new followPath(toSampleOne),
                             new WaitUntilCommand(pastDropX),
@@ -221,29 +224,114 @@ public class autoSpecimen extends CommandOpMode {
                             new followPath(toHumanThree),
                             new WaitUntilCommand(pastHumanX),
 
+                            new releaseCmd(),
                             new followPath(toHumanPick),
+                            new WaitCommand(200),
+                            new pitchToWallpickPosition(),
+                            new pivotToWallpickPosition(),
                             new WaitUntilCommand(busy),
+                            new WaitCommand(1500),
+                            new grabCmd(),
+                            new WaitCommand(100),
+                            new pitchToWaitPosition(),
+                            new pivotToDropPosition(),
 
                             new followPath(toDropZoneTwo),
+                            new pitchToWaitPosition(),
+                            new pivotToDropPosition(),
                             new WaitUntilCommand(busy),
+                            new interruptFollower(),
+                            new slideToPosition(robotConstants.slideRowSpecimenTicks),
+                            new WaitCommand(1000),
+                            new pitchToDropPosition(),
+                            new WaitCommand(200),
+                            new releaseCmd(),
+                            new WaitCommand(200),
+                            new pivotToWaitPosition(),
+                            new pitchToWaitPosition(),
+                            new slideToShut(),
+                            new WaitCommand(25),
 
                             new followPath(toHumanPickFromDrop),
+                            new WaitCommand(200),
+                            new pitchToWallpickPosition(),
+                            new pivotToWallpickPosition(),
                             new WaitUntilCommand(busy),
+                            new WaitCommand(1500),
+                            new grabCmd(),
+                            new WaitCommand(100),
+                            new pitchToWaitPosition(),
+                            new pivotToDropPosition(),
 
                             new followPath(toDropZoneThree),
+                            new pitchToWaitPosition(),
+                            new pivotToDropPosition(),
                             new WaitUntilCommand(busy),
+                            new interruptFollower(),
+                            new slideToPosition(robotConstants.slideRowSpecimenTicks),
+                            new WaitCommand(1000),
+                            new pitchToDropPosition(),
+                            new WaitCommand(200),
+                            new releaseCmd(),
+                            new WaitCommand(200),
+                            new pivotToWaitPosition(),
+                            new pitchToWaitPosition(),
+                            new slideToShut(),
+                            new WaitCommand(25),
 
                             new followPath(toHumanPickFromDrop),
+                            new WaitCommand(200),
+                            new pitchToWallpickPosition(),
+                            new pivotToWallpickPosition(),
                             new WaitUntilCommand(busy),
+                            new WaitCommand(1500),
+                            new grabCmd(),
+                            new WaitCommand(100),
+                            new pitchToWaitPosition(),
+                            new pivotToDropPosition(),
 
                             new followPath(toDropZoneFour),
+                            new pitchToWaitPosition(),
+                            new pivotToDropPosition(),
                             new WaitUntilCommand(busy),
+                            new interruptFollower(),
+                            new slideToPosition(robotConstants.slideRowSpecimenTicks),
+                            new WaitCommand(1000),
+                            new pitchToDropPosition(),
+                            new WaitCommand(200),
+                            new releaseCmd(),
+                            new WaitCommand(200),
+                            new pivotToWaitPosition(),
+                            new pitchToWaitPosition(),
+                            new slideToShut(),
+                            new WaitCommand(25),
 
                             new followPath(toHumanPickFromDrop),
+                            new WaitCommand(200),
+                            new pitchToWallpickPosition(),
+                            new pivotToWallpickPosition(),
                             new WaitUntilCommand(busy),
+                            new WaitCommand(1500),
+                            new grabCmd(),
+                            new WaitCommand(100),
+                            new pitchToWaitPosition(),
+                            new pivotToDropPosition(),
 
                             new followPath(toDropZoneFive),
+                            new pitchToWaitPosition(),
+                            new pivotToDropPosition(),
                             new WaitUntilCommand(busy),
+                            new interruptFollower(),
+                            new slideToPosition(robotConstants.slideRowSpecimenTicks),
+                            new WaitCommand(1000),
+                            new pitchToDropPosition(),
+                            new WaitCommand(200),
+                            new releaseCmd(),
+                            new WaitCommand(200),
+                            new pivotToWaitPosition(),
+                            new pitchToWaitPosition(),
+                            new slideToShut(),
+                            new WaitCommand(25),
 
                             new followPath(toHumanPickFromDrop),
                             new WaitUntilCommand(busy)

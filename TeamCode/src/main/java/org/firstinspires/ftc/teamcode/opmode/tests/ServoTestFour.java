@@ -99,12 +99,12 @@ public class ServoTestFour extends LinearOpMode {
                 sleep(100);
             }
 
-            if (gamepad2.a){
+            if (gamepad2.dpad_up){
                 hangRight.setPosition(1);
                 hangLeft.setPosition(1);
                 sleep(100);
             }
-            if (gamepad2.b){
+            if (gamepad2.dpad_down){
                 hangRight.setPosition(0);
                 hangLeft.setPosition(0);
                 sleep(100);
@@ -112,6 +112,15 @@ public class ServoTestFour extends LinearOpMode {
             if (gamepad2.dpad_right){
                 hangRight.setPosition(0.5);
                 hangLeft.setPosition(0.5);
+                sleep(100);
+            }
+
+            if (gamepad2.a){
+                hangLeft.setPosition(0);
+                sleep(100);
+            }
+            if (gamepad2.y){
+                hangLeft.setPosition(1);
                 sleep(100);
             }
 
