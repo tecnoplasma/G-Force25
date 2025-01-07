@@ -136,7 +136,7 @@ public class armSubsystem extends JSubsystem {
     }
 
     private double getPitchAngle() {
-        return robotConstants.pickPitch + getSlideNorm(robot.linkage.getPosition())*6;
+        return robotConstants.pickPitch + getSlideNorm(robot.linkage.getPosition())*7;
     }
     public double getSlideNorm(double slideticks){
         return slideticks/robotConstants.slideRowMaxHorizontal;

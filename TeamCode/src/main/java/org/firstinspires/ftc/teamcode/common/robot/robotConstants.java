@@ -30,8 +30,8 @@ public class  robotConstants {
     public static int slideFirstRowTicks = 0;
     // how many ticks should be added for slides to reach the next row
     public static int slideRowSpecimenTicks = 500;
-    public static int slideRowMax = 2850;
-    public static int slideRowMaxHorizontal = 2300;
+    public static int slideRowMax = 2000;
+    public static int slideRowMaxHorizontal = 1300;
     // how many ticks should be added if angle is changed from 0 to 30 degrees
     public static int slideAngleIncreaseTicks = 140;
 
@@ -73,7 +73,7 @@ public class  robotConstants {
     public static double grabPos = 0.91;
 
     // linkage constants
-    public static double linkageUp = Math.toRadians(19.8); //0.24 rad //it was 12.5 degrees
+    public static double linkageUp = Math.toRadians(17.3); //0.24 rad //it was 12.5 degrees
     public static double linkageDown = Math.toRadians(81); //1.42 rad  //84.5 is full 90 deg down
 //    public static double linkageNinty = Math.toRadians(19.5); //0.3404 rad
 

@@ -18,8 +18,8 @@ import org.firstinspires.ftc.teamcode.common.robot.sensors.Potentiometer;
 public class vSlidePIDF extends OpMode {
     private PIDController controller;
 
-    public static double p=3.2, i=0.2, d=0.18;
-    public static double f=-0.015;
+    public static double p=0, i=0, d=0;
+    public static double f=0;
 
     public static double target = 0;
 
@@ -27,31 +27,34 @@ public class vSlidePIDF extends OpMode {
 
     private DcMotorEx vslideLeft;
     private DcMotorEx vslideRight;
-    private Potentiometer linkPot;
+//    private Potentiometer linkPot;
 
     @Override
     public void init() {
         controller = new PIDController(p,i,d);
         telemetry = new MultipleTelemetry(telemetry, FtcDashboard.getInstance().getTelemetry());
 
-        vslideLeft = hardwareMap.get(DcMotorEx.class, "linkageMotor");
-//        vslideRight = hardwareMap.get(DcMotorEx.class, "slideRight");
-        linkPot = new Potentiometer(hardwareMap.get(AnalogInput.class,"linkPot"));
+        vslideLeft = hardwareMap.get(DcMotorEx.class, "slideLeft");
+        vslideRight = hardwareMap.get(DcMotorEx.class, "slideRight");
+//        linkPot = new Potentiometer(hardwareMap.get(AnalogInput.class,"linkPot"));
 
         vslideLeft.setDirection(DcMotorEx.Direction.REVERSE);
     }
     @Override
     public void loop() {
         controller.setPID(p,i,d);
-        double pid = controller.calculate(linkPot.getAngle(), Math.toRadians(target));
-        double ff=Math.cos(target/linkPot.getAngle())*f;
-        double power = pid + ff; //f*target
+        double pid = controller.calculate(vslideLeft.getCurrentPosition(), Math.toRadians(target));
+//        double ff=Math.cos(target/linkPot.getAngle())*f;
+        double power = pid + f; //f*target
 
+
+        if (gamepad1.dpad_up) target+=20;
+        if (gamepad1.dpad_down) target-=20;
         vslideLeft.setPower(power);
-//        vslideRight.setPower(power);
+        vslideRight.setPower(power);
 
-        telemetry.addData("pos1 radians ", linkPot.getAngle());
-        telemetry.addData("pos1 degrees", Math.toDegrees(linkPot.getAngle()));
+        telemetry.addData("pos1 radians ", vslideLeft.getCurrentPosition());
+//        telemetry.addData("pos1 degrees", Math.toDegrees(linkPot.getAngle()));
         telemetry.addData("target", target);
         telemetry.update();
     }

@@ -103,7 +103,7 @@ public class tele extends CommandOpMode {
                         new pivotToWaitPosition(),
                         new pitchToWaitPosition(),
                         new linkageUp(),
-                        new slideToPosition(0),
+                        new slideToPosition(robotConstants.slideRowMax),
                         new InstantCommand(new Runnable() {
                             @Override
                             public void run() {
@@ -170,7 +170,8 @@ public class tele extends CommandOpMode {
         gamepadDrivetrain.getGamepadButton(GamepadKeys.Button.A).whenPressed(
                 new SequentialCommandGroup(
                         new pitchToDropPosition(),
-                        new pivotToDropPosition()
+                        new pivotToDropPosition(),
+                        new slideToPosition(robotConstants.slideRowSpecimenTicks+50)
                 )
         );
         gamepadDrivetrain.getGamepadButton(GamepadKeys.Button.B).whenPressed(
@@ -229,7 +230,13 @@ public class tele extends CommandOpMode {
             CommandScheduler.getInstance().schedule(new slideChangePos(45));
         }
         if (gamepadMechanism.getGamepadButton(GamepadKeys.Button.DPAD_DOWN).get()){
-            CommandScheduler.getInstance().schedule(new slideChangePos(-45));
+            CommandScheduler.getInstance().schedule(
+                    new ConditionalCommand(
+                            new slideChangePos(-22),
+                            new slideChangePos(-45),
+                            linkageDown
+                    )
+            );
         }
         if (gamepadMechanism.getTrigger(GamepadKeys.Trigger.LEFT_TRIGGER)>0.5){
             CommandScheduler.getInstance().schedule(

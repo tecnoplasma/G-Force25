@@ -33,29 +33,29 @@ public class linkageSubsystem extends JSubsystem {
             case down:
                 linkTargetAngle = robotConstants.linkageDown;
                 robot.linkage.setErrorTolerance(Math.toRadians(5));
-                slideTargetPosition = (int)MathUtils.clamp(slideTargetPosition,0,2300);
+                slideTargetPosition = (int)MathUtils.clamp(slideTargetPosition,0,robotConstants.slideRowMaxHorizontal);
                 robot.lift.setPIDController(robotConstants.slideControllerDown);
                 robot.lift.setFeedforward(JActuator.FeedforwardMode.CONSTANT, robotConstants.slideFFDown);
                 break;
             case up:
                 linkTargetAngle = robotConstants.linkageUp;
-                robot.linkage.setErrorTolerance(Math.toRadians(1));
+                robot.linkage.setErrorTolerance(Math.toRadians(2));
                 robot.lift.setPIDController(robotConstants.slideControllerUp);
                 robot.lift.setFeedforward(JActuator.FeedforwardMode.CONSTANT, robotConstants.slideFFUp);
                 break;
         }
 
-        if (robot.linkage.hasReached() && state==linkageState.down){
+        if (robot.linkage.hasReached()){
             robot.linkage.setPIDController(robotConstants.blankController);
             robot.linkage.setFeedforward(JActuator.FeedforwardMode.NONE, 0);
         }
         else {
-//            slideTargetPosition=0;r
+            slideTargetPosition=0;
             robot.linkage.setPIDController(robotConstants.linkageController);
             robot.linkage.setFeedforward(JActuator.FeedforwardMode.ANGLE_BASED, robotConstants.linkageFF);
         }
         slideTargetPosition = (int)MathUtils.clamp(slideTargetPosition,0,robotConstants.slideRowMax);
-        linkTargetAngle = MathUtils.clamp(linkTargetAngle,Math.toRadians(19.8),Math.toRadians(81));
+        linkTargetAngle = MathUtils.clamp(linkTargetAngle,robotConstants.linkageUp,robotConstants.linkageDown);
         robot.linkage.setTargetPosition(linkTargetAngle);
         robot.lift.setTargetPosition(slideTargetPosition);
         robot.linkage.periodic();
