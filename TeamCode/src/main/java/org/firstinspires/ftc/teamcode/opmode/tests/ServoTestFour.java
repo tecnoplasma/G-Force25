@@ -89,13 +89,15 @@ public class ServoTestFour extends LinearOpMode {
             }
 
             if (gamepad2.x){
-                fingerangle=fingerangle-0.01;
-                finger.setPosition(fingerangle);
+                hangRight.setPosition(0);
+//                fingerangle=fingerangle-0.01;
+//                finger.setPosition(fingerangle);
                 sleep(100);
             }
             if (gamepad2.b){
-                fingerangle=fingerangle+0.01;
-                finger.setPosition(fingerangle);
+                hangRight.setPosition(1);
+//                fingerangle=fingerangle+0.01;
+//                finger.setPosition(fingerangle);
                 sleep(100);
             }
 

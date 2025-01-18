@@ -11,6 +11,7 @@ import com.arcrobotics.ftclib.gamepad.GamepadKeys;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.common.IntoTheDeepConstants;
+import org.firstinspires.ftc.teamcode.common.commands.armCommands.changeRollAngle;
 import org.firstinspires.ftc.teamcode.common.commands.armCommands.pitchToChuckPosition;
 import org.firstinspires.ftc.teamcode.common.commands.armCommands.pitchToDropPosition;
 import org.firstinspires.ftc.teamcode.common.commands.armCommands.pitchToHoldPosition;
@@ -28,6 +29,7 @@ import org.firstinspires.ftc.teamcode.common.commands.armCommands.pivotToWallpic
 import org.firstinspires.ftc.teamcode.common.commands.armCommands.setRollAngle;
 import org.firstinspires.ftc.teamcode.common.commands.grabberCommands.grabCmd;
 import org.firstinspires.ftc.teamcode.common.commands.grabberCommands.releaseCmd;
+import org.firstinspires.ftc.teamcode.common.commands.hangCommands.hangChill;
 import org.firstinspires.ftc.teamcode.common.commands.hangCommands.hangDown;
 import org.firstinspires.ftc.teamcode.common.commands.hangCommands.hangUp;
 import org.firstinspires.ftc.teamcode.common.commands.linkageCommands.linkageDown;
@@ -125,20 +127,18 @@ public class tele extends CommandOpMode {
                         new linkageUp()
                 )
         );
-        gamepadMechanism.getGamepadButton(GamepadKeys.Button.RIGHT_BUMPER).whenPressed(new InstantCommand(new Runnable() {
-            @Override
-            public void run() {
-                if(rollIndex != 0) rollIndex-=1;
-                else rollIndex = 3;
-            }
-        }));
-        gamepadMechanism.getGamepadButton(GamepadKeys.Button.LEFT_BUMPER).whenPressed(new InstantCommand(new Runnable() {
-            @Override
-            public void run() {
-                if(rollIndex != 3) rollIndex+=1;
-                else rollIndex = 0;
-            }
-        }));
+        gamepadMechanism.getGamepadButton(GamepadKeys.Button.RIGHT_BUMPER).whileActiveContinuous(
+                new SequentialCommandGroup(
+                        new changeRollAngle(-1),
+                        new WaitCommand(10)
+                )
+        );
+        gamepadMechanism.getGamepadButton(GamepadKeys.Button.LEFT_BUMPER).whileActiveContinuous(
+                new SequentialCommandGroup(
+                        new changeRollAngle(1),
+                        new WaitCommand(10)
+                )
+        );
 //        gamepadMechanism.getGamepadButton(GamepadKeys.Button.DPAD_RIGHT).whenPressed(
 //                new SequentialCommandGroup(
 //                        new linkageUp(),
@@ -185,22 +185,22 @@ public class tele extends CommandOpMode {
                         new pivotToWaitPosition()
                 )
         );
-        gamepadMechanism.getGamepadButton(GamepadKeys.Button.LEFT_STICK_BUTTON).whenPressed(
-                new hangUp()
-        );
+//        gamepadMechanism.getGamepadButton(GamepadKeys.Button.LEFT_STICK_BUTTON).whenPressed(
+//                new hangUp()
+//        );
 //        gamepadMechanism.getGamepadButton(GamepadKeys.Button.LEFT_STICK_BUTTON).whenInactive(
 //                new hangChill()
 //        );
-        gamepadMechanism.getGamepadButton(GamepadKeys.Button.RIGHT_STICK_BUTTON).whenPressed(
-                new hangDown()
-        );
+//        gamepadMechanism.getGamepadButton(GamepadKeys.Button.RIGHT_STICK_BUTTON).whenPressed(
+//                new hangDown()
+//        );
 //        gamepadMechanism.getGamepadButton(GamepadKeys.Button.RIGHT_STICK_BUTTON).whenInactive(
 //                new hangChill()
 //        );
 
         robot.read();
         robot.periodic();
-        robot.write();
+//        robot.write();
         driveVector = new Vector();
         headingVector = new Vector();
         while (opModeInInit()) {
@@ -223,9 +223,9 @@ public class tele extends CommandOpMode {
         robot.follower.setMovementVectors(robot.follower.getCentripetalForceCorrection(), headingVector, driveVector);
 
 
-        if ((robot.armSub.getPivotState() == armSubsystem.armState.hold) || (robot.armSub.getPivotState() == armSubsystem.armState.pick) && rollAngles[rollIndex]!=robot.armSub.getRollAngle() && (robot.linkageSub.getLinkageState() == linkageSubsystem.linkageState.up)){
-            CommandScheduler.getInstance().schedule(new setRollAngle(rollAngles[rollIndex]));
-        }
+//        if ((robot.armSub.getPivotState() == armSubsystem.armState.hold) || (robot.armSub.getPivotState() == armSubsystem.armState.pick) && rollAngles[rollIndex]!=robot.armSub.getRollAngle() && (robot.linkageSub.getLinkageState() == linkageSubsystem.linkageState.up)){
+//            CommandScheduler.getInstance().schedule(new setRollAngle(rollAngles[rollIndex]));
+//        }
         if (gamepadMechanism.getGamepadButton(GamepadKeys.Button.DPAD_UP).get()){
             CommandScheduler.getInstance().schedule(new slideChangePos(45));
         }
@@ -249,6 +249,39 @@ public class tele extends CommandOpMode {
                     )
             );
         }
+//        CommandScheduler.getInstance().schedule(
+//                new ConditionalCommand(
+//                        new hangChill(),
+//                        new ConditionalCommand(
+//                                new hangDown(),
+//                                new hangUp(),
+//                                rightTrigFull
+//                        ),
+//                        rightTrigZero
+//                )
+//        );
+//        if (gamepadMechanism.getTrigger(GamepadKeys.Trigger.RIGHT_TRIGGER)<0.1){
+//            CommandScheduler.getInstance().schedule(
+//                    new hangChill()
+//            );
+//        }
+        if (gamepadMechanism.getGamepadButton(GamepadKeys.Button.LEFT_STICK_BUTTON).get()){
+            CommandScheduler.getInstance().schedule(
+                    new hangUp()
+            );
+        }
+        else if (gamepadMechanism.getGamepadButton(GamepadKeys.Button.RIGHT_STICK_BUTTON).get()) {
+            CommandScheduler.getInstance().schedule(
+                    new hangDown()
+            );
+        }
+        else{
+            CommandScheduler.getInstance().schedule(
+                    new hangChill()
+            );
+        }
+
+
 
         currentTime=System.nanoTime();
         looptime = currentTime-previousTime;

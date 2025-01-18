@@ -216,6 +216,7 @@ public class robotHardware {
             if (m.isParent() && LynxConstants.isEmbeddedSerialNumber(m.getSerialNumber())) CONTROL_HUB = m;
         }
 
+        hangSub.reset();
         if (IntoTheDeepConstants.IS_AUTO) {
             leftSlideMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
             rightSlideMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);

@@ -50,7 +50,7 @@ public class hangSubsystem extends JSubsystem {
 
     @Override
     public void reset() {
-        state = hangState.down;
+        state = hangState.chill;
     }
     public void updateState(@NotNull hangState state) {
         this.state = state;

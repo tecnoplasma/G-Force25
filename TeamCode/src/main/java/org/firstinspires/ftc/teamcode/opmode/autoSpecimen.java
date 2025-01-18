@@ -50,6 +50,7 @@ public class autoSpecimen extends CommandOpMode {
     private Path toHumanThree;
     private Path toHumanPick;
     private Path toHumanPickFromDrop;
+    private Path toStrafeRearrange;
     private BooleanSupplier busy = () -> !robot.follower.isBusy();
     private BooleanSupplier pastDropX = () -> robot.follower.getPose().getX()>49;
     private BooleanSupplier pastHumanX = () -> robot.follower.getPose().getX()<7.5;
@@ -59,7 +60,7 @@ public class autoSpecimen extends CommandOpMode {
         toDropZoneOne= new Path(new BezierCurve(
                 new Point(0,0,Point.CARTESIAN),
                 new Point(17,5,Point.CARTESIAN),
-                new Point(31.2,18.5,Point.CARTESIAN)
+                new Point(31.5,18.5,Point.CARTESIAN)
         )
         );
         toDropZoneOne.setConstantHeadingInterpolation(Math.toRadians(0));
@@ -141,13 +142,13 @@ public class autoSpecimen extends CommandOpMode {
 
         toDropZoneTwo= new Path(new BezierLine(
                 new Point(6,-21,Point.CARTESIAN),
-                new Point(31.2,15,Point.CARTESIAN)
+                new Point(31.5,15,Point.CARTESIAN)
         )
         );
         toDropZoneTwo.setConstantHeadingInterpolation(0);
 
         toHumanPickFromDrop= new Path(new BezierLine(
-                new Point(33.2,18.6,Point.CARTESIAN),
+                new Point(31.5,18.6,Point.CARTESIAN),
                 new Point(6.1,-21,Point.CARTESIAN)
         )
         );
@@ -155,20 +156,27 @@ public class autoSpecimen extends CommandOpMode {
 
         toDropZoneThree= new Path(new BezierLine(
                 new Point(6,-21,Point.CARTESIAN),
-                new Point(31.2,12,Point.CARTESIAN)
+                new Point(31.5,12,Point.CARTESIAN)
         )                                             );
         toDropZoneThree.setConstantHeadingInterpolation(0);
 
+        toStrafeRearrange= new Path(new BezierLine(
+                new Point(31.5,12,Point.CARTESIAN),
+                new Point(31.4,17,Point.CARTESIAN)
+        )
+        );
+        toStrafeRearrange.setConstantHeadingInterpolation(0);
+
         toDropZoneFour= new Path(new BezierLine(
                 new Point(6.1,-21,Point.CARTESIAN),
-                new Point(31.2,11,Point.CARTESIAN)
+                new Point(31.5,15,Point.CARTESIAN)
         )
         );
         toDropZoneFour.setConstantHeadingInterpolation(0);
 
         toDropZoneFive= new Path(new BezierLine(
                 new Point(6.1,-21,Point.CARTESIAN),
-                new Point(31.2,9,Point.CARTESIAN)
+                new Point(31.5,12,Point.CARTESIAN)
         )
         );
         toDropZoneFive.setConstantHeadingInterpolation(0);
@@ -272,6 +280,10 @@ public class autoSpecimen extends CommandOpMode {
                             new WaitCommand(1000),
                             new pitchToDropPosition(),
                             new WaitCommand(200),
+                            new slideToPosition(robotConstants.slideRowSpecimenTicks+50),
+                            new followPath(toStrafeRearrange),
+                            new WaitUntilCommand(busy),
+                            new interruptFollower(),
                             new releaseCmd(),
                             new WaitCommand(200),
                             new pivotToWaitPosition(),

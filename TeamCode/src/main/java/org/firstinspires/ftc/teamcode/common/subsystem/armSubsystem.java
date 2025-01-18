@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.common.subsystem;
 import org.firstinspires.ftc.teamcode.common.IntoTheDeepConstants;
 import org.firstinspires.ftc.teamcode.common.robot.robotConstants;
 import org.firstinspires.ftc.teamcode.common.robot.robotHardware;
+import org.firstinspires.ftc.teamcode.common.util.MathUtils;
 import org.firstinspires.ftc.teamcode.common.util.wrappers.JSubsystem;
 import org.jetbrains.annotations.NotNull;
 
@@ -51,6 +52,8 @@ public class armSubsystem extends JSubsystem {
     @Override
     public void periodic() {
         // TODO: wait and transfer values not put
+        if (rollAngle<0) rollAngle=Math.toRadians(180);
+        if (rollAngle>180) rollAngle=Math.toRadians(0);
         switch(pitchState){
             case wait:
                 pitchTargetAngle = robotConstants.waitPitch;
@@ -145,6 +148,9 @@ public class armSubsystem extends JSubsystem {
 
     public void setRollAngle(double angle){
         rollAngle = angle;
+    }
+    public void changeRollAngle(double angle){
+        rollAngle += angle;
     }
     public double getRollAngle(){return rollAngle;}
     public void updatePitchState(@NotNull armState state) {
