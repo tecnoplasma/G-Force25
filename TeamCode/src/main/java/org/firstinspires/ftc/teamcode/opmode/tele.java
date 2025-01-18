@@ -102,16 +102,11 @@ public class tele extends CommandOpMode {
         );
         gamepadMechanism.getGamepadButton(GamepadKeys.Button.Y).whenPressed(
                 new SequentialCommandGroup(
+                        new setRollAngle(0),
                         new pivotToWaitPosition(),
                         new pitchToWaitPosition(),
                         new linkageUp(),
-                        new slideToPosition(robotConstants.slideRowMax),
-                        new InstantCommand(new Runnable() {
-                            @Override
-                            public void run() {
-                                rollIndex=0;
-                            }
-                        })
+                        new slideToPosition(robotConstants.slideRowMax)
                 )
         );
         gamepadMechanism.getGamepadButton(GamepadKeys.Button.B).whenPressed(
@@ -130,24 +125,15 @@ public class tele extends CommandOpMode {
         gamepadMechanism.getGamepadButton(GamepadKeys.Button.RIGHT_BUMPER).whileActiveContinuous(
                 new SequentialCommandGroup(
                         new changeRollAngle(-1),
-                        new WaitCommand(10)
+                        new WaitCommand(100)
                 )
         );
         gamepadMechanism.getGamepadButton(GamepadKeys.Button.LEFT_BUMPER).whileActiveContinuous(
                 new SequentialCommandGroup(
                         new changeRollAngle(1),
-                        new WaitCommand(10)
+                        new WaitCommand(100)
                 )
         );
-//        gamepadMechanism.getGamepadButton(GamepadKeys.Button.DPAD_RIGHT).whenPressed(
-//                new SequentialCommandGroup(
-//                        new linkageUp(),
-//                        new pivotToHumanPosition(),
-//                        new pitchToHumanPosition(),
-//                        new WaitCommand(600),
-//                        new releaseCmd()
-//                )
-//        );
         gamepadDrivetrain.getGamepadButton(GamepadKeys.Button.X).whenPressed(
                 new SequentialCommandGroup(
                         new linkageUp(),
@@ -185,18 +171,6 @@ public class tele extends CommandOpMode {
                         new pivotToWaitPosition()
                 )
         );
-//        gamepadMechanism.getGamepadButton(GamepadKeys.Button.LEFT_STICK_BUTTON).whenPressed(
-//                new hangUp()
-//        );
-//        gamepadMechanism.getGamepadButton(GamepadKeys.Button.LEFT_STICK_BUTTON).whenInactive(
-//                new hangChill()
-//        );
-//        gamepadMechanism.getGamepadButton(GamepadKeys.Button.RIGHT_STICK_BUTTON).whenPressed(
-//                new hangDown()
-//        );
-//        gamepadMechanism.getGamepadButton(GamepadKeys.Button.RIGHT_STICK_BUTTON).whenInactive(
-//                new hangChill()
-//        );
 
         robot.read();
         robot.periodic();
@@ -222,10 +196,6 @@ public class tele extends CommandOpMode {
         headingVector.setComponents((gamepadDrivetrain.getTrigger(GamepadKeys.Trigger.LEFT_TRIGGER)-gamepadDrivetrain.getTrigger(GamepadKeys.Trigger.RIGHT_TRIGGER))*0.5, robot.follower.getPose().getHeading());
         robot.follower.setMovementVectors(robot.follower.getCentripetalForceCorrection(), headingVector, driveVector);
 
-
-//        if ((robot.armSub.getPivotState() == armSubsystem.armState.hold) || (robot.armSub.getPivotState() == armSubsystem.armState.pick) && rollAngles[rollIndex]!=robot.armSub.getRollAngle() && (robot.linkageSub.getLinkageState() == linkageSubsystem.linkageState.up)){
-//            CommandScheduler.getInstance().schedule(new setRollAngle(rollAngles[rollIndex]));
-//        }
         if (gamepadMechanism.getGamepadButton(GamepadKeys.Button.DPAD_UP).get()){
             CommandScheduler.getInstance().schedule(new slideChangePos(45));
         }
@@ -249,22 +219,6 @@ public class tele extends CommandOpMode {
                     )
             );
         }
-//        CommandScheduler.getInstance().schedule(
-//                new ConditionalCommand(
-//                        new hangChill(),
-//                        new ConditionalCommand(
-//                                new hangDown(),
-//                                new hangUp(),
-//                                rightTrigFull
-//                        ),
-//                        rightTrigZero
-//                )
-//        );
-//        if (gamepadMechanism.getTrigger(GamepadKeys.Trigger.RIGHT_TRIGGER)<0.1){
-//            CommandScheduler.getInstance().schedule(
-//                    new hangChill()
-//            );
-//        }
         if (gamepadMechanism.getGamepadButton(GamepadKeys.Button.LEFT_STICK_BUTTON).get()){
             CommandScheduler.getInstance().schedule(
                     new hangUp()
