@@ -53,7 +53,7 @@ public class armSubsystem extends JSubsystem {
     public void periodic() {
         // TODO: wait and transfer values not put
         if (rollAngle<0) rollAngle=Math.toRadians(180);
-        if (rollAngle>180) rollAngle=Math.toRadians(0);
+        if (rollAngle>Math.toRadians(180)) rollAngle=Math.toRadians(0);
         switch(pitchState){
             case wait:
                 pitchTargetAngle = robotConstants.waitPitch;
