@@ -8,17 +8,22 @@ import com.arcrobotics.ftclib.command.WaitUntilCommand;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
 import org.firstinspires.ftc.teamcode.common.IntoTheDeepConstants;
+import org.firstinspires.ftc.teamcode.common.commands.armCommands.pitchToChuckPosition;
 import org.firstinspires.ftc.teamcode.common.commands.armCommands.pitchToDropPosition;
 import org.firstinspires.ftc.teamcode.common.commands.armCommands.pitchToHoldPosition;
 import org.firstinspires.ftc.teamcode.common.commands.armCommands.pitchToWaitPosition;
 import org.firstinspires.ftc.teamcode.common.commands.armCommands.pitchToWallpickPosition;
+import org.firstinspires.ftc.teamcode.common.commands.armCommands.pivotToChuckPosition;
 import org.firstinspires.ftc.teamcode.common.commands.armCommands.pivotToDropPosition;
 import org.firstinspires.ftc.teamcode.common.commands.armCommands.pivotToWaitPosition;
 import org.firstinspires.ftc.teamcode.common.commands.armCommands.pivotToWallpickPosition;
+import org.firstinspires.ftc.teamcode.common.commands.armCommands.setRollAngle;
 import org.firstinspires.ftc.teamcode.common.commands.followPath;
 import org.firstinspires.ftc.teamcode.common.commands.grabberCommands.grabCmd;
 import org.firstinspires.ftc.teamcode.common.commands.grabberCommands.releaseCmd;
 import org.firstinspires.ftc.teamcode.common.commands.interruptFollower;
+import org.firstinspires.ftc.teamcode.common.commands.linkageCommands.linkageDown;
+import org.firstinspires.ftc.teamcode.common.commands.linkageCommands.linkageUp;
 import org.firstinspires.ftc.teamcode.common.commands.linkageCommands.slideToPosition;
 import org.firstinspires.ftc.teamcode.common.commands.linkageCommands.slideToShut;
 import org.firstinspires.ftc.teamcode.common.pathing.pathGeneration.BezierCurve;
@@ -35,150 +40,75 @@ import java.util.function.BooleanSupplier;
 @Autonomous
 public class autoSample extends CommandOpMode {
     private final robotHardware robot = robotHardware.getInstance();
-    private Path toDropZoneOne;
-//    private Path toDropZoneTwo;
-//    private Path toDropZoneThree;
-//    private Path toDropZoneFour;
-//    private Path toDropZoneFive;
+    private Path toDropZone;
+    private Path toDropZoneFromOne, toDropZoneFromTwo, toDropZoneFromThree;
     private Path toSampleOne;
     private Path toSampleTwo;
     private Path toSampleThree;
-//    private Path toHumanOne;
-//    private Path toHumanTwo;
-//    private Path toStrafeRearrange;
-//    private Path toHumanThree;
-//    private Path toHumanPick;
-//    private Path toHumanPickFromDrop;
+    private Path toPark;
 
     private BooleanSupplier busy = () -> !robot.follower.isBusy();
-    private BooleanSupplier pastDropX = () -> robot.follower.getPose().getX()>49;
-    private BooleanSupplier pastHumanX = () -> robot.follower.getPose().getX()<7.5;
+//    private BooleanSupplier pastDropX = () -> robot.follower.getPose().getX()>49;
+//    private BooleanSupplier pastHumanX = () -> robot.follower.getPose().getX()<7.5;
     public float looptime, previousTime, currentTime;
 
     public void initialize(){
-        toDropZoneOne= new Path(new BezierCurve(
+        toDropZone= new Path(new BezierCurve(
                 new Point(0,0,Point.CARTESIAN),
-                new Point(17,5,Point.CARTESIAN),
-                new Point(31.5,18.5,Point.CARTESIAN)
+                new Point(16,23.3,Point.CARTESIAN),
+                new Point(6.1,41.5,Point.CARTESIAN)
         )
         );
-        toDropZoneOne.setConstantHeadingInterpolation(Math.toRadians(0));
+        toDropZone.setLinearHeadingInterpolation(0,5.5041); //in radians
 
-        toSampleOne= new Path(new BezierCurve(
-                new Point(33,19.6,Point.CARTESIAN),
-                new Point(18,-22,Point.CARTESIAN),
-                new Point(17,-20,Point.CARTESIAN),
-                new Point(20,-20,Point.CARTESIAN),
-                new Point(29.6,-20,Point.CARTESIAN),
-                new Point(36.8,-20.7,Point.CARTESIAN),
-                new Point(49,-20,Point.CARTESIAN),
-                new Point(51,-32,Point.CARTESIAN)
+        toSampleOne= new Path(new BezierLine(
+                new Point(6.1,41.5,Point.CARTESIAN),
+                new Point(14.3,24.5,Point.CARTESIAN)
         )
         );
-        toSampleOne.setLinearHeadingInterpolation(Math.toRadians(0),Math.toRadians(180));
+        toSampleOne.setConstantHeadingInterpolation(0.4125);
 
-//        toHumanOne= new Path(new BezierLine(
-//                new Point(51,-32,Point.CARTESIAN),
-//                new Point(7,-32,Point.CARTESIAN)
-//        )
-//        );
-//        toHumanOne.setConstantHeadingInterpolation(Math.toRadians(180));
-
-        toSampleTwo= new Path(new BezierCurve(
-                new Point(7,-32,Point.CARTESIAN),
-                new Point(50,-32,Point.CARTESIAN),
-                new Point(50,-32,Point.CARTESIAN), //siddy boutta be like wo
-                new Point(50,-32,Point.CARTESIAN),
-                new Point(50,-43,Point.CARTESIAN)
+        toDropZoneFromOne= new Path(new BezierLine(
+                new Point(14.3,24.5,Point.CARTESIAN),
+                new Point(6.1,41.5,Point.CARTESIAN)
         )
         );
-        toSampleTwo.setConstantHeadingInterpolation(Math.toRadians(180));
+        toDropZoneFromOne.setConstantHeadingInterpolation(5.5041);
 
-//        toSampleStrafeOne= new Path(new BezierLine(
-//                new Point(50,-32,Point.CARTESIAN),
-//                new Point(50,-43,Point.CARTESIAN)
-//        )
-//        );
-//        toSampleStrafeOne.setConstantHeadingInterpolation(Math.toRadians(180));
-//
-//        toHumanTwo= new Path(new BezierLine(
-//                new Point(50,-43,Point.CARTESIAN),
-//                new Point(7,-42,Point.CARTESIAN)
-//        )
-//        );
-//        toHumanTwo.setConstantHeadingInterpolation(Math.toRadians(180));
-
-        toSampleThree= new Path(new BezierCurve(
-                new Point(7,-42,Point.CARTESIAN),
-                new Point(50,-42,Point.CARTESIAN),
-                new Point(50,-42,Point.CARTESIAN), //siddy boutta be like wo
-                new Point(50,-42,Point.CARTESIAN),
-                new Point(50,-47.5,Point.CARTESIAN)
+        toSampleTwo= new Path(new BezierLine(
+                new Point(6.1,41.5,Point.CARTESIAN),
+                new Point(18.1625,31.3547,Point.CARTESIAN)
         )
         );
-        toSampleThree.setConstantHeadingInterpolation(Math.toRadians(180));
+        toSampleTwo.setConstantHeadingInterpolation(0.6454);
 
-//        toSampleStrafeTwo= new Path(new BezierLine(
-//                new Point(50,-40,Point.CARTESIAN),
-//                new Point(50,-48.5,Point.CARTESIAN)
-//        )
-//        );
-//        toSampleStrafeTwo.setConstantHeadingInterpolation(Math.toRadians(180));
-//
-//        toHumanThree= new Path(new BezierLine(
-//                new Point(50,-47.5,Point.CARTESIAN),
-//                new Point(7,-47.5,Point.CARTESIAN)
-//        )
-//        );
-//        toHumanThree.setConstantHeadingInterpolation(Math.toRadians(180));
-//
-//        toHumanPick= new Path(new BezierLine(
-//                new Point(7,-47.5,Point.CARTESIAN),
-//                new Point(6,-21,Point.CARTESIAN)
-//        )
-//        );
-//        toHumanPick.setConstantHeadingInterpolation(Math.toRadians(0));
-//
-//        toDropZoneTwo= new Path(new BezierLine(
-//                new Point(6,-21,Point.CARTESIAN),
-//                new Point(31.5,15,Point.CARTESIAN)
-//        )
-//        );
-//        toDropZoneTwo.setConstantHeadingInterpolation(0);
-//
-//        toHumanPickFromDrop= new Path(new BezierLine(
-//                new Point(31.5,18.6,Point.CARTESIAN),
-//                new Point(6.1,-21,Point.CARTESIAN)
-//        )
-//        );
-//        toHumanPickFromDrop.setConstantHeadingInterpolation(Math.toRadians(0));
-//
-//        toDropZoneThree= new Path(new BezierLine(
-//                new Point(6,-21,Point.CARTESIAN),
-//                new Point(31.5,12,Point.CARTESIAN)
-//        )                                             );
-//        toDropZoneThree.setConstantHeadingInterpolation(0);
-//
-//        toStrafeRearrange= new Path(new BezierLine(
-//                new Point(31.5,12,Point.CARTESIAN),
-//                new Point(31.4,17,Point.CARTESIAN)
-//        )
-//        );
-//        toStrafeRearrange.setConstantHeadingInterpolation(0);
-//
-//        toDropZoneFour= new Path(new BezierLine(
-//                new Point(6.1,-21,Point.CARTESIAN),
-//                new Point(31.5,15,Point.CARTESIAN)
-//        )
-//        );
-//        toDropZoneFour.setConstantHeadingInterpolation(0);
-//
-//        toDropZoneFive= new Path(new BezierLine(
-//                new Point(6.1,-21,Point.CARTESIAN),
-//                new Point(31.5,12,Point.CARTESIAN)
-//        )
-//        );
-//        toDropZoneFive.setConstantHeadingInterpolation(0);
+        toDropZoneFromTwo= new Path(new BezierLine(
+                new Point(18.1625,31.3547,Point.CARTESIAN),
+                new Point(6.1,41.5,Point.CARTESIAN)
+        )
+        );
+        toDropZoneFromTwo.setConstantHeadingInterpolation(5.5041);
+
+        toSampleThree= new Path(new BezierLine(
+                new Point(6.1,41.5,Point.CARTESIAN),
+                new Point(19.6,38,Point.CARTESIAN)
+        )
+        );
+        toSampleThree.setConstantHeadingInterpolation(0.768);
+
+        toDropZoneFromThree= new Path(new BezierLine(
+                new Point(19.6,38,Point.CARTESIAN),
+                new Point(6.1,41.5,Point.CARTESIAN)
+        )
+        );
+        toDropZoneFromThree.setConstantHeadingInterpolation(5.5041);
+
+        toPark= new Path(new BezierLine(
+                new Point(6.1,41.5,Point.CARTESIAN),
+                new Point(50,25,Point.CARTESIAN)
+        )
+        );
+        toPark.setConstantHeadingInterpolation(Math.toRadians(270));
 
         CommandScheduler.getInstance().reset();
         IntoTheDeepConstants.IS_AUTO = true;
@@ -191,43 +121,51 @@ public class autoSample extends CommandOpMode {
 
         CommandScheduler.getInstance().schedule(
                 new SequentialCommandGroup(
-                        new followPath(toDropZoneOne),
-                        new pitchToWaitPosition(),
-                        new pivotToDropPosition(),
+                        new followPath(toDropZone),
+                        new grabCmd(),
+                        new WaitCommand(750),
+                        new slideToPosition(robotConstants.slideRowMax),
                         new WaitUntilCommand(busy),
                         new interruptFollower(),
-                        new slideToPosition(robotConstants.slideRowSpecimenTicks),
-                        new WaitCommand(500),
-                        new pitchToDropPosition(),
-                        new WaitCommand(200),
-                        new releaseCmd(),
-                        new WaitCommand(200),
+                        new setRollAngle(0),
                         new pivotToWaitPosition(),
                         new pitchToWaitPosition(),
-                        new slideToShut(),
-                        new WaitCommand(25),
+
+                        new WaitCommand(500),
+
+                        new pitchToChuckPosition(),
+                        new pivotToChuckPosition(),
+                        new WaitCommand(100),
+                        new releaseCmd(),
+                        new WaitCommand(200),
+                        new pitchToWaitPosition(),
+                        new pivotToWaitPosition(),
+                        new slideToPosition(0),
 
                         new followPath(toSampleOne),
-                        new WaitUntilCommand(pastDropX),
+                        new linkageDown(),
+                        new WaitUntilCommand(busy),
 
-//                        new followPath(toHumanOne),
-//                        new WaitUntilCommand(pastHumanX),
+                        new followPath(toDropZoneFromOne),
+                        new linkageUp(),
+                        new WaitUntilCommand(busy),
 
                         new followPath(toSampleTwo),
-                        new WaitUntilCommand(pastDropX),
+                        new linkageDown(),
+                        new WaitUntilCommand(busy),
 
-//                            new followPath(toSampleStrafeOne),
-//                            new WaitUntilCommand(busy),
-
-//                        new followPath(toHumanTwo),
-//                        new WaitUntilCommand(pastHumanX),
+                        new followPath(toDropZoneFromTwo),
+                        new linkageUp(),
+                        new WaitUntilCommand(busy),
 
                         new followPath(toSampleThree),
-                        new WaitUntilCommand(busy)
+                        new WaitUntilCommand(busy),
 
-//                            new followPath(toSampleStrafeTwo),
-//                            new WaitUntilCommand(busy),
+                        new followPath(toDropZoneFromThree),
+                        new linkageUp(),
+                        new WaitUntilCommand(busy),
 
+                        new followPath(toPark)
 
                 )
         );

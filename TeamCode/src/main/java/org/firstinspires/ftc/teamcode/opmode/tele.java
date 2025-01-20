@@ -124,13 +124,13 @@ public class tele extends CommandOpMode {
         );
         gamepadMechanism.getGamepadButton(GamepadKeys.Button.RIGHT_BUMPER).whileActiveContinuous(
                 new SequentialCommandGroup(
-                        new changeRollAngle(Math.toRadians(-5)),
+                        new changeRollAngle(Math.toRadians(-7)),
                         new WaitCommand(1)
                 )
         );
         gamepadMechanism.getGamepadButton(GamepadKeys.Button.LEFT_BUMPER).whileActiveContinuous(
                 new SequentialCommandGroup(
-                        new changeRollAngle(Math.toRadians(5)),
+                        new changeRollAngle(Math.toRadians(7)),
                         new WaitCommand(1)
                 )
         );
