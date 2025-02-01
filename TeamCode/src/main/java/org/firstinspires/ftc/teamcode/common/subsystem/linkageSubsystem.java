@@ -17,7 +17,8 @@ public class linkageSubsystem extends JSubsystem {
     linkageState state = linkageState.up;
     public enum linkageState{
         down,
-        up
+        up,
+        rungtouch
     }
     public linkageSubsystem() {
     }
@@ -42,6 +43,11 @@ public class linkageSubsystem extends JSubsystem {
                 robot.linkage.setErrorTolerance(Math.toRadians(2));
                 robot.lift.setPIDController(robotConstants.slideControllerUp);
                 robot.lift.setFeedforward(JActuator.FeedforwardMode.CONSTANT, robotConstants.slideFFUp);
+                break;
+            case rungtouch:
+                linkTargetAngle = robotConstants.linkageRungTouch;
+                robot.linkage.setErrorTolerance(Math.toRadians(1));
+                slideTargetPosition = 0;
                 break;
         }
 

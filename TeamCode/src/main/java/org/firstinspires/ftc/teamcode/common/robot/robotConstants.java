@@ -29,11 +29,9 @@ public class  robotConstants {
     // ticks for slide to place in the first row
     public static int slideFirstRowTicks = 0;
     // how many ticks should be added for slides to reach the next row
-    public static int slideRowSpecimenTicks = 500;
+    public static int slideRowSpecimenTicks = 350;
     public static int slideRowMax = 2000;
     public static int slideRowMaxHorizontal = 1300;
-    // how many ticks should be added if angle is changed from 0 to 30 degrees
-    public static int slideAngleIncreaseTicks = 140;
 
     public static double hangChill = 0.5;
     public static double hangDown = 0;
@@ -54,8 +52,8 @@ public class  robotConstants {
     public static double pickPivot = Math.toRadians(88);
     public static double chuckPitch = Math.toRadians(-13);
     public static double chuckPivot = Math.toRadians(-44);
-    public static double wallpickPitch = Math.toRadians(-110);
-    public static double wallpickPivot = Math.toRadians(35);
+    public static double wallpickPitch = Math.toRadians(-100);
+    public static double wallpickPivot = Math.toRadians(30);
     public static double holdPitch = Math.toRadians(-15);
     public static double holdPivot= Math.toRadians(100);
     public static double waitPitch = Math.toRadians(0);
@@ -73,9 +71,9 @@ public class  robotConstants {
     public static double grabPos = 0.91;
 
     // linkage constants
-    public static double linkageUp = Math.toRadians(17.3); //0.24 rad //it was 12.5 degrees
+    public static double linkageUp = Math.toRadians(17); //0.24 rad //it was 12.5 degrees
     public static double linkageDown = Math.toRadians(81); //1.42 rad  //84.5 is full 90 deg down
-//    public static double linkageNinty = Math.toRadians(19.5); //0.3404 rad
+    public static double linkageRungTouch = Math.toRadians(50); //0.3404 rad
 
     // localization constants
     public static double par0YTicks = 13076; // y position of the first parallel encoder (in tick units)

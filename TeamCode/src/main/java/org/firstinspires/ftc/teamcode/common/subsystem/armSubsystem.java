@@ -135,11 +135,11 @@ public class armSubsystem extends JSubsystem {
         return (robot.lift.hasReached());
     }
     private double getPivotAngle(){
-        return robotConstants.pickPivot - getSlideNorm(robot.linkage.getPosition())*10;
+        return robotConstants.pickPivot - getSlideNorm(robot.linkage.getPosition())*11;
     }
 
     private double getPitchAngle() {
-        return robotConstants.pickPitch + getSlideNorm(robot.linkage.getPosition())*7;
+        return robotConstants.pickPitch + getSlideNorm(robot.linkage.getPosition())*9;
     }
     public double getSlideNorm(double slideticks){
         return slideticks/robotConstants.slideRowMaxHorizontal;

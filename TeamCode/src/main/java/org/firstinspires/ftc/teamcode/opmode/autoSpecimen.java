@@ -135,7 +135,7 @@ public class autoSpecimen extends CommandOpMode {
 
         toHumanPick= new Path(new BezierLine(
                 new Point(7,-47.5,Point.CARTESIAN),
-                new Point(6,-21,Point.CARTESIAN)
+                new Point(5.7,-21,Point.CARTESIAN)
         )
         );
         toHumanPick.setConstantHeadingInterpolation(Math.toRadians(0));
@@ -149,7 +149,7 @@ public class autoSpecimen extends CommandOpMode {
 
         toHumanPickFromDrop= new Path(new BezierLine(
                 new Point(31.5,18.6,Point.CARTESIAN),
-                new Point(6.1,-21,Point.CARTESIAN)
+                new Point(5.7,-21,Point.CARTESIAN)
         )
         );
         toHumanPickFromDrop.setConstantHeadingInterpolation(Math.toRadians(0));

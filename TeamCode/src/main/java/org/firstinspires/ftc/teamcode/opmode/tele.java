@@ -54,10 +54,7 @@ public class tele extends CommandOpMode {
     private Vector driveVector;
     private Vector headingVector;
     public float looptime, previousTime, currentTime;
-
-    private int targetPos = 1;
-    private double[] rollAngles = {0, Math.toRadians(45),Math.toRadians(90), Math.toRadians(135)};
-    private int rollIndex = 0;
+    public float servoTime=0;
     private BooleanSupplier linkageDown = () -> robot.linkageSub.getLinkageState()== linkageSubsystem.linkageState.down;
 
     @Override
@@ -80,13 +77,15 @@ public class tele extends CommandOpMode {
         gamepadMechanism.getGamepadButton(GamepadKeys.Button.A).whenPressed(
                 new ConditionalCommand(
                         new SequentialCommandGroup(
+                                new releaseCmd(),
+                                new WaitCommand(20),
                                 new pivotToPickPosition(),
                                 new pitchToPickPosition(),
-                                new WaitCommand(300),
+                                new WaitCommand(175),
                                 new grabCmd(),
-                                new WaitCommand(300),
-                                new pitchToWaitPosition(),
-                                new pivotToWaitPosition()
+                                new WaitCommand(20),
+                                new pitchToHoldPosition(),
+                                new pivotToHoldPosition()
                         ),
                         new SequentialCommandGroup(
                                 new grabCmd(),
@@ -113,9 +112,9 @@ public class tele extends CommandOpMode {
                 new SequentialCommandGroup(
                         new pitchToChuckPosition(),
                         new pivotToChuckPosition(),
-                        new WaitCommand(100),
+                        new WaitCommand(70),
                         new releaseCmd(),
-                        new WaitCommand(200),
+                        new WaitCommand(50),
                         new pitchToWaitPosition(),
                         new pivotToWaitPosition(),
                         new slideToPosition(0),
@@ -220,19 +219,22 @@ public class tele extends CommandOpMode {
             );
         }
         if (gamepadMechanism.getGamepadButton(GamepadKeys.Button.LEFT_STICK_BUTTON).get()){
+            servoTime=0;
             CommandScheduler.getInstance().schedule(
                     new hangUp()
             );
         }
         else if (gamepadMechanism.getGamepadButton(GamepadKeys.Button.RIGHT_STICK_BUTTON).get()) {
+            servoTime=currentTime;
             CommandScheduler.getInstance().schedule(
                     new hangDown()
             );
         }
         else{
-            CommandScheduler.getInstance().schedule(
-                    new hangChill()
-            );
+            if (((int)(currentTime/1000000-servoTime/1000000))>5000) //5seconds
+                CommandScheduler.getInstance().schedule(
+                        new hangChill()
+                );
         }
 
 
@@ -241,6 +243,7 @@ public class tele extends CommandOpMode {
         looptime = currentTime-previousTime;
         previousTime= currentTime;
         telemetry.addData("looptime",looptime);
+        telemetry.addData("times",((int)(currentTime/1000000-servoTime/1000000)));
         telemetry.update();
 
     }

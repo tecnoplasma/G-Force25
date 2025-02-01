@@ -89,6 +89,7 @@ public class LocalizationTest extends OpMode {
      */
     @Override
     public void loop() {
+        robot.read();
         poseUpdater.update();
         dashboardPoseTracker.update();
 
@@ -114,6 +115,8 @@ public class LocalizationTest extends OpMode {
         telemetryA.addData("y", poseUpdater.getPose().getY());
         telemetryA.addData("heading", poseUpdater.getPose().getHeading());
         telemetryA.addData("total heading", poseUpdater.getTotalHeading());
+        telemetryA.addData("slidepos",robot.lift.getPosition());
+        telemetryA.addData("wrist",Math.toDegrees(robot.armSub.getRollAngle()));
         telemetryA.update();
 
         Drawing.drawPoseHistory(dashboardPoseTracker, "#4CAF50");
