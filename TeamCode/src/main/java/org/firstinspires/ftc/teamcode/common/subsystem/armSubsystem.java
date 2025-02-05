@@ -80,7 +80,7 @@ public class armSubsystem extends JSubsystem {
         switch (pivotState){
             case wait:
                 pivotTargetAngle = robotConstants.waitPivot;
-                targetRollAngle = 0;
+                targetRollAngle = Math.toRadians(90); // was 0
                 break;
             case drop:
                 pivotTargetAngle = robotConstants.dropPivot;
@@ -96,7 +96,7 @@ public class armSubsystem extends JSubsystem {
                 break;
             case chuck:
                 pivotTargetAngle = robotConstants.chuckPivot;
-                targetRollAngle = 0;
+                targetRollAngle = Math.toRadians(90); // was 0
                 break;
             case wallpick:
                 pivotTargetAngle = robotConstants.wallpickPivot;

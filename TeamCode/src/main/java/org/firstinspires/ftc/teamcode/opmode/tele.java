@@ -156,7 +156,7 @@ public class tele extends CommandOpMode {
                 new SequentialCommandGroup(
                         new pitchToDropPosition(),
                         new pivotToDropPosition(),
-                        new slideToPosition(robotConstants.slideRowSpecimenTicks+50)
+                        new slideToPosition(robotConstants.slideRowSpecimenTicks+100)
                 )
         );
         gamepadDrivetrain.getGamepadButton(GamepadKeys.Button.B).whenPressed(

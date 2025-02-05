@@ -2,9 +2,6 @@ package org.firstinspires.ftc.teamcode.opmode;
 
 import com.arcrobotics.ftclib.command.CommandOpMode;
 import com.arcrobotics.ftclib.command.CommandScheduler;
-import com.arcrobotics.ftclib.command.ParallelCommandGroup;
-import com.arcrobotics.ftclib.command.ParallelDeadlineGroup;
-import com.arcrobotics.ftclib.command.ParallelRaceGroup;
 import com.arcrobotics.ftclib.command.SequentialCommandGroup;
 import com.arcrobotics.ftclib.command.WaitCommand;
 import com.arcrobotics.ftclib.command.WaitUntilCommand;
@@ -12,17 +9,13 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
 import org.firstinspires.ftc.teamcode.common.IntoTheDeepConstants;
 import org.firstinspires.ftc.teamcode.common.commands.armCommands.pitchToChuckPosition;
-import org.firstinspires.ftc.teamcode.common.commands.armCommands.pitchToDropPosition;
 import org.firstinspires.ftc.teamcode.common.commands.armCommands.pitchToHoldPosition;
 import org.firstinspires.ftc.teamcode.common.commands.armCommands.pitchToPickPosition;
 import org.firstinspires.ftc.teamcode.common.commands.armCommands.pitchToWaitPosition;
-import org.firstinspires.ftc.teamcode.common.commands.armCommands.pitchToWallpickPosition;
 import org.firstinspires.ftc.teamcode.common.commands.armCommands.pivotToChuckPosition;
-import org.firstinspires.ftc.teamcode.common.commands.armCommands.pivotToDropPosition;
 import org.firstinspires.ftc.teamcode.common.commands.armCommands.pivotToHoldPosition;
 import org.firstinspires.ftc.teamcode.common.commands.armCommands.pivotToPickPosition;
 import org.firstinspires.ftc.teamcode.common.commands.armCommands.pivotToWaitPosition;
-import org.firstinspires.ftc.teamcode.common.commands.armCommands.pivotToWallpickPosition;
 import org.firstinspires.ftc.teamcode.common.commands.armCommands.setRollAngle;
 import org.firstinspires.ftc.teamcode.common.commands.followPath;
 import org.firstinspires.ftc.teamcode.common.commands.grabberCommands.grabCmd;
@@ -32,17 +25,13 @@ import org.firstinspires.ftc.teamcode.common.commands.linkageCommands.linkageDow
 import org.firstinspires.ftc.teamcode.common.commands.linkageCommands.linkageRungTouch;
 import org.firstinspires.ftc.teamcode.common.commands.linkageCommands.linkageUp;
 import org.firstinspires.ftc.teamcode.common.commands.linkageCommands.slideToPosition;
-import org.firstinspires.ftc.teamcode.common.commands.linkageCommands.slideToShut;
 import org.firstinspires.ftc.teamcode.common.pathing.pathGeneration.BezierCurve;
 import org.firstinspires.ftc.teamcode.common.pathing.pathGeneration.BezierLine;
 import org.firstinspires.ftc.teamcode.common.pathing.pathGeneration.Path;
 import org.firstinspires.ftc.teamcode.common.pathing.pathGeneration.Point;
-import org.firstinspires.ftc.teamcode.common.robot.Location;
 import org.firstinspires.ftc.teamcode.common.robot.robotConstants;
 import org.firstinspires.ftc.teamcode.common.robot.robotHardware;
-import org.firstinspires.ftc.teamcode.common.subsystem.linkageSubsystem;
 
-import java.util.WeakHashMap;
 import java.util.function.BooleanSupplier;
 
 @Autonomous
@@ -58,7 +47,7 @@ public class autoSample extends CommandOpMode {
     private BooleanSupplier busy = () -> !robot.follower.isBusy();
     private BooleanSupplier linkageReached = () -> robot.linkageSub.hasLinkReached();
 
-//    private BooleanSupplier pastDropX = () -> robot.follower.getPose().getX()>49;
+    //    private BooleanSupplier pastDropX = () -> robot.follower.getPose().getX()>49;
 //    private BooleanSupplier pastHumanX = () -> robot.follower.getPose().getX()<7.5;
     public float looptime, previousTime, currentTime;
 
@@ -73,13 +62,13 @@ public class autoSample extends CommandOpMode {
 
         toSampleOne= new Path(new BezierLine(
                 new Point(6.1,41.5,Point.CARTESIAN),
-                new Point(14.3,24.5,Point.CARTESIAN)
+                new Point(14.5,25,Point.CARTESIAN)
         )
         );
         toSampleOne.setConstantHeadingInterpolation(0.4125);
 
         toDropZoneFromOne= new Path(new BezierLine(
-                new Point(14.3,24.5,Point.CARTESIAN),
+                new Point(15,24.2,Point.CARTESIAN),
                 new Point(6.1,41.5,Point.CARTESIAN)
         )
         );
@@ -87,13 +76,13 @@ public class autoSample extends CommandOpMode {
 
         toSampleTwo= new Path(new BezierLine(
                 new Point(6.1,41.5,Point.CARTESIAN),
-                new Point(18.1625,31.3547,Point.CARTESIAN)
+                new Point(19,31.6,Point.CARTESIAN)
         )
         );
         toSampleTwo.setConstantHeadingInterpolation(0.6454);
 
         toDropZoneFromTwo= new Path(new BezierLine(
-                new Point(18.1625,31.3547,Point.CARTESIAN),
+                new Point(19,31,Point.CARTESIAN),
                 new Point(6.1,41.5,Point.CARTESIAN)
         )
         );
@@ -104,7 +93,7 @@ public class autoSample extends CommandOpMode {
                 new Point(19.6,38,Point.CARTESIAN)
         )
         );
-        toSampleThree.setConstantHeadingInterpolation(0.768);
+        toSampleThree.setConstantHeadingInterpolation(0.8);
 
         toDropZoneFromThree= new Path(new BezierLine(
                 new Point(19.6,38,Point.CARTESIAN),
@@ -116,7 +105,7 @@ public class autoSample extends CommandOpMode {
         toPark= new Path(new BezierCurve(
                 new Point(6.1,41.5,Point.CARTESIAN),
                 new Point(40,42,Point.CARTESIAN),
-                new Point(60,9.5,Point.CARTESIAN)
+                new Point(60,9.75,Point.CARTESIAN)
         )
         );
         toPark.setConstantHeadingInterpolation(Math.toRadians(270));
@@ -161,13 +150,13 @@ public class autoSample extends CommandOpMode {
                         new WaitUntilCommand(busy),
                         new WaitCommand(300),
                         new slideToPosition(995), //unique for sample 1
-                        new setRollAngle(Math.toRadians(135)), //unique for sample 1
+                        new setRollAngle(Math.toRadians(150)), //unique for sample 1
                         new WaitCommand(700),
                         new pivotToPickPosition(),
                         new pitchToPickPosition(),
-                        new WaitCommand(175),
+                        new WaitCommand(100),
                         new grabCmd(),
-                        new WaitCommand(20),
+                        new WaitCommand(100),
                         new pitchToWaitPosition(),
                         new pivotToWaitPosition(),
                         new linkageUp(),
@@ -199,13 +188,13 @@ public class autoSample extends CommandOpMode {
                         new WaitUntilCommand(busy),
                         new WaitCommand(300),
                         new slideToPosition(870), //unique for sample 2
-                        new setRollAngle(Math.toRadians(135)),//unique for sample 1 (havent changed)
-                        new WaitCommand(700),
+                        new setRollAngle(Math.toRadians(150)),//unique for sample 1 (havent changed)
+                        new WaitCommand(800),
                         new pivotToPickPosition(),
                         new pitchToPickPosition(),
-                        new WaitCommand(175),
+                        new WaitCommand(100),
                         new grabCmd(),
-                        new WaitCommand(20),
+                        new WaitCommand(100),
                         new pitchToWaitPosition(),
                         new pivotToWaitPosition(),
                         new linkageUp(),
@@ -236,14 +225,14 @@ public class autoSample extends CommandOpMode {
                         new pitchToHoldPosition(),
                         new WaitUntilCommand(busy),
                         new WaitCommand(300),
-                        new slideToPosition(960), //unique for sample 3
-                        new setRollAngle(Math.toRadians(135)),//unique for sample 1 (havent changed)
+                        new slideToPosition(930), //unique for sample 3
+                        new setRollAngle(Math.toRadians(150)),//unique for sample 1 (havent changed)
                         new WaitCommand(600),
                         new pivotToPickPosition(),
                         new pitchToPickPosition(),
-                        new WaitCommand(175),
+                        new WaitCommand(100),
                         new grabCmd(),
-                        new WaitCommand(20),
+                        new WaitCommand(100),
                         new pitchToWaitPosition(),
                         new pivotToWaitPosition(),
                         new linkageUp(),
