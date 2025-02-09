@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.common.subsystem;
 
 
 
+import org.firstinspires.ftc.teamcode.common.IntoTheDeepConstants;
 import org.firstinspires.ftc.teamcode.common.robot.robotConstants;
 import org.firstinspires.ftc.teamcode.common.robot.robotHardware;
 import org.firstinspires.ftc.teamcode.common.robot.sensors.Sensors;
@@ -14,13 +15,19 @@ public class linkageSubsystem extends JSubsystem {
     robotHardware robot = robotHardware.getInstance();
     public int slideTargetPosition = 0;
     private double linkTargetAngle = 0;
-    linkageState state = linkageState.up;
+    linkageState state;
     public enum linkageState{
         down,
         up,
         rungtouch
     }
     public linkageSubsystem() {
+        if (IntoTheDeepConstants.IS_AUTO){
+            state = linkageState.up;
+        }
+        else {
+            state = linkageState.down;
+        }
     }
 
     @Override

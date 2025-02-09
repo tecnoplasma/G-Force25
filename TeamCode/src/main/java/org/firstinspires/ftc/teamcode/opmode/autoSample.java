@@ -62,13 +62,13 @@ public class autoSample extends CommandOpMode {
 
         toSampleOne= new Path(new BezierLine(
                 new Point(6.1,41.5,Point.CARTESIAN),
-                new Point(14.5,25,Point.CARTESIAN)
+                new Point(14.5,26,Point.CARTESIAN)
         )
         );
         toSampleOne.setConstantHeadingInterpolation(0.4125);
 
         toDropZoneFromOne= new Path(new BezierLine(
-                new Point(15,24.2,Point.CARTESIAN),
+                new Point(14.5,26,Point.CARTESIAN),
                 new Point(6.1,41.5,Point.CARTESIAN)
         )
         );
@@ -76,13 +76,13 @@ public class autoSample extends CommandOpMode {
 
         toSampleTwo= new Path(new BezierLine(
                 new Point(6.1,41.5,Point.CARTESIAN),
-                new Point(19,31.6,Point.CARTESIAN)
+                new Point(18,32.6,Point.CARTESIAN)
         )
         );
         toSampleTwo.setConstantHeadingInterpolation(0.6454);
 
         toDropZoneFromTwo= new Path(new BezierLine(
-                new Point(19,31,Point.CARTESIAN),
+                new Point(18,32.6,Point.CARTESIAN),
                 new Point(6.1,41.5,Point.CARTESIAN)
         )
         );
@@ -90,13 +90,13 @@ public class autoSample extends CommandOpMode {
 
         toSampleThree= new Path(new BezierLine(
                 new Point(6.1,41.5,Point.CARTESIAN),
-                new Point(19.6,38,Point.CARTESIAN)
+                new Point(19,39,Point.CARTESIAN)
         )
         );
         toSampleThree.setConstantHeadingInterpolation(0.8);
 
         toDropZoneFromThree= new Path(new BezierLine(
-                new Point(19.6,38,Point.CARTESIAN),
+                new Point(19,39,Point.CARTESIAN),
                 new Point(6.1,41.5,Point.CARTESIAN)
         )
         );
@@ -104,7 +104,7 @@ public class autoSample extends CommandOpMode {
 
         toPark= new Path(new BezierCurve(
                 new Point(6.1,41.5,Point.CARTESIAN),
-                new Point(40,42,Point.CARTESIAN),
+                new Point(43,47,Point.CARTESIAN),
                 new Point(60,9.75,Point.CARTESIAN)
         )
         );

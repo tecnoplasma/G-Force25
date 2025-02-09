@@ -39,8 +39,8 @@ public class armSubsystem extends JSubsystem {
             grabState = grabberState.grab;
         }
         else {
-            pivotState = armState.wait;
-            pitchState = armState.wait;
+            pivotState = armState.hold;
+            pitchState = armState.hold;
             grabState = grabberState.release;
         }
     }

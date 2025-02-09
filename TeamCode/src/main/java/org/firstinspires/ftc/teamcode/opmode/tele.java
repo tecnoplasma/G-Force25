@@ -83,7 +83,7 @@ public class tele extends CommandOpMode {
                                 new pitchToPickPosition(),
                                 new WaitCommand(175),
                                 new grabCmd(),
-                                new WaitCommand(20),
+                                new WaitCommand(50),
                                 new pitchToHoldPosition(),
                                 new pivotToHoldPosition()
                         ),
