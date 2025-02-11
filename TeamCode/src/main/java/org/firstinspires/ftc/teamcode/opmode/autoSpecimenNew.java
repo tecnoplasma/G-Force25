@@ -64,14 +64,14 @@ public class autoSpecimenNew extends CommandOpMode {
         toDropZoneOne= new Path(new BezierCurve(
                 new Point(0,0,Point.CARTESIAN),
                 new Point(17,5,Point.CARTESIAN),
-                new Point(31.5,18.5,Point.CARTESIAN)
+                new Point(31.5,18,Point.CARTESIAN)
         )
         );
         toDropZoneOne.setConstantHeadingInterpolation(Math.toRadians(0));
 
         toSampleOne= new Path(new BezierCurve(
                 new Point(31.5,18.5,Point.CARTESIAN),
-                new Point(20,0,Point.CARTESIAN),
+                new Point(15,0,Point.CARTESIAN),
                 new Point(19.25,-14,Point.CARTESIAN)
         )
         );
@@ -121,41 +121,42 @@ public class autoSpecimenNew extends CommandOpMode {
 
         toDropZoneTwo= new Path(new BezierLine(
                 new Point(6,-21,Point.CARTESIAN),
-                new Point(31.5,15,Point.CARTESIAN)
+                new Point(32.7,16,Point.CARTESIAN)
         )
         );
         toDropZoneTwo.setConstantHeadingInterpolation(0);
 
         toHumanPickFromDrop= new Path(new BezierLine(
-                new Point(31.5,18.6,Point.CARTESIAN),
-                new Point(5.7,-21,Point.CARTESIAN)
+                new Point(32.4,18.6,Point.CARTESIAN),
+                new Point(5,-21,Point.CARTESIAN)
         )
         );
         toHumanPickFromDrop.setConstantHeadingInterpolation(Math.toRadians(0));
 
         toDropZoneThree= new Path(new BezierLine(
                 new Point(6,-21,Point.CARTESIAN),
-                new Point(31.5,12,Point.CARTESIAN)
+                new Point(32.7,14,Point.CARTESIAN)
         )                                             );
         toDropZoneThree.setConstantHeadingInterpolation(0);
 
         toStrafeRearrange= new Path(new BezierLine(
-                new Point(31.5,12,Point.CARTESIAN),
-                new Point(31.4,17,Point.CARTESIAN)
+                new Point(32.5,12,Point.CARTESIAN),
+                new Point(32.5,17,Point.CARTESIAN)
         )
         );
         toStrafeRearrange.setConstantHeadingInterpolation(0);
 
         toDropZoneFour= new Path(new BezierLine(
                 new Point(6.1,-21,Point.CARTESIAN),
-                new Point(31.5,15,Point.CARTESIAN)
+//                new Point(14,15,Point.CARTESIAN),
+                new Point(32.7,12,Point.CARTESIAN)
         )
         );
         toDropZoneFour.setConstantHeadingInterpolation(0);
 
         toDropZoneFive= new Path(new BezierLine(
                 new Point(6.1,-21,Point.CARTESIAN),
-                new Point(31.5,12,Point.CARTESIAN)
+                new Point(32.7,12,Point.CARTESIAN)
         )
         );
         toDropZoneFive.setConstantHeadingInterpolation(0);
@@ -177,7 +178,7 @@ public class autoSpecimenNew extends CommandOpMode {
                             new WaitUntilCommand(busy),
                             new interruptFollower(),
                             new slideToPosition(robotConstants.slideRowSpecimenTicks),
-                            new WaitCommand(500),
+                            new WaitCommand(400),
                             new pitchToDropPosition(),
                             new WaitCommand(200),
                             new releaseCmd(),
@@ -193,11 +194,10 @@ public class autoSpecimenNew extends CommandOpMode {
                             new releaseCmd(),
                             new pivotToHoldPosition(),
                             new pitchToHoldPosition(),
-                            new WaitUntilCommand(busy),
-                            new WaitCommand(300),
+                            new WaitCommand(150),
                             new slideToPosition(1220), //unique for sample 1
                             new setRollAngle(Math.toRadians(30)), //unique for sample 1
-                            new WaitCommand(700),
+                            new WaitCommand(500),
                             new pivotToPickPosition(),
                             new pitchToPickPosition(),
                             new WaitCommand(100),
@@ -205,10 +205,10 @@ public class autoSpecimenNew extends CommandOpMode {
                             new WaitCommand(100),
                             new pitchToWaitPosition(),
                             new pivotToWaitPosition(),
-                            new slideToPosition(1000),
+                            new slideToPosition(900),
 
                             new followPath(toHumanOne),
-                            new WaitCommand(1000),
+                            new WaitCommand(700),
                             new releaseCmd(),
                             new WaitCommand(100),
 
@@ -219,11 +219,10 @@ public class autoSpecimenNew extends CommandOpMode {
                             new releaseCmd(),
                             new pivotToHoldPosition(),
                             new pitchToHoldPosition(),
-                            new WaitUntilCommand(busy),
-                            new WaitCommand(300),
-                            new slideToPosition(1000), //unique for sample 2
+                            new WaitCommand(150),
+                            new slideToPosition(900), //unique for sample 2
                             new setRollAngle(Math.toRadians(30)), //unique for sample 2
-                            new WaitCommand(700),
+                            new WaitCommand(40),
                             new pivotToPickPosition(),
                             new pitchToPickPosition(),
                             new WaitCommand(100),
@@ -231,37 +230,38 @@ public class autoSpecimenNew extends CommandOpMode {
                             new WaitCommand(100),
                             new pitchToWaitPosition(),
                             new pivotToWaitPosition(),
-                            new slideToPosition(1000),
+                            new slideToPosition(900),
 
                             new followPath(toHumanTwo),
-                            new WaitCommand(1000),
-                            new releaseCmd(),
-                            new WaitCommand(100),
-
-                            new followPath(toSampleThree),
-                            new WaitUntilCommand(busy),
-                            new linkageDown(),
-                            new releaseCmd(),
-                            new pivotToHoldPosition(),
-                            new pitchToHoldPosition(),
-                            new WaitUntilCommand(busy),
-                            new WaitCommand(300),
-                            new slideToPosition(1100), //unique for sample 3
-                            new setRollAngle(Math.toRadians(30)), //unique for sample 3
                             new WaitCommand(700),
-                            new pivotToPickPosition(),
-                            new pitchToPickPosition(),
-                            new WaitCommand(100),
-                            new grabCmd(),
-                            new WaitCommand(100),
-                            new pitchToWaitPosition(),
-                            new pivotToWaitPosition(),
-                            new slideToPosition(1000),
-
-                            new followPath(toHumanThree),
-                            new WaitCommand(1000),
                             new releaseCmd(),
                             new WaitCommand(100),
+
+//                            new followPath(toSampleThree),
+//                            new WaitUntilCommand(busy),
+//                            new linkageDown(),
+//                            new releaseCmd(),
+//                            new pivotToHoldPosition(),
+//                            new pitchToHoldPosition(),
+//                            new WaitUntilCommand(busy),
+//                            new WaitCommand(300),
+//                            new slideToPosition(1100), //unique for sample 3
+//                            new setRollAngle(Math.toRadians(30)), //unique for sample 3
+//                            new WaitCommand(700),
+//                            new pivotToPickPosition(),
+//                            new pitchToPickPosition(),
+//                            new WaitCommand(100),
+//                            new grabCmd(),
+//                            new WaitCommand(100),
+//                            new pitchToWaitPosition(),
+//                            new pivotToWaitPosition(),
+//                            new slideToPosition(1000),
+//
+//                            new followPath(toHumanThree),
+//                            new WaitCommand(1000),
+//                            new releaseCmd(),
+//                            new WaitCommand(100),
+
                             new linkageUp(),
 
                             new followPath(toHumanPick),
@@ -269,9 +269,9 @@ public class autoSpecimenNew extends CommandOpMode {
                             new pitchToWallpickPosition(),
                             new pivotToWallpickPosition(),
                             new WaitUntilCommand(busy),
-                            new WaitCommand(1500),
+                            new WaitCommand(600),
                             new grabCmd(),
-                            new WaitCommand(100),
+                            new WaitCommand(70),
                             new pitchToWaitPosition(),
                             new pivotToDropPosition(),
 
@@ -281,7 +281,7 @@ public class autoSpecimenNew extends CommandOpMode {
                             new WaitUntilCommand(busy),
                             new interruptFollower(),
                             new slideToPosition(robotConstants.slideRowSpecimenTicks),
-                            new WaitCommand(1000),
+                            new WaitCommand(400),
                             new pitchToDropPosition(),
                             new WaitCommand(200),
                             new releaseCmd(),
@@ -296,9 +296,9 @@ public class autoSpecimenNew extends CommandOpMode {
                             new pitchToWallpickPosition(),
                             new pivotToWallpickPosition(),
                             new WaitUntilCommand(busy),
-                            new WaitCommand(1500),
+                            new WaitCommand(500),
                             new grabCmd(),
-                            new WaitCommand(100),
+                            new WaitCommand(70),
                             new pitchToWaitPosition(),
                             new pivotToDropPosition(),
 
@@ -308,12 +308,12 @@ public class autoSpecimenNew extends CommandOpMode {
                             new WaitUntilCommand(busy),
                             new interruptFollower(),
                             new slideToPosition(robotConstants.slideRowSpecimenTicks),
-                            new WaitCommand(1000),
+                            new WaitCommand(400),
                             new pitchToDropPosition(),
                             new WaitCommand(200),
-                            new slideToPosition(robotConstants.slideRowSpecimenTicks+50),
-                            new followPath(toStrafeRearrange),
-                            new WaitUntilCommand(busy),
+//                            new slideToPosition(robotConstants.slideRowSpecimenTicks+50),
+//                            new followPath(toStrafeRearrange),
+//                            new WaitUntilCommand(busy),
                             new interruptFollower(),
                             new releaseCmd(),
                             new WaitCommand(200),
@@ -327,7 +327,7 @@ public class autoSpecimenNew extends CommandOpMode {
                             new pitchToWallpickPosition(),
                             new pivotToWallpickPosition(),
                             new WaitUntilCommand(busy),
-                            new WaitCommand(1500),
+                            new WaitCommand(500),
                             new grabCmd(),
                             new WaitCommand(100),
                             new pitchToWaitPosition(),
@@ -339,7 +339,7 @@ public class autoSpecimenNew extends CommandOpMode {
                             new WaitUntilCommand(busy),
                             new interruptFollower(),
                             new slideToPosition(robotConstants.slideRowSpecimenTicks),
-                            new WaitCommand(1000),
+                            new WaitCommand(400),
                             new pitchToDropPosition(),
                             new WaitCommand(200),
                             new releaseCmd(),
@@ -354,7 +354,7 @@ public class autoSpecimenNew extends CommandOpMode {
                             new pitchToWallpickPosition(),
                             new pivotToWallpickPosition(),
                             new WaitUntilCommand(busy),
-                            new WaitCommand(1500),
+                            new WaitCommand(500),
                             new grabCmd(),
                             new WaitCommand(100),
                             new pitchToWaitPosition(),
@@ -366,7 +366,7 @@ public class autoSpecimenNew extends CommandOpMode {
                             new WaitUntilCommand(busy),
                             new interruptFollower(),
                             new slideToPosition(robotConstants.slideRowSpecimenTicks),
-                            new WaitCommand(1000),
+                            new WaitCommand(400),
                             new pitchToDropPosition(),
                             new WaitCommand(200),
                             new releaseCmd(),
