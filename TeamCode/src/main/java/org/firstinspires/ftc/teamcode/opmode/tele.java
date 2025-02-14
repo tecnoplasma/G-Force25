@@ -228,7 +228,7 @@ public class tele extends CommandOpMode {
                     )
             );
         }
-        if (gamepadMechanism.getGamepadButton(GamepadKeys.Button.LEFT_STICK_BUTTON).get()){
+        if (gamepadMechanism.getGamepadButton(GamepadKeys.Button.LEFT_STICK_BUTTON).get() || gamepadDrivetrain.getGamepadButton(GamepadKeys.Button.LEFT_STICK_BUTTON).get()){
             servoTime=0;
             CommandScheduler.getInstance().schedule(
                     new hangUp()
