@@ -29,7 +29,7 @@ public class  robotConstants {
     // ticks for slide to place in the first row
     public static int slideFirstRowTicks = 0;
     // how many ticks should be added for slides to reach the next row
-    public static int slideRowSpecimenTicks = 350;
+    public static int slideRowSpecimenTicks = 365;
     public static int slideRowMax = 2000;
     public static int slideRowMaxHorizontal = 1300;
 
@@ -58,10 +58,12 @@ public class  robotConstants {
     public static double holdPivot= Math.toRadians(100);
     public static double waitPitch = Math.toRadians(0);
     public static double waitPivot= Math.toRadians(0);
-    public static double dropPitch = Math.toRadians(60);
-    public static double dropPivot = Math.toRadians(0);
+    public static double dropPitch = Math.toRadians(0); //60
+    public static double dropPivot = Math.toRadians(-4); //0
     public static double humanPitch = Math.toRadians(-140);
     public static double humanPivot = Math.toRadians(-45);
+    public static double daysbeforedropPitch = Math.toRadians(45);
+    public static double daysbeforedropPivot = Math.toRadians(-4);
 
 
 

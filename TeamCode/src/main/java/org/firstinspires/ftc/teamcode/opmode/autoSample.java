@@ -62,7 +62,7 @@ public class autoSample extends CommandOpMode {
 
         toSampleOne= new Path(new BezierLine(
                 new Point(6.1,41.5,Point.CARTESIAN),
-                new Point(14.5,26,Point.CARTESIAN)
+                new Point(14.5,25.3,Point.CARTESIAN)
         )
         );
         toSampleOne.setConstantHeadingInterpolation(0.4125);
@@ -76,7 +76,7 @@ public class autoSample extends CommandOpMode {
 
         toSampleTwo= new Path(new BezierLine(
                 new Point(6.1,41.5,Point.CARTESIAN),
-                new Point(18,32.6,Point.CARTESIAN)
+                new Point(18,31.7,Point.CARTESIAN)
         )
         );
         toSampleTwo.setConstantHeadingInterpolation(0.6454);
@@ -105,7 +105,7 @@ public class autoSample extends CommandOpMode {
         toPark= new Path(new BezierCurve(
                 new Point(6.1,41.5,Point.CARTESIAN),
                 new Point(43,47,Point.CARTESIAN),
-                new Point(60,9.75,Point.CARTESIAN)
+                new Point(60,9.25,Point.CARTESIAN)
         )
         );
         toPark.setConstantHeadingInterpolation(Math.toRadians(270));
@@ -123,15 +123,15 @@ public class autoSample extends CommandOpMode {
                 new SequentialCommandGroup(
                         new followPath(toDropZone),
                         new grabCmd(),
-                        new WaitCommand(750),
-                        new slideToPosition(robotConstants.slideRowMax),
                         new WaitUntilCommand(busy),
+                        new WaitCommand(300),
+                        new slideToPosition(robotConstants.slideRowMax),
                         new interruptFollower(),
                         new setRollAngle(0),
                         new pivotToWaitPosition(),
                         new pitchToWaitPosition(),
 
-                        new WaitCommand(500),
+                        new WaitCommand(1000),
 
                         new pitchToChuckPosition(),
                         new pivotToChuckPosition(),

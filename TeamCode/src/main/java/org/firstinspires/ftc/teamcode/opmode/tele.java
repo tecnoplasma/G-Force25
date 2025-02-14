@@ -13,6 +13,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import org.firstinspires.ftc.teamcode.common.IntoTheDeepConstants;
 import org.firstinspires.ftc.teamcode.common.commands.armCommands.changeRollAngle;
 import org.firstinspires.ftc.teamcode.common.commands.armCommands.pitchToChuckPosition;
+import org.firstinspires.ftc.teamcode.common.commands.armCommands.pitchToDaysbeforedropPosition;
 import org.firstinspires.ftc.teamcode.common.commands.armCommands.pitchToDropPosition;
 import org.firstinspires.ftc.teamcode.common.commands.armCommands.pitchToHoldPosition;
 import org.firstinspires.ftc.teamcode.common.commands.armCommands.pitchToHumanPosition;
@@ -20,6 +21,7 @@ import org.firstinspires.ftc.teamcode.common.commands.armCommands.pitchToPickPos
 import org.firstinspires.ftc.teamcode.common.commands.armCommands.pitchToWaitPosition;
 import org.firstinspires.ftc.teamcode.common.commands.armCommands.pitchToWallpickPosition;
 import org.firstinspires.ftc.teamcode.common.commands.armCommands.pivotToChuckPosition;
+import org.firstinspires.ftc.teamcode.common.commands.armCommands.pivotToDaysbeforedropPosition;
 import org.firstinspires.ftc.teamcode.common.commands.armCommands.pivotToDropPosition;
 import org.firstinspires.ftc.teamcode.common.commands.armCommands.pivotToHoldPosition;
 import org.firstinspires.ftc.teamcode.common.commands.armCommands.pivotToHumanPosition;
@@ -146,25 +148,26 @@ public class tele extends CommandOpMode {
                         new grabCmd(),
                         new WaitCommand(200),
                         new slideToPosition(robotConstants.slideRowSpecimenTicks),
-                        new WaitCommand(500),
-                        new pitchToWaitPosition(),
+                        new WaitCommand(400),
+                        new pitchToDaysbeforedropPosition(),
                         new WaitCommand(200),
-                        new pivotToDropPosition()
+                        new pivotToDaysbeforedropPosition()
                 )
         );
-        gamepadDrivetrain.getGamepadButton(GamepadKeys.Button.A).whenPressed(
-                new SequentialCommandGroup(
-                        new pitchToDropPosition(),
-                        new pivotToDropPosition(),
-                        new slideToPosition(robotConstants.slideRowSpecimenTicks+100)
-                )
-        );
+//        gamepadDrivetrain.getGamepadButton(GamepadKeys.Button.A).whenPressed(
+//                new SequentialCommandGroup(
+//                        new pitchToDaysbeforedropPosition(),
+//                        new pivotToDaysbeforedropPosition(),
+//                        new slideToPosition(robotConstants.slideRowSpecimenTicks+100)
+//                )
+//        );
         gamepadDrivetrain.getGamepadButton(GamepadKeys.Button.B).whenPressed(
                 new SequentialCommandGroup(
                         new pitchToDropPosition(),
-                        new WaitCommand(500),
+                        new pivotToDropPosition(),
+                        new WaitCommand(150),
                         new releaseCmd(),
-                        new WaitCommand(500),
+                        new WaitCommand(75),
                         new slideToPosition(0),
                         new pitchToWaitPosition(),
                         new pivotToWaitPosition()
@@ -218,13 +221,13 @@ public class tele extends CommandOpMode {
                     )
             );
         }
-        if (gamepadMechanism.getGamepadButton(GamepadKeys.Button.LEFT_STICK_BUTTON).get()){
+        if (gamepadDrivetrain.getGamepadButton(GamepadKeys.Button.LEFT_STICK_BUTTON).get()){
             servoTime=0;
             CommandScheduler.getInstance().schedule(
                     new hangUp()
             );
         }
-        else if (gamepadMechanism.getGamepadButton(GamepadKeys.Button.RIGHT_STICK_BUTTON).get()) {
+        else if (gamepadDrivetrain.getGamepadButton(GamepadKeys.Button.RIGHT_STICK_BUTTON).get()) {
             servoTime=currentTime;
             CommandScheduler.getInstance().schedule(
                     new hangDown()

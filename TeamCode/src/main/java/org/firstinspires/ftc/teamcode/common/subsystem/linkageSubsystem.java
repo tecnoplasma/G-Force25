@@ -47,7 +47,7 @@ public class linkageSubsystem extends JSubsystem {
                 break;
             case up:
                 linkTargetAngle = robotConstants.linkageUp;
-                robot.linkage.setErrorTolerance(Math.toRadians(2));
+                robot.linkage.setErrorTolerance(Math.toRadians(3));
                 robot.lift.setPIDController(robotConstants.slideControllerUp);
                 robot.lift.setFeedforward(JActuator.FeedforwardMode.CONSTANT, robotConstants.slideFFUp);
                 break;

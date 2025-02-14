@@ -26,7 +26,8 @@ public class armSubsystem extends JSubsystem {
         hold,
         chuck,
         wallpick,
-        human
+        human,
+        daysbeforedrop
     }
     public enum grabberState{
         grab,
@@ -34,8 +35,8 @@ public class armSubsystem extends JSubsystem {
     }
     public armSubsystem() {
         if (IntoTheDeepConstants.IS_AUTO){
-            pivotState = armState.wait;
-            pitchState = armState.wait;
+            pivotState = armState.daysbeforedrop;
+            pitchState = armState.daysbeforedrop;
             grabState = grabberState.grab;
         }
         else {
@@ -76,6 +77,9 @@ public class armSubsystem extends JSubsystem {
             case human:
                 pitchTargetAngle = robotConstants.humanPitch;
                 break;
+            case daysbeforedrop:
+                pitchTargetAngle = robotConstants.daysbeforedropPitch;
+                break;
         }
         switch (pivotState){
             case wait:
@@ -84,7 +88,7 @@ public class armSubsystem extends JSubsystem {
                 break;
             case drop:
                 pivotTargetAngle = robotConstants.dropPivot;
-                targetRollAngle = Math.toRadians(180);
+                targetRollAngle = 0;
                 break;
             case pick:
                 pivotTargetAngle = getPivotAngle();
@@ -104,6 +108,10 @@ public class armSubsystem extends JSubsystem {
                 break;
             case human:
                 pivotTargetAngle = robotConstants.humanPivot;
+                break;
+            case daysbeforedrop:
+                pivotTargetAngle = robotConstants.daysbeforedropPivot;
+                targetRollAngle = 0;
                 break;
         }
         switch(grabState){
