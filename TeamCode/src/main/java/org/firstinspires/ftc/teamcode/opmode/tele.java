@@ -38,6 +38,7 @@ import org.firstinspires.ftc.teamcode.common.commands.linkageCommands.linkageDow
 import org.firstinspires.ftc.teamcode.common.commands.linkageCommands.linkageUp;
 import org.firstinspires.ftc.teamcode.common.commands.linkageCommands.slideChangePos;
 import org.firstinspires.ftc.teamcode.common.commands.linkageCommands.slideToPosition;
+import org.firstinspires.ftc.teamcode.common.commands.linkageCommands.slideToShut;
 import org.firstinspires.ftc.teamcode.common.pathing.pathGeneration.MathFunctions;
 import org.firstinspires.ftc.teamcode.common.pathing.pathGeneration.Vector;
 import org.firstinspires.ftc.teamcode.common.robot.robotConstants;
@@ -93,10 +94,10 @@ public class tele extends CommandOpMode {
                                 new grabCmd(),
                                 new WaitCommand(200),
                                 new slideToPosition(robotConstants.slideRowSpecimenTicks),
-                                new WaitCommand(500),
-                                new pitchToWaitPosition(),
+                                new WaitCommand(400),
+                                new pitchToDaysbeforedropPosition(),
                                 new WaitCommand(200),
-                                new pivotToDropPosition()
+                                new pivotToDaysbeforedropPosition()
                         ),
                         linkageDown
                 )
@@ -138,6 +139,7 @@ public class tele extends CommandOpMode {
         gamepadDrivetrain.getGamepadButton(GamepadKeys.Button.X).whenPressed(
                 new SequentialCommandGroup(
                         new linkageUp(),
+                        new slideToShut(),
                         new pivotToWallpickPosition(),
                         new pitchToWallpickPosition(),
                         new releaseCmd()
@@ -216,12 +218,17 @@ public class tele extends CommandOpMode {
                             new linkageUp(),
                             new pivotToHumanPosition(),
                             new pitchToHumanPosition(),
-                            new WaitCommand(600),
-                            new releaseCmd()
+                            new WaitCommand(400),
+                            new releaseCmd(),
+                            new WaitCommand(10),
+                            new linkageDown(),
+                            new pivotToHoldPosition(),
+                            new pitchToHoldPosition()
+
                     )
             );
         }
-        if (gamepadDrivetrain.getGamepadButton(GamepadKeys.Button.LEFT_STICK_BUTTON).get()){
+        if (gamepadMechanism.getGamepadButton(GamepadKeys.Button.LEFT_STICK_BUTTON).get()){
             servoTime=0;
             CommandScheduler.getInstance().schedule(
                     new hangUp()
