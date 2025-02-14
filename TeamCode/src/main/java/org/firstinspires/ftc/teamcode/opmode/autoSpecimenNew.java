@@ -45,7 +45,6 @@ public class autoSpecimenNew extends CommandOpMode {
     private Path toDropZoneTwo;
     private Path toDropZoneThree;
     private Path toDropZoneFour;
-    private Path toDropZoneFive;
     private Path toSampleOne;
     private Path toSampleTwo;
     private Path toSampleThree;
