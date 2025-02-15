@@ -123,14 +123,13 @@ public class autoSpecimenNew extends CommandOpMode {
         toSpecimenTwo= new Path(new BezierCurve(
                 new Point(13,-25,Point.CARTESIAN),
                 new Point(15,-21,Point.CARTESIAN),
-                new Point(6.4,-21,Point.CARTESIAN)
+                new Point(6.3,-21,Point.CARTESIAN)
         )
         );
         toSpecimenTwo.setConstantHeadingInterpolation(Math.toRadians(0));
 
         toDropZoneTwo= new Path(new BezierLine(
-
-                new Point(6.1,-21,Point.CARTESIAN),
+                new Point(6.3,-21,Point.CARTESIAN),
                 new Point(32.9,15,Point.CARTESIAN)
         )
         );
@@ -140,7 +139,7 @@ public class autoSpecimenNew extends CommandOpMode {
         toSpecimenThree= new Path(new BezierCurve(
                 new Point(32.9,15,Point.CARTESIAN),
                 new Point(13,-24,Point.CARTESIAN),
-                new Point(5.8,-20.5,Point.CARTESIAN)
+                new Point(5.6,-20.5,Point.CARTESIAN)
         )
         );
         toSpecimenThree.setConstantHeadingInterpolation(Math.toRadians(0));
@@ -156,7 +155,7 @@ public class autoSpecimenNew extends CommandOpMode {
         toSpecimenFour= new Path(new BezierCurve(
                 new Point(33.2,13.5,Point.CARTESIAN),
                 new Point(13,-24,Point.CARTESIAN),
-                new Point(5.6,-20.2,Point.CARTESIAN)
+                new Point(5.4,-20.2,Point.CARTESIAN)
         )
         );
         toSpecimenFour.setConstantHeadingInterpolation(Math.toRadians(0));
