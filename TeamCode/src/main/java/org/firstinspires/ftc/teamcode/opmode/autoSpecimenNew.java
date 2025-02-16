@@ -32,6 +32,7 @@ import org.firstinspires.ftc.teamcode.common.commands.linkageCommands.slideToShu
 import org.firstinspires.ftc.teamcode.common.pathing.pathGeneration.BezierCurve;
 import org.firstinspires.ftc.teamcode.common.pathing.pathGeneration.BezierLine;
 import org.firstinspires.ftc.teamcode.common.pathing.pathGeneration.Path;
+import org.firstinspires.ftc.teamcode.common.pathing.pathGeneration.PathChain;
 import org.firstinspires.ftc.teamcode.common.pathing.pathGeneration.Point;
 import org.firstinspires.ftc.teamcode.common.robot.robotConstants;
 import org.firstinspires.ftc.teamcode.common.robot.robotHardware;
@@ -53,8 +54,11 @@ public class autoSpecimenNew extends CommandOpMode {
     private Path toHumanThree;
     private Path toHumanPickFromDrop;
     private Path toSpecimenTwo;
+//    private Path toGrabTwo;
     private Path toSpecimenThree;
+    private Path toGrabThree;
     private Path toSpecimenFour;
+    private Path toGrabFour;
     private Path toStrafeRearrange;
     private BooleanSupplier busy = () -> !robot.follower.isBusy();
     private BooleanSupplier pastDropX = () -> robot.follower.getPose().getX()>49;
@@ -136,13 +140,19 @@ public class autoSpecimenNew extends CommandOpMode {
         toDropZoneTwo.setConstantHeadingInterpolation(0);
 
 
-        toSpecimenThree= new Path(new BezierCurve(
+        toSpecimenThree= new Path(new BezierLine(
                 new Point(32.9,15,Point.CARTESIAN),
-                new Point(13,-24,Point.CARTESIAN),
-                new Point(5.6,-20.5,Point.CARTESIAN)
+                new Point(13,-20.5,Point.CARTESIAN)
         )
         );
         toSpecimenThree.setConstantHeadingInterpolation(Math.toRadians(0));
+
+        toGrabThree= new Path(new BezierLine(
+                new Point(13,-20.5,Point.CARTESIAN),
+                new Point(5.2,-20.5,Point.CARTESIAN)
+        )
+        );
+        toGrabThree.setConstantHeadingInterpolation(Math.toRadians(0));
 
         toDropZoneThree= new Path(new BezierLine(
                 new Point(5.6,-20.5,Point.CARTESIAN),
@@ -152,14 +162,19 @@ public class autoSpecimenNew extends CommandOpMode {
 
 
 
-        toSpecimenFour= new Path(new BezierCurve(
+        toSpecimenFour= new Path(new BezierLine(
                 new Point(33.2,13.5,Point.CARTESIAN),
-                new Point(13,-24,Point.CARTESIAN),
-                new Point(5.4,-20.2,Point.CARTESIAN)
+                new Point(13,-19.4,Point.CARTESIAN)
         )
         );
         toSpecimenFour.setConstantHeadingInterpolation(Math.toRadians(0));
 
+        toGrabFour= new Path(new BezierLine(
+                new Point(13,-19.4,Point.CARTESIAN),
+                new Point(5,-19.8,Point.CARTESIAN)
+        )
+        );
+        toGrabFour.setConstantHeadingInterpolation(Math.toRadians(0));
 
         toDropZoneFour= new Path(new BezierLine(
                 new Point(5.4,-20.2,Point.CARTESIAN),
@@ -266,9 +281,10 @@ public class autoSpecimenNew extends CommandOpMode {
                         new followPath(toDropZoneTwo),
                         new pitchToDaysbeforedropPosition(),
                         new pivotToDaysbeforedropPosition(),
+                        new slideToPosition(robotConstants.slideRowSpecimenTicks),
                         new WaitUntilCommand(busy),
                         new interruptFollower(),
-                        new slideToPosition(robotConstants.slideRowSpecimenTicks),
+//                        new slideToPosition(robotConstants.slideRowSpecimenTicks),
                         new WaitCommand(400),
                         new pitchToDropPosition(),
                         new pivotToDropPosition(),
@@ -280,7 +296,7 @@ public class autoSpecimenNew extends CommandOpMode {
                         new slideToShut(),
                         new WaitCommand(25),
 
-                        new followPath(toSpecimenThree),
+                        new followPath(new PathChain(toSpecimenThree,toGrabThree)),
                         new WaitCommand(200),
                         new pitchToWallpickPosition(),
                         new pivotToWallpickPosition(),
@@ -294,9 +310,10 @@ public class autoSpecimenNew extends CommandOpMode {
                         new followPath(toDropZoneThree),
                         new pitchToDaysbeforedropPosition(),
                         new pivotToDaysbeforedropPosition(),
+                        new slideToPosition(robotConstants.slideRowSpecimenTicks),
                         new WaitUntilCommand(busy),
                         new interruptFollower(),
-                        new slideToPosition(robotConstants.slideRowSpecimenTicks),
+//                        new slideToPosition(robotConstants.slideRowSpecimenTicks),
                         new WaitCommand(400),
                         new pitchToDropPosition(),
                         new pivotToDropPosition(),
@@ -308,7 +325,7 @@ public class autoSpecimenNew extends CommandOpMode {
                         new slideToShut(),
                         new WaitCommand(25),
 
-                        new followPath(toSpecimenFour),
+                        new followPath(new PathChain(toSpecimenFour,toGrabFour)),
                         new WaitCommand(200),
                         new pitchToWallpickPosition(),
                         new pivotToWallpickPosition(),
@@ -322,9 +339,10 @@ public class autoSpecimenNew extends CommandOpMode {
                         new followPath(toDropZoneFour),
                         new pitchToDaysbeforedropPosition(),
                         new pivotToDaysbeforedropPosition(),
+                        new slideToPosition(robotConstants.slideRowSpecimenTicks),
                         new WaitUntilCommand(busy),
                         new interruptFollower(),
-                        new slideToPosition(robotConstants.slideRowSpecimenTicks),
+//                        new slideToPosition(robotConstants.slideRowSpecimenTicks),
                         new WaitCommand(400),
                         new pitchToDropPosition(),
                         new pivotToDropPosition(),
