@@ -39,20 +39,6 @@ import java.util.ArrayList;
 @Config
 public class neevsPathingSubsystem extends JSubsystem {
     private final robotHardware robot = robotHardware.getInstance();
-    private DashboardPoseTracker dashboardPoseTracker;
-
-    private Pose closestPose;
-
-    private Path currentPath;
-
-    private PathChain currentPathChain;
-
-    private final int BEZIER_CURVE_BINARY_STEP_LIMIT = robotConstants.BEZIER_CURVE_BINARY_STEP_LIMIT;
-    private final int AVERAGED_VELOCITY_SAMPLE_NUMBER = robotConstants.AVERAGED_VELOCITY_SAMPLE_NUMBER;
-
-    private int chainIndex;
-
-    private long[] pathStartTimes;
 
     double frontLeftPower;
     double frontRightPower;
@@ -79,7 +65,7 @@ public class neevsPathingSubsystem extends JSubsystem {
     }
 
     public void initialize() {
-
+        robot.poseUpdater.setStartingPose(new Pose(0,0,0));
     }
 
     /**
@@ -112,10 +98,12 @@ public class neevsPathingSubsystem extends JSubsystem {
             double drive=Math.min(1,xPIDF.runPIDF());
             double strafe=Math.min(1,yPIDF.runPIDF());
             double rotate=Math.min(1,headingPIDF.runPIDF());
-            frontLeftPower = drive + strafe + rotate;
-            frontRightPower = drive - strafe - rotate;
-            backLeftPower = drive - strafe + rotate;
-            backRightPower = drive + strafe - rotate;
+            if (drive*4>0.4) {
+                frontLeftPower = drive + strafe + rotate;
+                frontRightPower = drive - strafe - rotate;
+                backLeftPower = drive - strafe + rotate;
+                backRightPower = drive + strafe - rotate;
+            }
         }
     }
 

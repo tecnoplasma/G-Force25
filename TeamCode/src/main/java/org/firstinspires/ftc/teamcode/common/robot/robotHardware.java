@@ -67,16 +67,10 @@ public class robotHardware {
     public Potentiometer linkPot;
     public JActuator lift,linkage;
     public LimitSwitch leftLimit, rightLimit;
-    public LED LEDRightRed,LEDRightGreen,LEDRightFrontRed,LEDRightFrontGreen,LEDLeftGreen,LEDLeftRed,LEDLeftFrontGreen,LEDLeftFrontRed;
-
-    private VisionPortal visionPortal;
-    private AprilTagProcessor aprilTag;
-
-    private ArrayList<Subsystem> subsystems;
 
     public armSubsystem armSub;
     public linkageSubsystem linkageSub;
-    public neevsPathingSubsystem neevPathing;
+    public neevsPathingSubsystem guptaGlider;
     public followerSubsystem follower;
     public hangSubsystem hangSub;
     public List<LynxModule> modules;
@@ -195,7 +189,7 @@ public class robotHardware {
         linkageSub = new linkageSubsystem();
         follower = new followerSubsystem();
         hangSub = new hangSubsystem();
-//        neevPathing = new neevsPathingSubsystem(false);
+        guptaGlider = new neevsPathingSubsystem(false);
 
 
 
@@ -258,14 +252,14 @@ public class robotHardware {
         armSub.periodic();
         linkageSub.periodic();
         hangSub.periodic();
-//        neevPathing.periodic();
+        guptaGlider.periodic();
     }
     public void write() {
         follower.write();
         armSub.write();
         linkageSub.write();
         hangSub.write();
-//        neevPathing.write();
+        guptaGlider.write();
     }
     public void read() {
 //        values.put(Sensors.SensorType.SLIDE_ENCODER, leftSlideMotor.getCurrentPosition());
@@ -284,7 +278,7 @@ public class robotHardware {
         armSub.read();
         follower.read();
         hangSub.read();
-//        neevPathing.read();
+        guptaGlider.read();
     }
 
     public void startIMUThread(LinearOpMode opMode) {
@@ -342,10 +336,6 @@ public class robotHardware {
 
     public boolean boolSubscriber(Sensors.SensorType topic) {
         return (boolean) values.getOrDefault(topic, 0);
-    }
-    public List<AprilTagDetection> getAprilTagDetections() {
-        if (aprilTag != null && localizer != null) return aprilTag.getDetections();
-        return null;
     }
     public void startTimer(){
         startTime = System.nanoTime();

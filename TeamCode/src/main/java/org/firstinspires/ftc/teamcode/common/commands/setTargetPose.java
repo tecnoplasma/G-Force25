@@ -9,6 +9,6 @@ import com.arcrobotics.ftclib.command.InstantCommand;
 
 public class setTargetPose extends InstantCommand{
     public setTargetPose(Pose pose){
-        super(() -> robotHardware.getInstance().neevPathing.setTargetPose(pose));
+        super(() -> robotHardware.getInstance().guptaGlider.setTargetPose(pose));
     }
 }

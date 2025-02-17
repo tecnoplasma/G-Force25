@@ -73,7 +73,7 @@ public class  robotConstants {
     public static double grabPos = 0.91;
 
     // linkage constants
-    public static double linkageUp = Math.toRadians(17); //0.24 rad //it was 12.5 degrees
+    public static double linkageUp = Math.toRadians(17.4); //0.24 rad //it was 12.5 degrees
     public static double linkageDown = Math.toRadians(81); //1.42 rad  //84.5 is full 90 deg down
     public static double linkageRungTouch = Math.toRadians(50); //0.3404 rad
 
@@ -92,14 +92,14 @@ public class  robotConstants {
     public static Vector frontLeftVector = MathFunctions.normalizeVector(new Vector(convertToPolar[0],convertToPolar[1]));
 
     public static CustomPIDFCoefficients xPIDFCoefficients = new CustomPIDFCoefficients(
-            0.2,
+            0.3,
             0,
             0.02,
             0);
     public static CustomPIDFCoefficients yPIDFCoefficients = new CustomPIDFCoefficients(
+            0.3,
             0,
-            0,
-            0,
+            0.02,
             0);
     public static CustomPIDFCoefficients headingPIDFCoefficients = new CustomPIDFCoefficients(
             0,
