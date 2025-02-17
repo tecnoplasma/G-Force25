@@ -33,6 +33,7 @@ import org.firstinspires.ftc.teamcode.common.subsystem.armSubsystem;
 import org.firstinspires.ftc.teamcode.common.subsystem.followerSubsystem;
 import org.firstinspires.ftc.teamcode.common.subsystem.hangSubsystem;
 import org.firstinspires.ftc.teamcode.common.subsystem.linkageSubsystem;
+import org.firstinspires.ftc.teamcode.common.subsystem.neevsPathingSubsystem;
 import org.firstinspires.ftc.teamcode.common.util.wrappers.JActuator;
 import org.firstinspires.ftc.teamcode.common.util.wrappers.JServo;
 import org.firstinspires.ftc.vision.VisionPortal;
@@ -75,6 +76,7 @@ public class robotHardware {
 
     public armSubsystem armSub;
     public linkageSubsystem linkageSub;
+    public neevsPathingSubsystem neevPathing;
     public followerSubsystem follower;
     public hangSubsystem hangSub;
     public List<LynxModule> modules;
@@ -152,6 +154,7 @@ public class robotHardware {
         // TODO: reverse encoder directions if needed
         par0.setDirection(DcMotorEx.Direction.REVERSE);
         par1.setDirection(DcMotorSimple.Direction.REVERSE);
+//        perp.setDirection(DcMotorSimple.Direction.REVERSE);
  
 //        localizer = new FusionLocalizer();
         poseUpdater = new PoseUpdater(hardwareMap);
@@ -192,6 +195,7 @@ public class robotHardware {
         linkageSub = new linkageSubsystem();
         follower = new followerSubsystem();
         hangSub = new hangSubsystem();
+//        neevPathing = new neevsPathingSubsystem(false);
 
 
 
@@ -254,13 +258,14 @@ public class robotHardware {
         armSub.periodic();
         linkageSub.periodic();
         hangSub.periodic();
-
+//        neevPathing.periodic();
     }
     public void write() {
         follower.write();
         armSub.write();
         linkageSub.write();
         hangSub.write();
+//        neevPathing.write();
     }
     public void read() {
 //        values.put(Sensors.SensorType.SLIDE_ENCODER, leftSlideMotor.getCurrentPosition());
@@ -279,6 +284,7 @@ public class robotHardware {
         armSub.read();
         follower.read();
         hangSub.read();
+//        neevPathing.read();
     }
 
     public void startIMUThread(LinearOpMode opMode) {

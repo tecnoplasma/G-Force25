@@ -91,6 +91,23 @@ public class  robotConstants {
     private static double[] convertToPolar = Point.cartesianToPolar(xMovement, -yMovement);
     public static Vector frontLeftVector = MathFunctions.normalizeVector(new Vector(convertToPolar[0],convertToPolar[1]));
 
+    public static CustomPIDFCoefficients xPIDFCoefficients = new CustomPIDFCoefficients(
+            0.2,
+            0,
+            0.02,
+            0);
+    public static CustomPIDFCoefficients yPIDFCoefficients = new CustomPIDFCoefficients(
+            0,
+            0,
+            0,
+            0);
+    public static CustomPIDFCoefficients headingPIDFCoefficients = new CustomPIDFCoefficients(
+            0,
+            0,
+            0,
+            0);
+
+
     // Large translational PIDF coefficients
     public static CustomPIDFCoefficients largeTranslationalPIDFCoefficients = new CustomPIDFCoefficients(
             0.5, //0.37
