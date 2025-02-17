@@ -96,52 +96,80 @@ public class neevsPathingSubsystem extends JSubsystem {
             getyError();
             getHeadingError();
             double drive=Math.min(1,xPIDF.runPIDF());
-            double strafe=Math.min(1,yPIDF.runPIDF());
-            double rotate=Math.min(1,headingPIDF.runPIDF());
-            if (drive*4>0.4) {
-                frontLeftPower = drive + strafe + rotate;
-                frontRightPower = drive - strafe - rotate;
-                backLeftPower = drive - strafe + rotate;
-                backRightPower = drive + strafe - rotate;
-            }
+            double strafe=-Math.min(1,yPIDF.runPIDF());
+            double rotate=-Math.min(1,headingPIDF.runPIDF());
+            isBusy = isitbusyFr();
+            frontLeftPower = drive + strafe + rotate;
+            frontRightPower = drive - strafe - rotate;
+            backLeftPower = drive - strafe + rotate;
+            backRightPower = drive + strafe - rotate;
         }
     }
 
 
     public void write() {
-        robot.leftFront.setPower(frontLeftPower);
-        robot.rightFront.setPower(frontRightPower);
-        robot.leftRear.setPower(backLeftPower);
-        robot.rightRear.setPower(backRightPower);
+        if (auto) {
+            robot.leftFront.setPower(frontLeftPower);
+            robot.rightFront.setPower(frontRightPower);
+            robot.leftRear.setPower(backLeftPower);
+            robot.rightRear.setPower(backRightPower);
+        }
     }
 
-    /**
-     * This returns if the Follower is currently following a Path or a PathChain.
-     *
-     * @return returns if the Follower is busy.
-     */
     public boolean isBusy() {
         return isBusy;
     }
+    public boolean isitbusyFr(){
+        return !(targetPose.roughlyEquals(currentPose,0.5));
+    }
 
     public double getxError() {
-        xError=targetPose.getX()-currentPose.getX();
+        double globalXError = targetPose.getX() - currentPose.getX();
+        double globalYError = targetPose.getY() - currentPose.getY();
+
+        // Convert errors to the robot's local coordinate frame
+        double theta = currentPose.getHeading(); // Robot's heading in radians
+
+        xError = globalXError * Math.cos(theta) + globalYError * Math.sin(theta);
         xPIDF.updateError(xError);
+
         return xError;
     }
     public double getyError() {
-        yError=targetPose.getY()-currentPose.getY();
+        double globalXError = targetPose.getX() - currentPose.getX();
+        double globalYError = targetPose.getY() - currentPose.getY();
+
+        // Convert errors to the robot's local coordinate frame
+        double theta = currentPose.getHeading(); // Robot's heading in radians
+
+        yError = -globalXError * Math.sin(theta) + globalYError * Math.cos(theta);
         yPIDF.updateError(yError);
+
         return yError;
     }
     public double getHeadingError() {
-        headingError = targetPose.getHeading()-currentPose.getHeading();
-        if (Math.abs(headingError)>Math.toRadians(3))
+        double targetHeading = targetPose.getHeading();
+        double currentHeading = currentPose.getHeading();
+
+        // Normalize headings to [0, 2π)
+        targetHeading = targetHeading % (2 * Math.PI);
+        currentHeading = currentHeading % (2 * Math.PI);
+
+        // Calculate raw error and normalize to [-π, π)
+        double rawError = targetHeading - currentHeading;
+        headingError = rawError - (2 * Math.PI) * Math.floor((rawError + Math.PI) / (2 * Math.PI));
+
+//        headingPIDF.updateError(headingError);
+        if (Math.abs(headingError) > Math.toRadians(1)) {
             headingPIDF.updateError(headingError);
-        else
-            headingError=0;
+        } else {
+            headingError = 0;
+
+        }
+
         return headingError;
     }
+
     public void setAuto(boolean set) {
         auto = set;
     }

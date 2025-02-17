@@ -48,8 +48,8 @@ public class  robotConstants {
 
     // pitch of arm at different functions
 
-    public static double pickPitch = Math.toRadians(8);
-    public static double pickPivot = Math.toRadians(88);
+    public static double pickPitch = Math.toRadians(10);
+    public static double pickPivot = Math.toRadians(86);
     public static double chuckPitch = Math.toRadians(-13);
     public static double chuckPivot = Math.toRadians(-44);
     public static double wallpickPitch = Math.toRadians(-110);
@@ -102,9 +102,9 @@ public class  robotConstants {
             0.02,
             0);
     public static CustomPIDFCoefficients headingPIDFCoefficients = new CustomPIDFCoefficients(
+            3,
             0,
-            0,
-            0,
+            0.17,
             0);
 
 

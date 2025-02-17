@@ -55,13 +55,13 @@ public class autoSample extends CommandOpMode {
         toDropZone= new Path(new BezierCurve(
                 new Point(0,0,Point.CARTESIAN),
                 new Point(16,23.3,Point.CARTESIAN),
-                new Point(6.1,41.5,Point.CARTESIAN)
+                new Point(5.4,42.2,Point.CARTESIAN)
         )
         );
         toDropZone.setLinearHeadingInterpolation(0,5.5041); //in radians
 
         toSampleOne= new Path(new BezierLine(
-                new Point(6.1,41.5,Point.CARTESIAN),
+                new Point(5.4,42.2,Point.CARTESIAN),
                 new Point(14.5,25.3,Point.CARTESIAN)
         )
         );
@@ -69,13 +69,13 @@ public class autoSample extends CommandOpMode {
 
         toDropZoneFromOne= new Path(new BezierLine(
                 new Point(14.5,26,Point.CARTESIAN),
-                new Point(6.1,41.5,Point.CARTESIAN)
+                new Point(5.4,42.2,Point.CARTESIAN)
         )
         );
         toDropZoneFromOne.setConstantHeadingInterpolation(5.5041);
 
         toSampleTwo= new Path(new BezierLine(
-                new Point(6.1,41.5,Point.CARTESIAN),
+                new Point(5.4,42.2,Point.CARTESIAN),
                 new Point(18,31.7,Point.CARTESIAN)
         )
         );
@@ -83,29 +83,29 @@ public class autoSample extends CommandOpMode {
 
         toDropZoneFromTwo= new Path(new BezierLine(
                 new Point(18,32.6,Point.CARTESIAN),
-                new Point(6.1,41.5,Point.CARTESIAN)
+                new Point(5.4,42.2,Point.CARTESIAN)
         )
         );
         toDropZoneFromTwo.setConstantHeadingInterpolation(5.5041);
 
         toSampleThree= new Path(new BezierLine(
-                new Point(6.1,41.5,Point.CARTESIAN),
-                new Point(19,39,Point.CARTESIAN)
+                new Point(5.4,42.2,Point.CARTESIAN),
+                new Point(20,39,Point.CARTESIAN)
         )
         );
         toSampleThree.setConstantHeadingInterpolation(0.8);
 
         toDropZoneFromThree= new Path(new BezierLine(
                 new Point(19,39,Point.CARTESIAN),
-                new Point(6.1,41.5,Point.CARTESIAN)
+                new Point(5.4,42.2,Point.CARTESIAN)
         )
         );
         toDropZoneFromThree.setConstantHeadingInterpolation(5.5041);
 
         toPark= new Path(new BezierCurve(
-                new Point(6.1,41.5,Point.CARTESIAN),
+                new Point(5.4,42.2,Point.CARTESIAN),
                 new Point(43,47,Point.CARTESIAN),
-                new Point(60,9.25,Point.CARTESIAN)
+                new Point(60,9,Point.CARTESIAN)
         )
         );
         toPark.setConstantHeadingInterpolation(Math.toRadians(270));
@@ -225,7 +225,7 @@ public class autoSample extends CommandOpMode {
                         new pitchToHoldPosition(),
                         new WaitUntilCommand(busy),
                         new WaitCommand(300),
-                        new slideToPosition(930), //unique for sample 3
+                        new slideToPosition(915), //unique for sample 3
                         new setRollAngle(Math.toRadians(150)),//unique for sample 1 (havent changed)
                         new WaitCommand(600),
                         new pivotToPickPosition(),

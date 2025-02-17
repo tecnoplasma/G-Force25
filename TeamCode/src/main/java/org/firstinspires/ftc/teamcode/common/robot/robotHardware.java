@@ -86,7 +86,6 @@ public class robotHardware {
     private double imuAngle = 0;
     private double imuOffset = 0;
     private double startOffset = 0;
-    public FusionLocalizer localizer;
     public PoseUpdater poseUpdater;
 
     private double startTime;
@@ -149,8 +148,6 @@ public class robotHardware {
         par0.setDirection(DcMotorEx.Direction.REVERSE);
         par1.setDirection(DcMotorSimple.Direction.REVERSE);
 //        perp.setDirection(DcMotorSimple.Direction.REVERSE);
- 
-//        localizer = new FusionLocalizer();
         poseUpdater = new PoseUpdater(hardwareMap);
 
 
