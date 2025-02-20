@@ -69,21 +69,21 @@ public class autoSpecimen extends CommandOpMode {
         toDropZoneOne= new Path(new BezierCurve(
                 new Point(0,0,Point.CARTESIAN),
                 new Point(17,5,Point.CARTESIAN),
-                new Point(31.5,17.5,Point.CARTESIAN)// Pre load drop
+                new Point(31.5,18,Point.CARTESIAN)// Pre load drop
         )
         );
         toDropZoneOne.setConstantHeadingInterpolation(Math.toRadians(0));
 
         toSampleOne= new Path(new BezierCurve(
-                new Point(31.5,17.5,Point.CARTESIAN),
-                new Point(14,0,Point.CARTESIAN),
-                new Point(19.25,-14,Point.CARTESIAN)
+                new Point(31.5,18,Point.CARTESIAN),
+                new Point(3,0,Point.CARTESIAN),
+                new Point(19.25,-13.8,Point.CARTESIAN)
         )
         );
         toSampleOne.setConstantHeadingInterpolation(5.4294);
 
         toHumanOne= new Path(new BezierLine(
-                new Point(19.25,-14,Point.CARTESIAN),
+                new Point(19.25,-13.8,Point.CARTESIAN),
                 new Point(14.5,-21,Point.CARTESIAN)
         )
         );
@@ -91,13 +91,13 @@ public class autoSpecimen extends CommandOpMode {
 
         toSampleTwo= new Path(new BezierLine(
                 new Point(14.5,-21,Point.CARTESIAN),
-                new Point(21,-26.8,Point.CARTESIAN)
+                new Point(21.5,-26.8,Point.CARTESIAN)
         )
         );
         toSampleTwo.setConstantHeadingInterpolation(5.4386);
 
         toHumanTwo= new Path(new BezierLine(
-                new Point(21,-26.1,Point.CARTESIAN),
+                new Point(21.5,-26.8,Point.CARTESIAN),
                 new Point(14.5,-21,Point.CARTESIAN)
         )
         );
@@ -125,67 +125,67 @@ public class autoSpecimen extends CommandOpMode {
 //        );
 //        toHumanPick.setConstantHeadingInterpolation(Math.toRadians(0));
         toSpecimenTwo= new Path(new BezierCurve(
-                new Point(13,-25,Point.CARTESIAN),
+                new Point(14.5,-21,Point.CARTESIAN),
                 new Point(15,-21,Point.CARTESIAN),
-                new Point(6.3,-21,Point.CARTESIAN)
+                new Point(5.9,-21,Point.CARTESIAN)
         )
         );
         toSpecimenTwo.setConstantHeadingInterpolation(Math.toRadians(0));
 
         toDropZoneTwo= new Path(new BezierLine(
-                new Point(6.3,-21,Point.CARTESIAN),
-                new Point(32.9,15,Point.CARTESIAN)
+                new Point(5.9,-21,Point.CARTESIAN),
+                new Point(31.5,15,Point.CARTESIAN)
         )
         );
         toDropZoneTwo.setConstantHeadingInterpolation(0);
 
 
         toSpecimenThree= new Path(new BezierLine(
-                new Point(32.9,15,Point.CARTESIAN),
-                new Point(13,-20.5,Point.CARTESIAN)
+                new Point(32,15,Point.CARTESIAN),
+                new Point(15,-20,Point.CARTESIAN)
         )
         );
         toSpecimenThree.setConstantHeadingInterpolation(Math.toRadians(0));
 
         toGrabThree= new Path(new BezierLine(
-                new Point(13,-20.5,Point.CARTESIAN),
-                new Point(5.3,-20.5,Point.CARTESIAN)
+                new Point(15,-20,Point.CARTESIAN),
+                new Point(5.7,-20.5,Point.CARTESIAN)
         )
         );
         toGrabThree.setConstantHeadingInterpolation(Math.toRadians(0));
 
         toDropZoneThree= new Path(new BezierLine(
-                new Point(5.6,-20.5,Point.CARTESIAN),
-                new Point(33.2,13.5,Point.CARTESIAN)
+                new Point(5.7,-20.5,Point.CARTESIAN),
+                new Point(31.5,12.5,Point.CARTESIAN)
         )                                             );
         toDropZoneThree.setConstantHeadingInterpolation(0);
 
 
 
         toSpecimenFour= new Path(new BezierLine(
-                new Point(33.2,13.5,Point.CARTESIAN),
-                new Point(13,-19.4,Point.CARTESIAN)
+                new Point(32,12,Point.CARTESIAN),
+                new Point(15,-19,Point.CARTESIAN)
         )
         );
         toSpecimenFour.setConstantHeadingInterpolation(Math.toRadians(0));
 
         toGrabFour= new Path(new BezierLine(
-                new Point(13,-19.4,Point.CARTESIAN),
-                new Point(4.8,-19.8,Point.CARTESIAN)
+                new Point(15,-19,Point.CARTESIAN),
+                new Point(5.8,-19.4,Point.CARTESIAN)
         )
         );
         toGrabFour.setConstantHeadingInterpolation(Math.toRadians(0));
 
         toDropZoneFour= new Path(new BezierLine(
-                new Point(5.4,-20.2,Point.CARTESIAN),
+                new Point(5.8,-19.4,Point.CARTESIAN),
 //                new Point(14,15,Point.CARTESIAN),
-                new Point(33.5,11.5,Point.CARTESIAN)
+                new Point(31.5,11,Point.CARTESIAN)
         )
         );
         toDropZoneFour.setConstantHeadingInterpolation(0);
 
         toHumanPickFromDrop= new Path(new BezierLine(
-                new Point(32.5,12,Point.CARTESIAN),
+                new Point(32,11,Point.CARTESIAN),
                 new Point(6.3,-21,Point.CARTESIAN)
         )
         );
@@ -296,7 +296,10 @@ public class autoSpecimen extends CommandOpMode {
                         new slideToShut(),
                         new WaitCommand(25),
 
-                        new followPath(new PathChain(toSpecimenThree,toGrabThree)),
+//                        new followPath(new PathChain(toSpecimenThree,toGrabThree)),
+                        new followPath(toSpecimenThree),
+                        new WaitUntilCommand(busy),
+                        new followPath(toGrabThree),
                         new WaitCommand(200),
                         new pitchToWallpickPosition(),
                         new pivotToWallpickPosition(),
@@ -325,7 +328,10 @@ public class autoSpecimen extends CommandOpMode {
                         new slideToShut(),
                         new WaitCommand(25),
 
-                        new followPath(new PathChain(toSpecimenFour,toGrabFour)),
+//                        new followPath(new PathChain(toSpecimenFour,toGrabFour)),
+                        new followPath(toSpecimenFour),     //
+                        new WaitUntilCommand(busy),         //
+                        new followPath(toGrabFour),         //
                         new WaitCommand(200),
                         new pitchToWallpickPosition(),
                         new pivotToWallpickPosition(),

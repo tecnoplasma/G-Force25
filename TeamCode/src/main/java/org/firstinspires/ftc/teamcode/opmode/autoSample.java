@@ -76,7 +76,7 @@ public class autoSample extends CommandOpMode {
 
         toSampleTwo= new Path(new BezierLine(
                 new Point(5.4,42.2,Point.CARTESIAN),
-                new Point(18,31.7,Point.CARTESIAN)
+                new Point(18,31.5,Point.CARTESIAN)
         )
         );
         toSampleTwo.setConstantHeadingInterpolation(0.6454);
@@ -105,7 +105,7 @@ public class autoSample extends CommandOpMode {
         toPark= new Path(new BezierCurve(
                 new Point(5.4,42.2,Point.CARTESIAN),
                 new Point(43,47,Point.CARTESIAN),
-                new Point(60,9,Point.CARTESIAN)
+                new Point(60,8,Point.CARTESIAN)
         )
         );
         toPark.setConstantHeadingInterpolation(Math.toRadians(270));
