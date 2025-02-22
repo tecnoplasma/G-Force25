@@ -77,13 +77,13 @@ public class autoSpecimen extends CommandOpMode {
         toSampleOne= new Path(new BezierCurve(
                 new Point(31.5,18,Point.CARTESIAN),
                 new Point(3,0,Point.CARTESIAN),
-                new Point(19.25,-13.8,Point.CARTESIAN)
+                new Point(20,-13.8,Point.CARTESIAN)
         )
         );
         toSampleOne.setConstantHeadingInterpolation(5.4294);
 
         toHumanOne= new Path(new BezierLine(
-                new Point(19.25,-13.8,Point.CARTESIAN),
+                new Point(20,-13.8,Point.CARTESIAN),
                 new Point(14.5,-21,Point.CARTESIAN)
         )
         );
@@ -91,13 +91,13 @@ public class autoSpecimen extends CommandOpMode {
 
         toSampleTwo= new Path(new BezierLine(
                 new Point(14.5,-21,Point.CARTESIAN),
-                new Point(21.5,-26.8,Point.CARTESIAN)
+                new Point(22,-26.8,Point.CARTESIAN)
         )
         );
         toSampleTwo.setConstantHeadingInterpolation(5.4386);
 
         toHumanTwo= new Path(new BezierLine(
-                new Point(21.5,-26.8,Point.CARTESIAN),
+                new Point(22,-26.8,Point.CARTESIAN),
                 new Point(14.5,-21,Point.CARTESIAN)
         )
         );
@@ -127,35 +127,35 @@ public class autoSpecimen extends CommandOpMode {
         toSpecimenTwo= new Path(new BezierCurve(
                 new Point(14.5,-21,Point.CARTESIAN),
                 new Point(15,-21,Point.CARTESIAN),
-                new Point(5.9,-21,Point.CARTESIAN)
+                new Point(6.1,-21,Point.CARTESIAN)
         )
         );
         toSpecimenTwo.setConstantHeadingInterpolation(Math.toRadians(0));
 
         toDropZoneTwo= new Path(new BezierLine(
-                new Point(5.9,-21,Point.CARTESIAN),
-                new Point(31.5,15,Point.CARTESIAN)
+                new Point(6.1,-21,Point.CARTESIAN),
+                new Point(31.5,14,Point.CARTESIAN)
         )
         );
         toDropZoneTwo.setConstantHeadingInterpolation(0);
 
 
         toSpecimenThree= new Path(new BezierLine(
-                new Point(32,15,Point.CARTESIAN),
-                new Point(15,-20,Point.CARTESIAN)
+                new Point(31.5,14,Point.CARTESIAN),
+                new Point(10,-20,Point.CARTESIAN)
         )
         );
         toSpecimenThree.setConstantHeadingInterpolation(Math.toRadians(0));
 
         toGrabThree= new Path(new BezierLine(
-                new Point(15,-20,Point.CARTESIAN),
-                new Point(5.7,-20.5,Point.CARTESIAN)
+                new Point(10,-20,Point.CARTESIAN),
+                new Point(6,-20.5,Point.CARTESIAN)
         )
         );
         toGrabThree.setConstantHeadingInterpolation(Math.toRadians(0));
 
         toDropZoneThree= new Path(new BezierLine(
-                new Point(5.7,-20.5,Point.CARTESIAN),
+                new Point(6,-20.5,Point.CARTESIAN),
                 new Point(31.5,12.5,Point.CARTESIAN)
         )                                             );
         toDropZoneThree.setConstantHeadingInterpolation(0);
@@ -163,21 +163,21 @@ public class autoSpecimen extends CommandOpMode {
 
 
         toSpecimenFour= new Path(new BezierLine(
-                new Point(32,12,Point.CARTESIAN),
-                new Point(15,-19,Point.CARTESIAN)
+                new Point(31.5,12.5,Point.CARTESIAN),
+                new Point(10,-19,Point.CARTESIAN)
         )
         );
         toSpecimenFour.setConstantHeadingInterpolation(Math.toRadians(0));
 
         toGrabFour= new Path(new BezierLine(
-                new Point(15,-19,Point.CARTESIAN),
-                new Point(5.8,-19.4,Point.CARTESIAN)
+                new Point(10,-19,Point.CARTESIAN),
+                new Point(6,-19.4,Point.CARTESIAN)
         )
         );
         toGrabFour.setConstantHeadingInterpolation(Math.toRadians(0));
 
         toDropZoneFour= new Path(new BezierLine(
-                new Point(5.8,-19.4,Point.CARTESIAN),
+                new Point(6,-19.4,Point.CARTESIAN),
 //                new Point(14,15,Point.CARTESIAN),
                 new Point(31.5,11,Point.CARTESIAN)
         )
@@ -185,7 +185,7 @@ public class autoSpecimen extends CommandOpMode {
         toDropZoneFour.setConstantHeadingInterpolation(0);
 
         toHumanPickFromDrop= new Path(new BezierLine(
-                new Point(32,11,Point.CARTESIAN),
+                new Point(31.5,11,Point.CARTESIAN),
                 new Point(6.3,-21,Point.CARTESIAN)
         )
         );
@@ -223,7 +223,7 @@ public class autoSpecimen extends CommandOpMode {
                         new pitchToHoldPosition(),
                         new WaitCommand(150),
                         new slideToPosition(1220), //unique for sample 1
-                        new setRollAngle(Math.toRadians(30)), //unique for sample 1
+                        new setRollAngle(Math.toRadians(55)), //unique for sample 1
                         new WaitCommand(500),
                         new pivotToPickPosition(),
                         new pitchToPickPosition(),
@@ -248,11 +248,11 @@ public class autoSpecimen extends CommandOpMode {
                         new pitchToHoldPosition(),
                         new WaitCommand(150),
                         new slideToPosition(900), //unique for sample 2
-                        new setRollAngle(Math.toRadians(45)), //unique for sample 2
+                        new setRollAngle(Math.toRadians(55)), //unique for sample 2
                         new WaitCommand(40),
                         new pivotToPickPosition(),
                         new pitchToPickPosition(),
-                        new WaitCommand(200),
+                        new WaitCommand(175),
                         new grabCmd(),
                         new WaitCommand(100),
                         new pitchToWaitPosition(),
@@ -271,7 +271,7 @@ public class autoSpecimen extends CommandOpMode {
                         new pitchToWallpickPosition(),
                         new pivotToWallpickPosition(),
                         new WaitUntilCommand(busy),
-                        new WaitCommand(250),
+                        new WaitCommand(200),
 //                            new WaitCommand(500),
                         new grabCmd(),
                         new WaitCommand(70),
@@ -298,13 +298,13 @@ public class autoSpecimen extends CommandOpMode {
 
 //                        new followPath(new PathChain(toSpecimenThree,toGrabThree)),
                         new followPath(toSpecimenThree),
-                        new WaitUntilCommand(busy),
-                        new followPath(toGrabThree),
                         new WaitCommand(200),
                         new pitchToWallpickPosition(),
                         new pivotToWallpickPosition(),
                         new WaitUntilCommand(busy),
-                        new WaitCommand(250),
+                        new followPath(toGrabThree),
+                        new WaitUntilCommand(busy),
+                        new WaitCommand(200),
                         new grabCmd(),
                         new WaitCommand(70),
                         new pitchToWaitPosition(),
@@ -329,14 +329,14 @@ public class autoSpecimen extends CommandOpMode {
                         new WaitCommand(25),
 
 //                        new followPath(new PathChain(toSpecimenFour,toGrabFour)),
-                        new followPath(toSpecimenFour),     //
-                        new WaitUntilCommand(busy),         //
-                        new followPath(toGrabFour),         //
+                        new followPath(toSpecimenFour),
                         new WaitCommand(200),
                         new pitchToWallpickPosition(),
-                        new pivotToWallpickPosition(),
+                        new pivotToWallpickPosition(),//
+                        new WaitUntilCommand(busy),         //
+                        new followPath(toGrabFour),
                         new WaitUntilCommand(busy),
-                        new WaitCommand(250),
+                        new WaitCommand(200),
                         new grabCmd(),
                         new WaitCommand(70),
                         new pitchToWaitPosition(),

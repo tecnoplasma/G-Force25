@@ -59,7 +59,8 @@ public class linkageSubsystem extends JSubsystem {
         }
 
         if (robot.linkage.hasReached()){
-            robot.linkage.setPIDController(robotConstants.blankController);
+            if (state==linkageState.down)
+                robot.linkage.setPIDController(robotConstants.blankController);
             robot.linkage.setFeedforward(JActuator.FeedforwardMode.NONE, 0);
         }
         else {
