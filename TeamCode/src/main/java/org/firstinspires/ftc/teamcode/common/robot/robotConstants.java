@@ -74,7 +74,7 @@ public class  robotConstants {
 
     // linkage constants
     public static double linkageUp = Math.toRadians(17.4); //0.24 rad //it was 12.5 degrees
-    public static double linkageDown = Math.toRadians(81); //1.42 rad  //84.5 is full 90 deg down
+    public static double linkageDown = Math.toRadians(84); //1.42 rad  //84.5 is full 90 deg down
     public static double linkageRungTouch = Math.toRadians(50); //0.3404 rad
 
     // localization constants

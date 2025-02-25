@@ -62,13 +62,13 @@ public class autoSample extends CommandOpMode {
 
         toSampleOne= new Path(new BezierLine(
                 new Point(5.4,42.2,Point.CARTESIAN),
-                new Point(15.5,25.3,Point.CARTESIAN)
+                new Point(14.7,24.2,Point.CARTESIAN)
         )
         );
         toSampleOne.setConstantHeadingInterpolation(0.4125);
 
         toDropZoneFromOne= new Path(new BezierLine(
-                new Point(15.5,26,Point.CARTESIAN),
+                new Point(14.7,24.2,Point.CARTESIAN),
                 new Point(5.4,42.2,Point.CARTESIAN)
         )
         );
@@ -76,13 +76,13 @@ public class autoSample extends CommandOpMode {
 
         toSampleTwo= new Path(new BezierLine(
                 new Point(5.4,42.2,Point.CARTESIAN),
-                new Point(19,31,Point.CARTESIAN)
+                new Point(18.5,30,Point.CARTESIAN)
         )
         );
         toSampleTwo.setConstantHeadingInterpolation(0.6454);
 
         toDropZoneFromTwo= new Path(new BezierLine(
-                new Point(19,31,Point.CARTESIAN),
+                new Point(18.5,30,Point.CARTESIAN),
                 new Point(5.4,42.2,Point.CARTESIAN)
         )
         );
@@ -90,13 +90,13 @@ public class autoSample extends CommandOpMode {
 
         toSampleThree= new Path(new BezierLine(
                 new Point(5.4,42.2,Point.CARTESIAN),
-                new Point(21,38.5,Point.CARTESIAN)
+                new Point(20.75,36.9,Point.CARTESIAN)
         )
         );
         toSampleThree.setConstantHeadingInterpolation(0.8);
 
         toDropZoneFromThree= new Path(new BezierLine(
-                new Point(21,38.5,Point.CARTESIAN),
+                new Point(20.75,36.9,Point.CARTESIAN),
                 new Point(5.4,42.2,Point.CARTESIAN)
         )
         );
@@ -124,7 +124,7 @@ public class autoSample extends CommandOpMode {
                         new followPath(toDropZone),
                         new grabCmd(),
                         new WaitUntilCommand(busy),
-                        new WaitCommand(300),
+                        new WaitCommand(500),
                         new slideToPosition(robotConstants.slideRowMax),
                         new interruptFollower(),
                         new setRollAngle(0),
@@ -156,7 +156,7 @@ public class autoSample extends CommandOpMode {
                         new pitchToPickPosition(),
                         new WaitCommand(100),
                         new grabCmd(),
-                        new WaitCommand(100),
+                        new WaitCommand(200),
                         new pitchToWaitPosition(),
                         new pivotToWaitPosition(),
                         new linkageUp(),
@@ -194,7 +194,7 @@ public class autoSample extends CommandOpMode {
                         new pitchToPickPosition(),
                         new WaitCommand(100),
                         new grabCmd(),
-                        new WaitCommand(100),
+                        new WaitCommand(200),
                         new pitchToWaitPosition(),
                         new pivotToWaitPosition(),
                         new linkageUp(),
@@ -226,13 +226,13 @@ public class autoSample extends CommandOpMode {
                         new WaitUntilCommand(busy),
                         new WaitCommand(300),
                         new slideToPosition(915), //unique for sample 3
-                        new setRollAngle(Math.toRadians(150)),//unique for sample 1 (havent changed)
+                        new setRollAngle(Math.toRadians(130)),//unique for sample 3
                         new WaitCommand(600),
                         new pivotToPickPosition(),
                         new pitchToPickPosition(),
                         new WaitCommand(100),
                         new grabCmd(),
-                        new WaitCommand(100),
+                        new WaitCommand(200),
                         new pitchToWaitPosition(),
                         new pivotToWaitPosition(),
                         new linkageUp(),

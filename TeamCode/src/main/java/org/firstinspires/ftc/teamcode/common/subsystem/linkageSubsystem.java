@@ -40,7 +40,7 @@ public class linkageSubsystem extends JSubsystem {
         switch(state){
             case down:
                 linkTargetAngle = robotConstants.linkageDown;
-                robot.linkage.setErrorTolerance(Math.toRadians(5));
+                robot.linkage.setErrorTolerance(Math.toRadians(3));
                 slideTargetPosition = (int)MathUtils.clamp(slideTargetPosition,0,robotConstants.slideRowMaxHorizontal);
                 robot.lift.setPIDController(robotConstants.slideControllerDown);
                 robot.lift.setFeedforward(JActuator.FeedforwardMode.CONSTANT, robotConstants.slideFFDown);
