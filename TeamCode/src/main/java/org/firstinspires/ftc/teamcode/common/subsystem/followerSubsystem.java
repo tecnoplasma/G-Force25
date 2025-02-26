@@ -70,6 +70,7 @@ public class followerSubsystem extends JSubsystem {
     private boolean holdingPosition;
     private boolean isBusy;
     private boolean auto = true;
+    private boolean dontUseFollower = false;
     private boolean reachedParametricPathEnd;
     private boolean holdPositionAtEnd;
 
@@ -530,12 +531,18 @@ public class followerSubsystem extends JSubsystem {
     }
 
     public void write() {
-        for (int i = 0; i < drivePowers.length; i++) {
+        if (!dontUseFollower) {
+            for (int i = 0; i < drivePowers.length; i++) {
 //            if (Math.abs(drivePowers[i] - pastDrivePowers[i]) > 0.01) {
-            robot.driveMotors.get(i).setPower(drivePowers[i]);
-            pastDrivePowers = drivePowers;
+                robot.driveMotors.get(i).setPower(drivePowers[i]);
+                pastDrivePowers = drivePowers;
 //            }
+            }
         }
+    }
+
+    public void setDontUseFollower(boolean seeyuh){
+        dontUseFollower=seeyuh;
     }
 
     /**

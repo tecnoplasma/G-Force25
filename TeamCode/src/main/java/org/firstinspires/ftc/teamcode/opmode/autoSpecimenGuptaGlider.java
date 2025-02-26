@@ -31,6 +31,7 @@ import org.firstinspires.ftc.teamcode.common.commands.linkageCommands.linkageDow
 import org.firstinspires.ftc.teamcode.common.commands.linkageCommands.linkageUp;
 import org.firstinspires.ftc.teamcode.common.commands.linkageCommands.slideToPosition;
 import org.firstinspires.ftc.teamcode.common.commands.linkageCommands.slideToShut;
+import org.firstinspires.ftc.teamcode.common.commands.setDontUseFollower;
 import org.firstinspires.ftc.teamcode.common.commands.setTargetPose;
 import org.firstinspires.ftc.teamcode.common.pathing.localization.Pose;
 import org.firstinspires.ftc.teamcode.common.pathing.pathGeneration.PathChain;
@@ -43,10 +44,11 @@ import java.util.function.BooleanSupplier;
 public class autoSpecimenGuptaGlider extends CommandOpMode {
     private final robotHardware robot = robotHardware.getInstance();
     private BooleanSupplier busy = () -> !robot.guptaGlider.isBusy();
+    private BooleanSupplier kindabusy = () -> !robot.guptaGlider.isKindaBusy();
     public float looptime, previousTime, currentTime;
     public Pose toDropOne,toDropTwo,toDropThree,toDropFour,toDropFive;
     public Pose toStrafeatDrop;
-    public Pose toSpeciArea;
+    public Pose toSpeciArea,toDropArea;
     public Pose beforesampone,toSampleOne;
     public Pose beforehumdropone, toHumDropOne;
     public Pose beforesamptwo,toSampleTwo;
@@ -63,22 +65,25 @@ public class autoSpecimenGuptaGlider extends CommandOpMode {
         IntoTheDeepConstants.IS_AUTO = true;
         robot.init(hardwareMap);
         robot.guptaGlider.setAuto(IntoTheDeepConstants.IS_AUTO);
+        robot.follower.setAuto(false);
+        robot.follower.setDontUseFollower(true);
 
-        toDropOne = new Pose(32.2,17.5,0);
-        toDropTwo = new Pose(32.9,15,0);
-        toDropThree = new Pose(33.2,13,0);
+        toDropOne = new Pose(32,17.5,0);
+        toDropTwo = new Pose(31,15,0);
+        toDropThree = new Pose(31,13,0);
 
         toStrafeatDrop = new Pose(33.2,17,0);
 
-        toDropFour = new Pose(33.5,14.5,0);
-        toDropFive = new Pose(33.6,11.5,0);
+        toDropFour = new Pose(32,14.5,0);
+        toDropFive = new Pose(32,11.5,0);
 
-        toSpeciArea = new Pose(20,0,0);
+        toSpeciArea = new Pose(10,0,0);
+        toDropArea = new Pose(20,10,0);
 
         beforesampone = new Pose(19.25,-14,0);
         toSampleOne = new Pose(19.25,-14,5.4294);
 
-        beforehumdropone = new Pose(14.5,-21,5.4294);
+        beforehumdropone = new Pose(19.25,-14,3.9288);
         toHumDropOne = new Pose(14.5,-21,3.9288);
 
         beforesamptwo = new Pose(21,-26.8,3.9288);
@@ -104,15 +109,16 @@ public class autoSpecimenGuptaGlider extends CommandOpMode {
 
         CommandScheduler.getInstance().schedule(
                 new SequentialCommandGroup(
+//                        new setDontUseFollower(true),
                         new setTargetPose(toDropOne),
                         new pivotToDaysbeforedropPosition(),
                         new pivotToDaysbeforedropPosition(),
                         new slideToPosition(robotConstants.slideRowSpecimenTicks),
                         new WaitUntilCommand(busy),
-                        new WaitCommand(400),
+                        new WaitCommand(100),
                         new pitchToDropPosition(),
                         new pivotToDropPosition(),
-                        new WaitCommand(150),
+                        new WaitCommand(300),
                         new releaseCmd(),
                         new WaitCommand(75),
                         new pivotToWaitPosition(),
@@ -121,20 +127,20 @@ public class autoSpecimenGuptaGlider extends CommandOpMode {
                         new WaitCommand(25),
 
                         new setTargetPose(toSpeciArea),
-                        new WaitUntilCommand(busy),
+                        new WaitUntilCommand(kindabusy),
 
                         new setTargetPose(beforesampone),
+                        new WaitUntilCommand(kindabusy),
                         new linkageDown(),
-                        new WaitUntilCommand(busy),
-                        new WaitCommand(200),
                         new setTargetPose(toSampleOne),
+                        new WaitCommand(200),
                         new slideToPosition(1220), //unique for sample 1
                         new setRollAngle(Math.toRadians(30)), //unique for sample 1
-                        new WaitUntilCommand(busy),
                         new releaseCmd(),
                         new pivotToHoldPosition(),
                         new pitchToHoldPosition(),
-                        new WaitCommand(500),
+                        new WaitUntilCommand(busy),
+                        new WaitCommand(100),
                         new pivotToPickPosition(),
                         new pitchToPickPosition(),
                         new WaitCommand(100),
@@ -145,7 +151,7 @@ public class autoSpecimenGuptaGlider extends CommandOpMode {
                         new slideToPosition(400),
 
                         new setTargetPose(beforehumdropone),
-                        new WaitUntilCommand(busy),
+                        new WaitUntilCommand(kindabusy),
                         new setTargetPose(toHumDropOne),
                         new WaitCommand(700),
                         new releaseCmd(),
@@ -153,15 +159,15 @@ public class autoSpecimenGuptaGlider extends CommandOpMode {
 
                         new setTargetPose(beforesamptwo),
                         new linkageDown(),
-                        new WaitUntilCommand(busy),
+                        new WaitUntilCommand(kindabusy),
                         new setTargetPose(toSampleTwo),
                         new slideToPosition(900), //unique for sample 1
                         new setRollAngle(Math.toRadians(45)), //unique for sample 1
-                        new WaitUntilCommand(busy),
                         new releaseCmd(),
                         new pivotToHoldPosition(),
                         new pitchToHoldPosition(),
-                        new WaitCommand(400),
+                        new WaitUntilCommand(busy),
+                        new WaitCommand(100),
                         new pivotToPickPosition(),
                         new pitchToPickPosition(),
                         new WaitCommand(100),
@@ -172,7 +178,7 @@ public class autoSpecimenGuptaGlider extends CommandOpMode {
                         new slideToPosition(400),
 
                         new setTargetPose(beforehumdroptwo),
-                        new WaitUntilCommand(busy),
+                        new WaitUntilCommand(kindabusy),
                         new setTargetPose(toHumDropTwo),
                         new WaitCommand(700),
                         new releaseCmd(),
@@ -180,15 +186,15 @@ public class autoSpecimenGuptaGlider extends CommandOpMode {
 
                         new setTargetPose(beforesampthree),
                         new linkageDown(),
-                        new WaitUntilCommand(busy),
+                        new WaitUntilCommand(kindabusy),
                         new setTargetPose(toSampleThree),
                         new slideToPosition(1220), //unique for sample 1
                         new setRollAngle(Math.toRadians(45)), //unique for sample 1
-                        new WaitUntilCommand(busy),
                         new releaseCmd(),
                         new pivotToHoldPosition(),
                         new pitchToHoldPosition(),
-                        new WaitCommand(400),
+                        new WaitUntilCommand(busy),
+                        new WaitCommand(100),
                         new pivotToPickPosition(),
                         new pitchToPickPosition(),
                         new WaitCommand(100),
@@ -199,7 +205,7 @@ public class autoSpecimenGuptaGlider extends CommandOpMode {
                         new slideToPosition(900),
 
                         new setTargetPose(beforehumdropthreee),
-                        new WaitUntilCommand(busy),
+                        new WaitUntilCommand(kindabusy),
                         new setTargetPose(toHumDropThree),
                         new WaitCommand(700),
                         new releaseCmd(),
@@ -210,7 +216,7 @@ public class autoSpecimenGuptaGlider extends CommandOpMode {
                         new pitchToWallpickPosition(),
                         new pivotToWallpickPosition(),
                         new setTargetPose(beforespectwo),
-                        new WaitUntilCommand(busy),
+                        new WaitUntilCommand(kindabusy),
                         new setTargetPose(toSpecimenTwo),
                         new WaitUntilCommand(busy),
                         new WaitCommand(400),
@@ -220,24 +226,24 @@ public class autoSpecimenGuptaGlider extends CommandOpMode {
                         new pivotToDaysbeforedropPosition(),
                         new slideToPosition(robotConstants.slideRowSpecimenTicks),
 
-                        new setTargetPose(toSpeciArea),
-                        new WaitUntilCommand(busy),
+                        new setTargetPose(toDropArea),
+                        new WaitUntilCommand(kindabusy),
+                        new WaitCommand(2000),
 
                         new setTargetPose(toDropTwo),
                         new WaitUntilCommand(busy),
-                        new WaitCommand(400),
+                        new WaitCommand(100),
                         new pitchToDropPosition(),
                         new pivotToDropPosition(),
-                        new WaitCommand(150),
+                        new WaitCommand(125),
                         new releaseCmd(),
                         new WaitCommand(75),
+                        new setTargetPose(toSpeciArea),
                         new pivotToWaitPosition(),
                         new pitchToWaitPosition(),
                         new slideToShut(),
                         new WaitCommand(25),
-
-                        new setTargetPose(toSpeciArea),
-                        new WaitUntilCommand(busy),
+                        new WaitUntilCommand(kindabusy),
 
                         new WaitCommand(200),
                         new pitchToWallpickPosition(),
@@ -251,24 +257,24 @@ public class autoSpecimenGuptaGlider extends CommandOpMode {
                         new pivotToDaysbeforedropPosition(),
                         new slideToPosition(robotConstants.slideRowSpecimenTicks),
 
-                        new setTargetPose(toSpeciArea),
-                        new WaitUntilCommand(busy),
+//                        new setTargetPose(toDropArea),
+//                        new WaitUntilCommand(kindabusy),
 
                         new setTargetPose(toDropThree),
                         new WaitUntilCommand(busy),
-                        new WaitCommand(400),
+                        new WaitCommand(100),
                         new pitchToDropPosition(),
                         new pivotToDropPosition(),
                         new WaitCommand(150),
                         new releaseCmd(),
                         new WaitCommand(75),
+                        new setTargetPose(toSpeciArea),
                         new pivotToWaitPosition(),
                         new pitchToWaitPosition(),
                         new slideToShut(),
                         new WaitCommand(25),
 
-                        new setTargetPose(toSpeciArea),
-                        new WaitUntilCommand(busy),
+                        new WaitUntilCommand(kindabusy),
 
                         new WaitCommand(200),
                         new pitchToWallpickPosition(),
@@ -282,24 +288,24 @@ public class autoSpecimenGuptaGlider extends CommandOpMode {
                         new pivotToDaysbeforedropPosition(),
                         new slideToPosition(robotConstants.slideRowSpecimenTicks),
 
-                        new setTargetPose(toSpeciArea),
-                        new WaitUntilCommand(busy),
+//                        new setTargetPose(toDropArea),
+//                        new WaitUntilCommand(kindabusy),
 
                         new setTargetPose(toDropFour),
                         new WaitUntilCommand(busy),
-                        new WaitCommand(400),
+                        new WaitCommand(100),
                         new pitchToDropPosition(),
                         new pivotToDropPosition(),
                         new WaitCommand(150),
                         new releaseCmd(),
                         new WaitCommand(75),
+                        new setTargetPose(toSpeciArea),
                         new pivotToWaitPosition(),
                         new pitchToWaitPosition(),
                         new slideToShut(),
                         new WaitCommand(25),
 
-                        new setTargetPose(toSpeciArea),
-                        new WaitUntilCommand(busy),
+                        new WaitUntilCommand(kindabusy),
 
                         new WaitCommand(200),
                         new pitchToWallpickPosition(),
@@ -313,24 +319,24 @@ public class autoSpecimenGuptaGlider extends CommandOpMode {
                         new pivotToDaysbeforedropPosition(),
                         new slideToPosition(robotConstants.slideRowSpecimenTicks),
 
-                        new setTargetPose(toSpeciArea),
-                        new WaitUntilCommand(busy),
+//                        new setTargetPose(toDropArea),
+//                        new WaitUntilCommand(busy),
 
                         new setTargetPose(toDropFive),
                         new WaitUntilCommand(busy),
-                        new WaitCommand(400),
+                        new WaitCommand(100),
                         new pitchToDropPosition(),
                         new pivotToDropPosition(),
                         new WaitCommand(150),
                         new releaseCmd(),
                         new WaitCommand(75),
+                        new setTargetPose(toSpeciArea),
                         new pivotToWaitPosition(),
                         new pitchToWaitPosition(),
                         new slideToShut(),
                         new WaitCommand(25),
 
-                        new setTargetPose(toSpeciArea),
-                        new WaitUntilCommand(busy),
+                        new WaitUntilCommand(kindabusy),
 
                         new setTargetPose(toSpecimenFour),
                         new WaitCommand(600),

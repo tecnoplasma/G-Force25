@@ -45,6 +45,7 @@ public class neevsPathingSubsystem extends JSubsystem {
     double backLeftPower;
     double backRightPower;
     private boolean isBusy;
+    private boolean isKindaBusy;
     private boolean auto = true;
 
     public double xError;
@@ -99,6 +100,7 @@ public class neevsPathingSubsystem extends JSubsystem {
             double strafe=-Math.min(1,yPIDF.runPIDF());
             double rotate=-Math.min(1,headingPIDF.runPIDF());
             isBusy = isitbusyFr();
+            isKindaBusy = isitKindabusy();
             frontLeftPower = drive + strafe + rotate;
             frontRightPower = drive - strafe - rotate;
             backLeftPower = drive - strafe + rotate;
@@ -119,8 +121,14 @@ public class neevsPathingSubsystem extends JSubsystem {
     public boolean isBusy() {
         return isBusy;
     }
-    public boolean isitbusyFr(){
+    public boolean isKindaBusy() {
+        return isKindaBusy;
+    }
+    private boolean isitbusyFr(){
         return !(targetPose.roughlyEquals(currentPose,0.5));
+    }
+    private boolean isitKindabusy(){
+        return (Math.abs(targetPose.getX()-currentPose.getX())>3) || (Math.abs(targetPose.getY()-currentPose.getY())>3);
     }
 
     public double getxError() {

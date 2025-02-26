@@ -26,6 +26,7 @@ import org.firstinspires.ftc.teamcode.common.commands.armCommands.pivotToDropPos
 import org.firstinspires.ftc.teamcode.common.commands.armCommands.pivotToHoldPosition;
 import org.firstinspires.ftc.teamcode.common.commands.armCommands.pivotToHumanPosition;
 import org.firstinspires.ftc.teamcode.common.commands.armCommands.pivotToPickPosition;
+import org.firstinspires.ftc.teamcode.common.commands.armCommands.pivotToSoftchuckPosition;
 import org.firstinspires.ftc.teamcode.common.commands.armCommands.pivotToWaitPosition;
 import org.firstinspires.ftc.teamcode.common.commands.armCommands.pivotToWallpickPosition;
 import org.firstinspires.ftc.teamcode.common.commands.armCommands.setRollAngle;
@@ -84,7 +85,7 @@ public class tele extends CommandOpMode {
                                 new WaitCommand(20),
                                 new pivotToPickPosition(),
                                 new pitchToPickPosition(),
-                                new WaitCommand(175),
+                                new WaitCommand(225),
                                 new grabCmd(),
                                 new WaitCommand(50),
                                 new pitchToHoldPosition(),
@@ -116,6 +117,19 @@ public class tele extends CommandOpMode {
                         new pitchToChuckPosition(),
                         new pivotToChuckPosition(),
                         new WaitCommand(70),
+                        new releaseCmd(),
+                        new WaitCommand(50),
+                        new pitchToWaitPosition(),
+                        new pivotToWaitPosition(),
+                        new slideToPosition(0),
+                        new linkageUp()
+                )
+        );
+        gamepadDrivetrain.getGamepadButton(GamepadKeys.Button.A).whenPressed(
+                new SequentialCommandGroup(
+                        new pitchToChuckPosition(),
+                        new pivotToSoftchuckPosition(),
+                        new WaitCommand(250),
                         new releaseCmd(),
                         new WaitCommand(50),
                         new pitchToWaitPosition(),

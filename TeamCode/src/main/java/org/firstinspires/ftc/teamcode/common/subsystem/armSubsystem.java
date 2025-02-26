@@ -25,6 +25,7 @@ public class armSubsystem extends JSubsystem {
         pick,
         hold,
         chuck,
+        softchuck,
         wallpick,
         human,
         daysbeforedrop
@@ -101,6 +102,10 @@ public class armSubsystem extends JSubsystem {
             case chuck:
                 pivotTargetAngle = robotConstants.chuckPivot;
                 targetRollAngle = Math.toRadians(90); // was 0
+                break;
+            case softchuck:
+                pivotTargetAngle = robotConstants.chuckPivot;
+                targetRollAngle = Math.toRadians(0); // was 0
                 break;
             case wallpick:
                 pivotTargetAngle = robotConstants.wallpickPivot;

@@ -24,6 +24,7 @@ import org.firstinspires.ftc.teamcode.common.commands.linkageCommands.linkageDow
 import org.firstinspires.ftc.teamcode.common.commands.linkageCommands.linkageUp;
 import org.firstinspires.ftc.teamcode.common.commands.linkageCommands.slideToMax;
 import org.firstinspires.ftc.teamcode.common.commands.linkageCommands.slideToPosition;
+import org.firstinspires.ftc.teamcode.common.commands.setDontUseFollower;
 import org.firstinspires.ftc.teamcode.common.commands.setTargetPose;
 import org.firstinspires.ftc.teamcode.common.pathing.localization.Pose;
 import org.firstinspires.ftc.teamcode.common.robot.robotConstants;
@@ -46,6 +47,8 @@ public class autoSampleGuptaGlider extends CommandOpMode {
         IntoTheDeepConstants.IS_AUTO = true;
         robot.init(hardwareMap);
         robot.guptaGlider.setAuto(IntoTheDeepConstants.IS_AUTO);
+        robot.follower.setAuto(false);
+        robot.follower.setDontUseFollower(true);
 
         beforedropone = new Pose(5.4,42.2,0);
         toDropOne = new Pose(5.6,42,5.5041);
@@ -61,6 +64,7 @@ public class autoSampleGuptaGlider extends CommandOpMode {
 
         CommandScheduler.getInstance().schedule(
                 new SequentialCommandGroup(
+//                        new setDontUseFollower(true),
                         new setTargetPose(beforedropone),
                         new WaitCommand(500),
                         new slideToPosition(robotConstants.slideRowMax),
