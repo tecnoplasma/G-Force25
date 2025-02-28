@@ -128,7 +128,8 @@ public class neevsPathingSubsystem extends JSubsystem {
         return !(targetPose.roughlyEquals(currentPose,0.5));
     }
     private boolean isitKindabusy(){
-        return (Math.abs(targetPose.getX()-currentPose.getX())>3) || (Math.abs(targetPose.getY()-currentPose.getY())>3);
+        return (xPIDF.P()>0.5 || yPIDF.P()>0.5);
+        //return (Math.abs(targetPose.getX()-currentPose.getX())>3) || (Math.abs(targetPose.getY()-currentPose.getY())>3);
     }
 
     public double getxError() {
