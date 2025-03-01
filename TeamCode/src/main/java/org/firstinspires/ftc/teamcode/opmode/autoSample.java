@@ -90,13 +90,13 @@ public class autoSample extends CommandOpMode {
 
         toSampleThree= new Path(new BezierLine(
                 new Point(5.4,42.2,Point.CARTESIAN),
-                new Point(20.75,36.9,Point.CARTESIAN)
+                new Point(20,37.4,Point.CARTESIAN)
         )
         );
         toSampleThree.setConstantHeadingInterpolation(0.8);
 
         toDropZoneFromThree= new Path(new BezierLine(
-                new Point(20.75,36.9,Point.CARTESIAN),
+                new Point(20,37.4,Point.CARTESIAN),
                 new Point(5.4,42.2,Point.CARTESIAN)
         )
         );
