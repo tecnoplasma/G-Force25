@@ -90,13 +90,13 @@ public class autoSample extends CommandOpMode {
 
         toSampleThree= new Path(new BezierLine(
                 new Point(5.4,42.2,Point.CARTESIAN),
-                new Point(20,37.4,Point.CARTESIAN)
+                new Point(20.7,37.4,Point.CARTESIAN)
         )
         );
         toSampleThree.setConstantHeadingInterpolation(0.8);
 
         toDropZoneFromThree= new Path(new BezierLine(
-                new Point(20,37.4,Point.CARTESIAN),
+                new Point(20.7,37.4,Point.CARTESIAN),
                 new Point(5.4,42.2,Point.CARTESIAN)
         )
         );
@@ -124,7 +124,7 @@ public class autoSample extends CommandOpMode {
                         new followPath(toDropZone),
                         new grabCmd(),
                         new WaitUntilCommand(busy),
-                        new WaitCommand(500),
+                        new WaitCommand(1000),
                         new slideToPosition(robotConstants.slideRowMax),
                         new interruptFollower(),
                         new setRollAngle(0),
